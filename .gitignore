@@ -1,0 +1,23 @@
+# Entorno virtual
+.venv/
+venv/
+
+# Credenciales privadas
+.env
+.env.*
+!.env.example
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Bases vectoriales generadas
+chroma_db/
+
+# Configuracion local
+.vscode/
+
+# Registros privados
+registro_despachos.txt
+*.log
