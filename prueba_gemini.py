@@ -1,48 +1,27 @@
 
-import os
-from dotenv import load_dotenv
-from langchain_google_genai import (
-    ChatGoogleGenerativeAI,
-    GoogleGenerativeAIEmbeddings
-)
+from configuracion.gemini_config import generar_respuesta
 
-# Cargar las variables del archivo .env
-load_dotenv()
 
-# Verificar que existe la API key
-if not os.getenv("GOOGLE_API_KEY"):
-    raise ValueError("No se encontro la API key de Google.")
+def main():
+    print("===== PRUEBA DE CONEXION GEMINI =====")
 
-print("API key detectada correctamente.")
+    try:
+        prompt = (
+            "Responde brevemente: "
+            "Que es la optimizacion de rutas logisticas?"
+        )
 
-# PRUEBA 1: Modelo conversacional
-print("\n===== PRUEBA DE GEMINI =====")
+        respuesta = generar_respuesta(prompt)
 
-modelo = ChatGoogleGenerativeAI(
-    model="gemini-3.1-flash-lite",
-    temperature=0
-)
+        print("\nConexion exitosa con Gemini.")
+        print("\nRespuesta de la inteligencia artificial:")
+        print(respuesta)
 
-respuesta = modelo.invoke(
-    "Presentate brevemente como el asistente "
-    "inteligente de LogiAndes."
-)
+    except Exception as error:
+        print("\nError durante la conexion:")
+        print(error)
 
-print(respuesta.text)  
 
-# PRUEBA 2: Modelo de embeddings
-print("\n===== PRUEBA DE EMBEDDINGS =====")
-
-embeddings = GoogleGenerativeAIEmbeddings(
-    model="models/gemini-embedding-2-preview"
-)
-
-vector = embeddings.embed_query(
-    "Distribucion de productos lacteos en Quito."
-)
-
-print("Embedding generado correctamente.")
-print("Dimension del vector:", len(vector))
-
-print("\n===== PRUEBAS COMPLETADAS =====")
- 
+if __name__ == "__main__":
+    main()
+  
