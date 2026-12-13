@@ -25,3 +25,5 @@ registro_despachos.txt
 # Bases de datos vectoriales generadas
 base_vectorial/*
 !base_vectorial/.gitkeep 
+# Cache de OpenStreetMap
+cache_osmnx/
