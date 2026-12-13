@@ -14,9 +14,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 CARPETA_VECTORIAL = BASE_DIR / "base_vectorial" / "mercados"
 
 # Nombre de la coleccion
-NOMBRE_COLECCION = "mercados_logiandes"
+NOMBRE_COLECCION = "mercados_logiandes_cosine"
 
-
+  
+ 
 def obtener_coleccion_mercados():
     """
     Abre o crea la coleccion vectorial de mercados.
@@ -27,9 +28,9 @@ def obtener_coleccion_mercados():
     return Chroma(
         collection_name=NOMBRE_COLECCION,
         embedding_function=embeddings,
-        persist_directory=str(CARPETA_VECTORIAL)
+        persist_directory=str(CARPETA_VECTORIAL),
+        collection_metadata={"hnsw:space": "cosine"}
     )
-
 
 def vectorizar_mercados():
     """

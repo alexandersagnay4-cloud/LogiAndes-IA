@@ -78,12 +78,21 @@ def estructurar_mercados():
                     pass
 
         # Crear documento compatible con LangChain
+                # Excluir coordenadas del contenido semantico
+        contenido_semantico = "\n".join( 
+            linea
+            for linea in bloque.splitlines()
+            if linea.split(":", 1)[0].strip().lower()
+            not in ("latitud", "longitud")
+        ).strip()
+
+        # Crear documento compatible con LangChain
         documento = Document(
-            page_content=bloque,
+            page_content=contenido_semantico,
             metadata=metadatos
         )
-
-        documentos.append(documento)
+ 
+        documentos.append(documento)   
 
     return documentos
 
