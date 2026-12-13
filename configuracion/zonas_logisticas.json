@@ -1,0 +1,56 @@
+
+{
+    "fuente": "01_Reglamento_Circulacion_Carga.txt",
+    "normativa_ficticia": true,
+    "zonas": {
+        "A": {
+            "nombre": "Centro Historico",
+            "mercados": [
+                "MER-012",
+                "MER-046",
+                "MER-044",
+                "MER-047",
+                "MER-006"
+            ],
+            "velocidad_kmh": 12,
+            "velocidad_pico_kmh": 12,
+            "restriccion_placa": true
+        },
+        "B": {
+            "nombre": "Hipercentro y centro-norte",
+            "mercados": [
+                "MER-024",
+                "MER-029",
+                "MER-003",
+                "MER-033"
+            ],
+            "velocidad_kmh": 20,
+            "velocidad_pico_kmh": 12,
+            "restriccion_placa": true
+        },
+        "C": {
+            "nombre": "Resto del distrito",
+            "mercados": [],
+            "velocidad_kmh": 35,
+            "velocidad_pico_kmh": 35,
+            "restriccion_placa": false
+        }
+    },
+    "zona_mercados_por_defecto": "C",
+    "vias_rapidas": {
+        "velocidad_kmh": 50,
+        "nombres_referencia": [
+            "Avenida Simon Bolivar",
+            "Autopista General Ruminahui",
+            "Avenida Maldonado"
+        ]
+    },
+    "avenidas_zona_b": [
+        "Avenida Amazonas",
+        "Avenida Rio Amazonas",
+        "Avenida 10 de Agosto",
+        "Avenida 6 de Diciembre",
+        "Avenida Patria"
+    ]
+}
+  

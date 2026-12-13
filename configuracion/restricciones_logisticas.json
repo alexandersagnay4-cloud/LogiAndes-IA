@@ -1,0 +1,90 @@
+
+{
+    "fuente": "01_Reglamento_Circulacion_Carga.txt",
+    "normativa_ficticia": true,
+    "flota": {
+        "LA-01": {
+            "tipo": "mediano",
+            "capacidad_cajas": 200,
+            "placa": "PBA-1234"
+        },
+        "LA-02": {
+            "tipo": "mediano",
+            "capacidad_cajas": 200,
+            "placa": "PBC-5671"
+        },
+        "LA-03": {
+            "tipo": "liviano",
+            "capacidad_cajas": 120,
+            "placa": "PBD-9088"
+        }
+    },
+    "pico_y_placa": {
+        "zonas": ["A", "B"],
+        "horarios": [
+            ["06:00", "09:30"],
+            ["16:00", "20:00"]
+        ],
+        "terminaciones": {
+            "0": [1, 2],
+            "1": [3, 4],
+            "2": [5, 6],
+            "3": [7, 8],
+            "4": [9, 0],
+            "5": [],
+            "6": []
+        },
+        "excluir_feriados": true
+    },
+    "zona_a": {
+        "horarios_generales": [
+            ["05:00", "09:00"],
+            ["20:00", "22:00"]
+        ],
+        "excepcion_livianos": {
+            "horarios": [
+                ["14:00", "16:00"]
+            ],
+            "maximo_cajas": 40
+        }
+    },
+    "zona_b": {
+        "horarios_prohibidos_descarga": [
+            ["07:00", "09:00"],
+            ["17:00", "19:00"]
+        ]
+    },
+    "restricciones_viales": {
+        "tipos_excluidos_preventivamente": [
+            "ladder",
+            "crossing",
+            "road",
+            "steps",
+            "footway",
+            "pedestrian",
+            "cycleway"
+        ],
+        "accesos_prohibidos": [
+            "no",
+            "private"
+        ],
+        "accesos_condicionados": [
+            "permit",
+            "delivery",
+            "destination",
+            "customers",
+            "unknown"
+        ],
+        "pendiente_maxima_porcentaje": 15,
+        "umbral_carga_porcentaje": 80,
+        "sectores_pendientes": [
+            "San Juan",
+            "Toctiuco"
+        ],
+        "tunel_restringido": {
+            "nombre": "24 de Mayo",
+            "hora_inicio_restriccion": "09:00"
+        }
+    }
+}
+ 
