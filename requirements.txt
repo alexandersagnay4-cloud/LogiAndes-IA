@@ -135,3 +135,4 @@ xxhash==4.1.0
 xyzservices==2026.9.1
 yarl==1.25.1
 zstandard==0.26.0
+langchain-text-splitters==1.2.0 
