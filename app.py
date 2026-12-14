@@ -1,5 +1,12 @@
-
 import json
+import re
+
+from agentes.agente_normativa import consultar_normativa
+from agentes.agente_accion import (
+    registrar_despacho, consultar_registros, validar_datos_obligatorios,
+    generar_huella_plan
+)
+from orquestador_inteligente import iniciar_consola_inteligente
 import webbrowser
 
 from datetime import datetime
@@ -20,18 +27,22 @@ def mostrar_menu():
     print("       SISTEMA DE PLANIFICACION LOGISTICA")
     print("=" * 55)
 
-    print("1. Consultar mercados con inteligencia artificial")
-    print("2. Planificar despachos")
-    print("3. Ejecutar demostracion del sistema")
-    print("4. Consultar ultimo plan")
-    print("5. Analizar ultimo plan con Gemini")
-    print("6. Abrir mapa del ultimo despacho")
-    print("7. Salir")
+    print("1. Asistente inteligente conversacional")
+    print("2. Consultar mercados")
+    print("3. Consultar normativa")
+    print("4. Planificar despachos manualmente")
+    print("5. Ejecutar demostracion del sistema")
+    print("6. Consultar ultimo plan")
+    print("7. Analizar ultimo plan con Gemini")
+    print("8. Abrir mapa interactivo")
+    print("9. Registrar despacho con confirmacion")
+    print("10. Consultar historial de despachos")
+    print("11. Salir")
 
     print("=" * 55)
 
 
-def leer_entero(mensaje, minimo=1):
+def leer_entero(mensaje, minimo=1, maximo=None):
 
     while True:
 
@@ -39,14 +50,22 @@ def leer_entero(mensaje, minimo=1):
 
             valor = int(input(mensaje))
 
-            if valor >= minimo:
+            if valor >= minimo and (maximo is None or valor <= maximo):
                 return valor
 
-            print(f"Ingrese un valor mayor o igual a {minimo}.")
+            print(f"Ingrese un valor desde {minimo}" + (f" hasta {maximo}." if maximo is not None else "."))
 
         except ValueError:
 
             print("Ingrese un numero entero valido.")
+
+
+def leer_texto(mensaje):
+    while True:
+        valor = input(mensaje).strip()
+        if valor:
+            return valor
+        print("Este campo es obligatorio.")
 
 
 def ingresar_pedidos():
@@ -61,25 +80,21 @@ def ingresar_pedidos():
 
         print(f"\n--- PEDIDO {i + 1} ---")
 
-        mercado = input(
-            "ID del mercado (MER-XXX): "
-        ).strip().upper()
+        while True:
+            mercado = input("ID del mercado (MER-XXX): ").strip().upper()
+            if re.fullmatch(r"MER-\d{3}", mercado):
+                break
+            print("Ingrese un identificador con formato MER-XXX.")
 
-        cajas = leer_entero(
-            "Cantidad de cajas: "
-        )
-
-        producto = input(
-            "Producto: "
-        ).strip()
-
-        comerciante = input(
-            "Comerciante: "
-        ).strip()
-
-        urgente = input(
-            "Pedido urgente (s/n): "
-        ).strip().lower() == "s"
+        cajas = leer_entero("Cantidad de cajas: ", maximo=200)
+        producto = leer_texto("Producto: ")
+        comerciante = leer_texto("Comerciante: ")
+        while True:
+            prioridad = input("Pedido urgente (s/n): ").strip().lower()
+            if prioridad in ("s", "n"):
+                break
+            print("Responda s o n.")
+        urgente = prioridad == "s"
 
         pedidos.append({
             "id": f"PED-{i + 1:03d}",
@@ -236,6 +251,29 @@ def demostracion():
     )
 
 
+def registrar_desde_menu():
+    plan = cargar_ultimo_plan()
+    if plan is None:
+        return
+    mostrar_plan(plan)
+    conductor = input("Nombre y apellido del conductor: ").strip()
+    errores = validar_datos_obligatorios(plan, conductor)
+    if errores:
+        print("Registro rechazado:\n- " + "\n- ".join(errores))
+        return
+    huella = generar_huella_plan(plan)
+    print("Conductor:", conductor)
+    print("Se registrara un plan provisional, no una entrega fisica.")
+    if input("Escriba CONFIRMAR para registrar: ").strip() != "CONFIRMAR":
+        print("Registro cancelado. No se guardaron datos.")
+        return
+    actual = cargar_ultimo_plan()
+    if actual is None or generar_huella_plan(actual) != huella:
+        print("El plan cambio. Revise el nuevo plan antes de confirmar.")
+        return
+    print(registrar_despacho.invoke({"confirmacion": True, "conductor": conductor}))
+
+
 def main():
 
     while True:
@@ -249,6 +287,9 @@ def main():
         try:
 
             if opcion == "1":
+                iniciar_consola_inteligente()
+
+            elif opcion == "2":
 
                 consulta = input(
                     "Consulta sobre mercados: "
@@ -258,7 +299,10 @@ def main():
 
                 print(consultar_mercados(consulta))
 
-            elif opcion == "2":
+            elif opcion == "3":
+                print(consultar_normativa(leer_texto("Consulta sobre normativa: ")))
+
+            elif opcion == "4":
 
                 pedidos = ingresar_pedidos()
                 salida = ingresar_fecha()
@@ -275,7 +319,7 @@ def main():
                 print("\nMapa:", resultado["archivo_mapa"])
                 print("JSON:", resultado["archivo_json"])
 
-            elif opcion == "3":
+            elif opcion == "5":
 
                 print("\nEjecutando demostracion...")
 
@@ -286,14 +330,14 @@ def main():
                 print("\nMapa:", resultado["archivo_mapa"])
                 print("JSON:", resultado["archivo_json"])
 
-            elif opcion == "4":
+            elif opcion == "6":
 
                 plan = cargar_ultimo_plan()
 
                 if plan is not None:
                     mostrar_plan(plan)
 
-            elif opcion == "5":
+            elif opcion == "7":
 
                 plan = cargar_ultimo_plan()
 
@@ -303,7 +347,7 @@ def main():
 
                     print(explicar_plan_con_ia(plan))
 
-            elif opcion == "6":
+            elif opcion == "8":
 
                 mapa = (
                     Path(__file__).resolve().parent
@@ -321,7 +365,13 @@ def main():
 
                     print("Primero genere un despacho.")
 
-            elif opcion == "7":
+            elif opcion == "9":
+                registrar_desde_menu()
+
+            elif opcion == "10":
+                print(consultar_registros.invoke({}))
+
+            elif opcion == "11":
 
                 print("Gracias por utilizar LogiAndes-IA.")
 
@@ -340,4 +390,3 @@ def main():
 
 if __name__ == "__main__":
     main()
- 
