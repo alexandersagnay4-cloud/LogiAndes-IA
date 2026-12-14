@@ -8,7 +8,9 @@ import unicodedata
 from pathlib import Path
 from datetime import datetime, timedelta, time
 from collections import Counter
-
+from herramientas.clasificador_vias import (
+    clasificar_arista as clasificar_arista_hibrida
+) 
 from herramientas.clasificador_zonas import (
     obtener_velocidad_zona
 )
@@ -244,6 +246,125 @@ def interpretar_maxspeed(valor):
 # OBTENER VELOCIDAD DE CIRCULACION
 # ==========================================
 
+def preparar_arista_hibrida(arista):
+
+    resultado = dict(arista)
+
+    clasificacion = clasificar_arista_hibrida(
+        arista["origen"],
+        arista["destino"],
+        arista["clave"]
+    )
+
+    resultado["informacion_geografica"] = clasificacion
+
+    return resultado
+
+
+def obtener_velocidad_hibrida(
+    informacion,
+    configuracion,
+    hora_pico
+):
+
+    zona_operativa = informacion["zona_operativa"]
+
+    fuente = informacion["fuente_operativa"]
+
+    zonas_preventivas = set(
+        informacion["zonas_evaluacion_preventiva"]
+    )
+
+    categoria = informacion["categoria_velocidad"]
+
+    velocidad_conservadora = min(
+        float(datos["velocidad_kmh"])
+        for datos in configuracion["zonas"].values()
+    )
+
+    velocidades = []
+
+    # Velocidad de la zona operativa.
+
+    if zona_operativa in ("A", "B", "C"):
+
+        velocidades.append(
+            obtener_velocidad_zona(
+                zona_operativa,
+                hora_pico
+            )
+        )
+
+    # Una via rapida no elimina las restricciones
+    # asociadas a una zona logistica.
+
+    if categoria == "VIA_RAPIDA":
+
+        velocidad_rapida = float(
+            configuracion["vias_rapidas"][
+                "velocidad_kmh"
+            ]
+        )
+
+        if not zonas_preventivas.intersection(
+            {"A", "B"}
+        ):
+
+            velocidades = [velocidad_rapida]
+
+        else:
+
+            velocidades.append(velocidad_rapida)
+
+    # Aplicar velocidades conservadoras en las
+    # zonas restrictivas detectadas.
+
+    for zona in zonas_preventivas:
+
+        if zona in ("A", "B"):
+
+            velocidades.append(
+                obtener_velocidad_zona(
+                    zona,
+                    hora_pico
+                )
+            )
+
+    # Si no existe una zona operativa ni una
+    # via rapida identificada, conservar 12 km/h.
+
+    if (
+        zona_operativa is None
+        and categoria != "VIA_RAPIDA"
+    ):
+
+        velocidades.append(
+            velocidad_conservadora
+        )
+
+    # Una coincidencia parcial de nombres
+    # no confirma toda la longitud de la arista.
+
+    if fuente == "NOMBRE_NORMATIVO_PREVENTIVO":
+
+        velocidades.append(
+            velocidad_conservadora
+        )
+
+    if not velocidades:
+
+        velocidades.append(
+            velocidad_conservadora
+        )
+
+    return min(velocidades)
+  
+
+
+
+
+
+
 def obtener_velocidad_arista(
     arista,
     momento,
@@ -263,30 +384,59 @@ def obtener_velocidad_arista(
         restricciones
     )
 
-    if categoria == "VIA_RAPIDA":
+    informacion = arista.get(
+        "informacion_geografica"
+    )
+
+    # NUEVO MODELO HIBRIDO
+
+    if informacion is not None:
+
+        velocidad_planificada = (
+            obtener_velocidad_hibrida(
+                informacion,
+                configuracion,
+                hora_pico
+            )
+        )
+
+        modelo_velocidad = "HIBRIDO"
+
+    # MODELO ANTERIOR
+
+    elif categoria == "VIA_RAPIDA":
 
         velocidad_planificada = float(
-            configuracion[
-                "vias_rapidas"
-            ]["velocidad_kmh"]
+            configuracion["vias_rapidas"][
+                "velocidad_kmh"
+            ]
         )
+
+        modelo_velocidad = "ORIGINAL"
 
     elif categoria == "B":
 
-        velocidad_planificada = obtener_velocidad_zona(
-            "B",
-            hora_pico
+        velocidad_planificada = (
+            obtener_velocidad_zona(
+                "B",
+                hora_pico
+            )
         )
+
+        modelo_velocidad = "ORIGINAL"
 
     else:
 
-        # No asumir que una calle desconocida
-        # pertenece a la zona C.
-
         velocidad_planificada = min(
             float(datos["velocidad_kmh"])
-            for datos in configuracion["zonas"].values()
+            for datos in configuracion[
+                "zonas"
+            ].values()
         )
+
+        modelo_velocidad = "ORIGINAL"
+
+    # Limite de velocidad registrado en OSM.
 
     velocidad_maxima = interpretar_maxspeed(
         arista.get("maxspeed")
@@ -313,12 +463,19 @@ def obtener_velocidad_arista(
     return {
         **clasificacion,
         "hora_pico": hora_pico,
-        "velocidad_planificada_kmh": velocidad_planificada,
-        "velocidad_maxima_osm_kmh": velocidad_maxima,
-        "velocidad_aplicada_kmh": velocidad_aplicada
+        "modelo_velocidad": modelo_velocidad,
+        "velocidad_planificada_kmh": (
+            velocidad_planificada
+        ),
+        "velocidad_maxima_osm_kmh": (
+            velocidad_maxima
+        ),
+        "velocidad_aplicada_kmh": (
+            velocidad_aplicada
+        ),
+        "informacion_geografica": informacion
     }
-
-
+  
 # ==========================================
 # CALCULAR TIEMPO DE UNA ARISTA
 # ==========================================
@@ -462,6 +619,7 @@ def estimar_arista(
         for segmento in segmentos
     )
 
+    
     return {
         "origen": arista["origen"],
         "destino": arista["destino"],
@@ -476,19 +634,27 @@ def estimar_arista(
         "fin": momento_actual.isoformat(),
         "duracion_segundos": duracion,
         "duracion_minutos": duracion / 60,
-        "segmentos": segmentos
+        "segmentos": segmentos,
+        "informacion_geografica": arista.get(
+            "informacion_geografica"
+        ),
+        "modelo_velocidad": (
+            "HIBRIDO"
+            if arista.get("informacion_geografica") is not None
+            else "ORIGINAL"
+        )
     }
-
-
+      
+         
 # ==========================================
 # ESTIMAR TIEMPO DE UNA RUTA COMPLETA
 # ==========================================
 
 def estimar_tiempo_ruta(
     resultado_ruta,
-    momento_salida
+    momento_salida,
+    usar_modelo_hibrido=False
 ):
-
     if not isinstance(momento_salida, datetime):
 
         raise TypeError(
@@ -525,7 +691,16 @@ def estimar_tiempo_ruta(
 
     tiempo_clasificacion = Counter()
 
+  
     for arista in resultado_ruta["ruta_aristas"]:
+
+        arista = dict(arista)
+
+        arista.pop("informacion_geografica", None)
+
+        if usar_modelo_hibrido:
+
+            arista = preparar_arista_hibrida(arista)
 
         estimacion = estimar_arista(
             arista,
@@ -574,6 +749,48 @@ def estimar_tiempo_ruta(
             "con la distancia de la ruta."
         )
 
+    distribucion_operativa = Counter()
+
+    distribucion_fuentes = Counter()
+
+    distancia_operativa = Counter()
+
+    for arista in detalle:
+
+        informacion = arista.get(
+            "informacion_geografica"
+        )
+
+        if informacion is None:
+
+            continue
+
+        zona = (
+            informacion["zona_operativa"]
+            or "SIN_ASIGNAR"
+        )
+
+        fuente = informacion["fuente_operativa"]
+
+        distribucion_operativa[zona] += 1
+
+        distribucion_fuentes[fuente] += 1
+
+        distancia_operativa[zona] += (
+            arista["longitud_m"]
+        )
+
+    aristas_clasificadas = sum(
+        distribucion_operativa[zona]
+        for zona in ("A", "B", "C")
+    )
+
+    porcentaje_clasificado = (
+        aristas_clasificadas / len(detalle) * 100
+        if detalle
+        else 0.0
+    )
+ 
     velocidad_promedio = (
         distancia_total * 3.6 / segundos_totales
         if segundos_totales > 0
@@ -602,6 +819,40 @@ def estimar_tiempo_ruta(
         "tiempo_por_clasificacion_segundos": dict(
             tiempo_clasificacion
         ),
+
+        "modelo_velocidad": (
+            "HIBRIDO"
+            if usar_modelo_hibrido
+            else "ORIGINAL"
+        ),
+
+        "modelo_hibrido_activo": (
+            usar_modelo_hibrido
+        ),
+
+        "distribucion_zonas_operativas": dict(
+            distribucion_operativa
+        ),
+
+        "distribucion_fuentes_operativas": dict(
+            distribucion_fuentes
+        ),
+
+        "distancia_por_zona_operativa_m": dict(
+            distancia_operativa
+        ),
+
+        "aristas_con_zona_operativa": (
+            aristas_clasificadas
+        ),
+
+        "porcentaje_zona_operativa": round(
+            porcentaje_clasificado,
+            4
+        ),
+
+        "clasificacion_geografica_definitiva": False,
+      
         "detalle_aristas": detalle,
         "normativa_ficticia": True,
         "estimacion_provisional": True,
@@ -791,7 +1042,3 @@ def main():
             print(f"\nError: {error}")
 
 
-if __name__ == "__main__":
-
-    main()
-          
