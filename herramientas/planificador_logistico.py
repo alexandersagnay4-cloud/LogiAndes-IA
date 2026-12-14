@@ -1,4 +1,3 @@
-
 import json
 from datetime import datetime
 from functools import lru_cache
@@ -36,7 +35,7 @@ def distancia_entre(origen, destino):
     return obtener_distancia(origen, destino)
 
 
-def preparar_pedidos(pedidos):
+def preparar_pedidos(pedidos, momento_salida=None):
 
     resultado = []
 
@@ -65,6 +64,20 @@ def preparar_pedidos(pedidos):
                 "Urgente debe ser True o False."
             )
 
+        limite = pedido.get("hora_limite")
+        if limite is not None:
+            if not isinstance(limite, str):
+                raise ValueError("Hora limite debe ser texto ISO local.")
+            try:
+                limite = datetime.fromisoformat(limite)
+            except ValueError:
+                raise ValueError("Hora limite: use AAAA-MM-DD HH:MM.")
+            if limite.tzinfo is not None:
+                raise ValueError("Hora limite debe ser local.")
+            if momento_salida is not None and limite <= momento_salida:
+                raise ValueError("Hora limite debe ser posterior a la salida.")
+            limite = limite.isoformat()
+
         zona = clasificar_mercado(mercado)
 
         identificador = str(
@@ -90,6 +103,7 @@ def preparar_pedidos(pedidos):
                 "mercado": mercado,
                 "cajas": cantidad,
                 "urgente": urgente,
+                "hora_limite": limite,
                 "zona": zona,
                 "producto": pedido.get(
                     "producto", "No especificado"
@@ -108,6 +122,7 @@ def ordenar_candidatos(pedidos, origen):
         pedidos,
         key=lambda pedido: (
             not pedido["urgente"],
+            pedido.get("hora_limite") or "9999-12-31T23:59:59",
             pedido["zona"] != "A",
             -pedido["cajas"],
             distancia_entre(
@@ -307,6 +322,10 @@ def construir_viaje(
                 ]
             )
 
+            if pedido.get("hora_limite") and momento >= datetime.fromisoformat(pedido["hora_limite"]):
+                valido = False
+                break
+
             distancia_total += recorrido[
                 "distancia_km"
             ]
@@ -389,7 +408,8 @@ def construir_viaje(
 def planificar_despachos(
     pedidos,
     momento_salida,
-    es_feriado=False
+    es_feriado=False,
+    camion_id=None
 ):
 
     if not isinstance(momento_salida, datetime):
@@ -402,7 +422,17 @@ def planificar_despachos(
             "Utilice fecha y hora local."
         )
 
-    pendientes = preparar_pedidos(pedidos)
+    if camion_id is None:
+        flota_activa = FLOTA
+    else:
+        if not isinstance(camion_id, str):
+            raise ValueError("Camion invalido.")
+        camion_id = camion_id.strip().upper()
+        if camion_id not in FLOTA:
+            raise ValueError("Camion invalido: use LA-01, LA-02 o LA-03.")
+        flota_activa = (camion_id,)
+
+    pendientes = preparar_pedidos(pedidos, momento_salida)
 
     ids = [p["id"] for p in pendientes]
 
@@ -422,7 +452,7 @@ def planificar_despachos(
             "disponible": momento_salida,
             "jornada": 0.0
         }
-        for camion in FLOTA
+        for camion in flota_activa
     }
 
     while pendientes:
@@ -430,7 +460,7 @@ def planificar_despachos(
         progreso = False
 
         orden_flota = sorted(
-            FLOTA,
+            flota_activa,
             key=lambda camion: (
                 estado_flota[camion]["disponible"],
                 -obtener_camion(camion)["capacidad_cajas"]
@@ -514,6 +544,8 @@ def planificar_despachos(
         "fecha": momento_salida.date().isoformat(),
         "algoritmo": "HEURISTICA_CVRP_CON_PRIORIDADES",
         "planta": PLANTA,
+        "camion_solicitado": camion_id,
+        "flota_activa": list(flota_activa),
         "cantidad_viajes": len(viajes),
         "cajas_solicitadas": cajas_solicitadas,
         "cajas_entregadas_planificadas": cajas_entregadas,
@@ -589,4 +621,3 @@ if __name__ == "__main__":
         )
 
     print("\nPlan guardado en plan_despachos.json")
-   

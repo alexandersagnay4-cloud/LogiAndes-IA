@@ -1,4 +1,3 @@
-
 from datetime import datetime
 from pathlib import Path
 import json
@@ -30,11 +29,12 @@ def consultar_mercados(consulta):
     return consultar_lugares(consulta)
 
 
-def ejecutar_planificacion(pedidos, salida):
+def ejecutar_planificacion(pedidos, salida, camion_id=None):
 
     plan = planificar_despachos(
         pedidos,
-        salida
+        salida,
+        camion_id=camion_id
     )
 
     RESULTADOS.mkdir(
@@ -84,6 +84,7 @@ def resumir_plan(plan):
             entregas.append({
                 "mercado": entrega["destino"],
                 "cajas": entrega["pedido"]["cajas"],
+                "hora_limite": entrega["pedido"].get("hora_limite"),
                 "llegada": recorrido[
                     "hora_llegada_estimada"
                 ],
@@ -116,6 +117,7 @@ def resumir_plan(plan):
     return {
         "estado": plan["estado"],
         "fecha": plan["fecha"],
+        "camion_solicitado": plan.get("camion_solicitado"),
         "cantidad_viajes": plan["cantidad_viajes"],
         "cajas_solicitadas": plan["cajas_solicitadas"],
         "cajas_asignadas": plan[
@@ -176,4 +178,3 @@ def explicar_plan_con_ia(plan):
     """
 
     return generar_respuesta(prompt)
-      

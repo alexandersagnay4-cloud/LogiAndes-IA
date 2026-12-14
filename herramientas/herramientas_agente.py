@@ -1,4 +1,3 @@
-
 from datetime import datetime
 import json
 import re
@@ -30,6 +29,7 @@ class PedidoLogistico(BaseModel):
 
     cajas: int = Field(
         gt=0,
+        le=200,
         strict=True,
         description="Cantidad de cajas solicitadas"
     )
@@ -47,6 +47,9 @@ class PedidoLogistico(BaseModel):
     urgente: bool = Field(
         description="Indica si el pedido es urgente"
     )
+
+
+    hora_limite: str | None = Field(default=None, description="Limite exclusivo de fin de descarga, AAAA-MM-DD HH:MM local; None si no se especifica")
 
 
 # HERRAMIENTA 1: Normativa
@@ -87,7 +90,8 @@ def herramienta_mercados(consulta: str) -> str:
 @tool
 def herramienta_planificar(
     pedidos: list[PedidoLogistico],
-    fecha_salida: str
+    fecha_salida: str,
+    camion_id: str | None = None
 ) -> str:
     """
     Genera un plan logistico provisional mediante CVRP.
@@ -98,6 +102,8 @@ def herramienta_planificar(
     La fecha de salida debe tener el formato
     AAAA-MM-DD HH:MM.
 
+    Si el usuario exige un camion, pase su ID en camion_id.
+    None permite seleccion automatica. No sustituya un camion solicitado.
     Calcula vehiculos, rutas, distancias, tiempos,
     costos y pedidos pendientes.
 
@@ -144,7 +150,8 @@ def herramienta_planificar(
 
         resultado = ejecutar_planificacion(
             pedidos_normalizados,
-            salida
+            salida,
+            camion_id=camion_id
         )
 
         resumen = resumir_plan(
@@ -207,4 +214,3 @@ HERRAMIENTAS_LOGIANDES = [
     herramienta_ultimo_plan,
     consultar_registros
 ]
- 
