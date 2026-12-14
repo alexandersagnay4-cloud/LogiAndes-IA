@@ -869,13 +869,14 @@ def estimar_tiempo_ruta(
 # ESTIMAR RECORRIDO ENTRE MERCADOS
 # ==========================================
 
+
 def estimar_tiempo_mercados(
     id_origen,
     id_destino,
     camion_id,
-    momento_salida
+    momento_salida,
+    usar_modelo_hibrido=False
 ):
-
     ruta = calcular_ruta_restringida(
         id_origen,
         id_destino,
@@ -885,8 +886,10 @@ def estimar_tiempo_mercados(
 
     return estimar_tiempo_ruta(
         ruta,
-        momento_salida
+        momento_salida,
+        usar_modelo_hibrido=usar_modelo_hibrido
     )
+
 
 
 # ==========================================

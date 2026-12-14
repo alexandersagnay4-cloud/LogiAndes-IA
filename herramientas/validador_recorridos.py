@@ -138,6 +138,7 @@ def obtener_momentos_criticos(
 # VALIDAR RESTRICCIONES DE UNA ARISTA
 # ==========================================
 
+
 def validar_arista_recorrido(
     detalle,
     camion_id,
@@ -146,48 +147,26 @@ def validar_arista_recorrido(
     configuracion,
     es_feriado=False
 ):
-
     origen = detalle["origen"]
-
     destino = detalle["destino"]
-
     clave = detalle["clave"]
 
-    inicio = datetime.fromisoformat(
-        detalle["inicio"]
-    )
+    inicio = datetime.fromisoformat(detalle["inicio"])
+    fin = datetime.fromisoformat(detalle["fin"])
 
-    fin = datetime.fromisoformat(
-        detalle["fin"]
-    )
-
-    datos = grafo.get_edge_data(
-        origen,
-        destino,
-        clave
-    )
+    datos = grafo.get_edge_data(origen, destino, clave)
 
     if datos is None:
-
         raise ValueError(
-            f"Arista inexistente: "
-            f"{origen}, {destino}, {clave}"
+            f"Arista inexistente: {origen}, {destino}, {clave}"
         )
-
-    # Copia local: no modificar el grafo original.
 
     datos = dict(datos)
 
-    # Admitir atributos simples y listas.
-
     for atributo in ("highway", "access", "tunnel"):
-
-        datos[atributo] = obtener_valores(
-            datos.get(atributo)
-        )
+        datos[atributo] = obtener_valores(datos.get(atributo))
 
     camion = obtener_camion(camion_id)
-
     reglas = configuracion["restricciones_viales"]
 
     momentos = obtener_momentos_criticos(
@@ -197,11 +176,89 @@ def validar_arista_recorrido(
     )
 
     infracciones = []
-
+    alertas_preventivas = []
     advertencias = set()
 
     clasificacion = detalle["clasificacion"]
+    informacion = detalle.get("informacion_geografica")
 
+    zonas_confirmadas = set()
+    zonas_preventivas = set()
+
+    zona_operativa = None
+    fuente_operativa = "MODELO_ORIGINAL"
+
+    # MODELO ORIGINAL
+    if informacion is None:
+
+        if clasificacion in ("A", "B", "C"):
+            zonas_confirmadas.add(clasificacion)
+            zona_operativa = clasificacion
+
+        else:
+            advertencias.add(
+                "Zona geografica de la arista no determinada."
+            )
+
+    # MODELO HIBRIDO
+    else:
+
+        zona_operativa = informacion["zona_operativa"]
+        fuente_operativa = informacion["fuente_operativa"]
+
+        zonas_normativas = set(
+            informacion["zonas_normativas"]
+        )
+
+        zonas_experimentales = set(
+            informacion["zonas_experimentales"]
+        )
+
+        zonas_preventivas.update(
+            informacion["zonas_evaluacion_preventiva"]
+        )
+
+        zonas_preventivas.update(zonas_experimentales)
+
+        if informacion["zona_confirmada_por_nombre"]:
+            zonas_confirmadas.update(zonas_normativas)
+        else:
+            zonas_preventivas.update(zonas_normativas)
+
+        # No evaluar dos veces una misma zona.
+        zonas_preventivas.difference_update(
+            zonas_confirmadas
+        )
+
+        advertencias.update(
+            informacion.get("advertencias", [])
+        )
+
+        advertencias.update(
+            informacion.get("advertencias_operativas", [])
+        )
+
+        if zona_operativa is None:
+            advertencias.add(
+                "Zona operativa de la arista no determinada."
+            )
+
+        if informacion.get("geometria_reconstruida"):
+            advertencias.add(
+                "Geometria vial reconstruida entre nodos."
+            )
+
+        if zonas_experimentales:
+            advertencias.add(
+                "Clasificacion espacial experimental."
+            )
+
+        if not informacion.get("zona_geografica_verificada"):
+            advertencias.add(
+                "Limites geograficos no verificados."
+            )
+
+    # EVALUACION DINAMICA
     for momento in momentos:
 
         resultado = evaluar_arista(
@@ -211,53 +268,68 @@ def validar_arista_recorrido(
             reglas
         )
 
-        advertencias.update(
-            resultado["advertencias"]
-        )
+        advertencias.update(resultado["advertencias"])
 
         for motivo in resultado["motivos"]:
-
             infracciones.append({
                 "tipo": "RESTRICCION_VIAL",
                 "momento": momento.isoformat(),
                 "motivo": motivo
             })
 
-        # Solo evaluar zonas identificadas.
-        # No asumir que una via desconocida es C.
-
-        if clasificacion in ("A", "B", "C"):
+        # Restricciones normativas identificadas.
+        for zona in sorted(zonas_confirmadas):
 
             ingreso = evaluar_ingreso(
                 camion_id,
-                clasificacion,
+                zona,
                 momento,
                 cajas,
                 es_feriado=es_feriado
             )
 
             for motivo in ingreso["motivos"]:
-
                 infracciones.append({
                     "tipo": "RESTRICCION_ZONAL",
+                    "zona": zona,
                     "momento": momento.isoformat(),
                     "motivo": motivo
                 })
 
-    if clasificacion not in ("A", "B", "C"):
+        # Restricciones de zonas experimentales
+        # o identificadas parcialmente.
+        for zona in sorted(zonas_preventivas):
 
-        advertencias.add(
-            "Zona geografica de la arista "
-            "no determinada."
-        )
+            ingreso = evaluar_ingreso(
+                camion_id,
+                zona,
+                momento,
+                cajas,
+                es_feriado=es_feriado
+            )
+
+            for motivo in ingreso["motivos"]:
+                alertas_preventivas.append({
+                    "tipo": "RESTRICCION_ZONAL_PREVENTIVA",
+                    "zona": zona,
+                    "momento": momento.isoformat(),
+                    "motivo": motivo
+                })
 
     return {
         "permitido": not infracciones,
+        "requiere_revision_preventiva": bool(
+            alertas_preventivas
+        ),
         "origen": origen,
         "destino": destino,
         "clave": clave,
         "nombre": datos.get("name"),
         "clasificacion": clasificacion,
+        "zona_operativa": zona_operativa,
+        "fuente_operativa": fuente_operativa,
+        "zonas_confirmadas": sorted(zonas_confirmadas),
+        "zonas_preventivas": sorted(zonas_preventivas),
         "inicio": inicio.isoformat(),
         "fin": fin.isoformat(),
         "momentos_evaluados": [
@@ -265,13 +337,17 @@ def validar_arista_recorrido(
             for momento in momentos
         ],
         "infracciones": infracciones,
-        "advertencias": sorted(advertencias)
+        "alertas_preventivas": alertas_preventivas,
+        "advertencias": sorted(advertencias),
+        "informacion_geografica": informacion,
+        "zona_geografica_verificada": False
     }
-
+  
 
 # ==========================================
 # VALIDAR TODAS LAS ARISTAS
 # ==========================================
+
 
 def validar_aristas_recorrido(
     estimacion,
@@ -279,16 +355,16 @@ def validar_aristas_recorrido(
     cajas,
     es_feriado=False
 ):
-
     grafo = cargar_grafo()
-
     configuracion = cargar_configuracion()
 
     resultados = []
-
     infracciones = []
+    alertas_preventivas = []
 
     contador_advertencias = Counter()
+    contador_zonas = Counter()
+    contador_fuentes = Counter()
 
     for detalle in estimacion["detalle_aristas"]:
 
@@ -307,14 +383,31 @@ def validar_aristas_recorrido(
             resultado["advertencias"]
         )
 
-        for infraccion in resultado["infracciones"]:
+        zona = resultado["zona_operativa"] or "SIN_ASIGNAR"
 
+        contador_zonas[zona] += 1
+
+        contador_fuentes[
+            resultado["fuente_operativa"]
+        ] += 1
+
+        identificacion = {
+            "origen": resultado["origen"],
+            "destino": resultado["destino"],
+            "clave": resultado["clave"],
+            "nombre": resultado["nombre"]
+        }
+
+        for infraccion in resultado["infracciones"]:
             infracciones.append({
-                "origen": resultado["origen"],
-                "destino": resultado["destino"],
-                "clave": resultado["clave"],
-                "nombre": resultado["nombre"],
+                **identificacion,
                 **infraccion
+            })
+
+        for alerta in resultado["alertas_preventivas"]:
+            alertas_preventivas.append({
+                **identificacion,
+                **alerta
             })
 
     aristas_infractoras = sum(
@@ -322,25 +415,43 @@ def validar_aristas_recorrido(
         for resultado in resultados
     )
 
+    aristas_con_alertas = sum(
+        resultado["requiere_revision_preventiva"]
+        for resultado in resultados
+    )
+
     return {
         "permitido": not infracciones,
+        "requiere_revision_preventiva": bool(
+            alertas_preventivas
+        ),
+        "modelo_velocidad": estimacion.get(
+            "modelo_velocidad", "ORIGINAL"
+        ),
         "total_aristas": len(resultados),
         "aristas_sin_infracciones_detectadas": (
             len(resultados) - aristas_infractoras
         ),
         "aristas_con_infracciones": aristas_infractoras,
+        "aristas_con_alertas_preventivas": aristas_con_alertas,
         "total_infracciones": len(infracciones),
+        "total_alertas_preventivas": len(alertas_preventivas),
         "infracciones": infracciones,
+        "alertas_preventivas": alertas_preventivas,
         "advertencias": dict(contador_advertencias),
+        "distribucion_zonas_operativas": dict(contador_zonas),
+        "distribucion_fuentes_operativas": dict(contador_fuentes),
         "detalle_validacion": resultados,
         "zonas_geograficas_verificadas": False,
         "pendientes_verificadas": False
     }
 
 
+
 # ==========================================
 # VALIDAR RECORRIDO Y ENTREGA
 # ==========================================
+
 
 def validar_recorrido(
     id_origen,
@@ -348,35 +459,27 @@ def validar_recorrido(
     camion_id,
     momento_salida,
     cajas,
-    es_feriado=False
+    es_feriado=False,
+    usar_modelo_hibrido=False
 ):
-
     if not isinstance(momento_salida, datetime):
-
         raise TypeError(
             "La hora de salida debe ser datetime."
         )
 
     if momento_salida.tzinfo is not None:
-
         raise ValueError(
             "Utilice fecha y hora local."
         )
 
     id_origen = str(id_origen).strip().upper()
-
     id_destino = str(id_destino).strip().upper()
-
     camion_id = str(camion_id).strip().upper()
 
     zona_origen = clasificar_mercado(id_origen)
-
     zona_destino = clasificar_mercado(id_destino)
 
-    capacidad = validar_capacidad(
-        camion_id,
-        cajas
-    )
+    capacidad = validar_capacidad(camion_id, cajas)
 
     resultado = {
         "id_origen": id_origen,
@@ -388,6 +491,10 @@ def validar_recorrido(
         "hora_salida": momento_salida.isoformat(),
         "es_feriado": es_feriado,
         "capacidad": capacidad,
+        "modelo_hibrido_activo": usar_modelo_hibrido,
+        "modelo_velocidad": (
+            "HIBRIDO" if usar_modelo_hibrido else "ORIGINAL"
+        ),
         "ruta_disponible": None,
         "estimacion": None,
         "validacion_aristas": None,
@@ -395,6 +502,9 @@ def validar_recorrido(
         "ingreso_destino": None,
         "descarga": None,
         "motivos": [],
+        "alertas_preventivas": [],
+        "total_alertas_preventivas": 0,
+        "requiere_revision_preventiva": False,
         "normativa_ficticia": True,
         "cumplimiento_integral_verificado": False,
         "zonas_geograficas_verificadas": False,
@@ -405,8 +515,7 @@ def validar_recorrido(
         "jornada_acumulada_verificada": False
     }
 
-    # Detener el proceso si la carga es incompatible.
-
+    # VALIDAR CAPACIDAD
     if not capacidad["permitido"]:
 
         resultado["estado"] = "NO_FACTIBLE"
@@ -417,18 +526,13 @@ def validar_recorrido(
 
         return resultado
 
-    # Evitar registrar una entrega ficticia
-    # entre el mismo mercado.
-
     if id_origen == id_destino:
-
         raise ValueError(
             "El origen y destino de una entrega "
             "deben ser diferentes."
         )
 
-    # Evaluar el mercado de origen.
-
+    # VALIDAR INGRESO EN EL ORIGEN
     ingreso_origen = evaluar_ingreso(
         camion_id,
         zona_origen,
@@ -439,21 +543,20 @@ def validar_recorrido(
 
     resultado["ingreso_origen"] = ingreso_origen
 
-    # Calcular ruta y estimar tiempos.
-
+    # CALCULAR RUTA Y TIEMPOS
     try:
 
         estimacion = estimar_tiempo_mercados(
             id_origen,
             id_destino,
             camion_id,
-            momento_salida
+            momento_salida,
+            usar_modelo_hibrido=usar_modelo_hibrido
         )
 
     except nx.NetworkXNoPath:
 
         resultado["ruta_disponible"] = False
-
         resultado["estado"] = "NO_FACTIBLE"
 
         resultado["motivos"].append(
@@ -467,11 +570,8 @@ def validar_recorrido(
         if str(error).startswith(
             "No existe una ruta entre los mercados"
         ):
-
             resultado["ruta_disponible"] = False
-
             resultado["estado"] = "NO_FACTIBLE"
-
             resultado["motivos"].append(str(error))
 
             return resultado
@@ -479,15 +579,13 @@ def validar_recorrido(
         raise
 
     resultado["ruta_disponible"] = True
-
     resultado["estimacion"] = estimacion
 
     llegada = datetime.fromisoformat(
         estimacion["hora_llegada_estimada"]
     )
 
-    # Validacion dinamica durante la circulacion.
-
+    # VALIDAR CIRCULACION
     validacion_aristas = validar_aristas_recorrido(
         estimacion,
         camion_id,
@@ -495,12 +593,21 @@ def validar_recorrido(
         es_feriado
     )
 
-    resultado["validacion_aristas"] = (
-        validacion_aristas
+    resultado["validacion_aristas"] = validacion_aristas
+
+    resultado["alertas_preventivas"] = (
+        validacion_aristas["alertas_preventivas"]
     )
 
-    # Evaluar el ingreso al mercado de destino.
+    resultado["total_alertas_preventivas"] = (
+        validacion_aristas["total_alertas_preventivas"]
+    )
 
+    resultado["requiere_revision_preventiva"] = (
+        validacion_aristas["requiere_revision_preventiva"]
+    )
+
+    # VALIDAR INGRESO AL DESTINO
     ingreso_destino = evaluar_ingreso(
         camion_id,
         zona_destino,
@@ -511,8 +618,7 @@ def validar_recorrido(
 
     resultado["ingreso_destino"] = ingreso_destino
 
-    # Evaluar descarga inmediata.
-
+    # VALIDAR DESCARGA INMEDIATA
     descarga = evaluar_descarga(
         camion_id,
         id_destino,
@@ -554,45 +660,42 @@ def validar_recorrido(
         duracion_total
     )
 
-    # Consolidar motivos de incumplimiento.
-
+    # CONSOLIDAR INCUMPLIMIENTOS
     for motivo in ingreso_origen["motivos"]:
-
         resultado["motivos"].append(
             f"Origen: {motivo}"
         )
 
     if not validacion_aristas["permitido"]:
-
         resultado["motivos"].append(
-            "Se detectaron restricciones "
-            "durante la circulacion."
+            "Se detectaron restricciones durante la circulacion."
         )
 
     for motivo in ingreso_destino["motivos"]:
-
         resultado["motivos"].append(
             f"Destino: {motivo}"
         )
 
     for motivo in descarga["motivos"]:
-
         resultado["motivos"].append(
             f"Descarga: {motivo}"
         )
 
+    # DETERMINAR ESTADO FINAL
     if resultado["motivos"]:
 
         resultado["estado"] = "NO_FACTIBLE"
 
+    elif resultado["requiere_revision_preventiva"]:
+
+        resultado["estado"] = "REQUIERE_REVISION_PREVENTIVA"
+
     else:
 
-        resultado["estado"] = (
-            "FACTIBLE_PROVISIONAL"
-        )
+        resultado["estado"] = "FACTIBLE_PROVISIONAL"
 
     return resultado
-
+  
 
 # ==========================================
 # MOSTRAR RESULTADOS
