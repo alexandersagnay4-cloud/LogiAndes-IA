@@ -200,17 +200,15 @@ def construir_viaje(
     camion,
     momento_salida,
     jornada_previa=0,
-    es_feriado=False
+    es_feriado=False,
+    orden_estricto=False
 ):
 
     datos_camion = obtener_camion(camion)
 
     capacidad = datos_camion["capacidad_cajas"]
 
-    candidatos = ordenar_candidatos(
-        pedidos,
-        PLANTA
-    )
+    candidatos = list(pedidos) if orden_estricto else ordenar_candidatos(pedidos, PLANTA)
 
     # Seleccionar una carga inicial compatible.
     seleccionados = []
@@ -229,6 +227,9 @@ def construir_viaje(
             carga += pedido["cajas"]
 
             mercados.add(pedido["mercado"])
+
+    if orden_estricto and len(seleccionados) != len(candidatos):
+        return None
 
     if not seleccionados:
         return None
@@ -257,10 +258,7 @@ def construir_viaje(
 
         while pendientes:
 
-            pedido = ordenar_candidatos(
-                pendientes,
-                origen
-            )[0]
+            pedido = pendientes[0] if orden_estricto else ordenar_candidatos(pendientes, origen)[0]
 
             destino = pedido["mercado"]
 
@@ -404,6 +402,8 @@ def construir_viaje(
 
         # Retirar el pedido de menor prioridad
         # e intentar nuevamente.
+        if orden_estricto:
+            return None
         seleccionados.pop()
 
     return None
@@ -625,4 +625,3 @@ if __name__ == "__main__":
         )
 
     print("\nPlan guardado en plan_despachos.json")
-

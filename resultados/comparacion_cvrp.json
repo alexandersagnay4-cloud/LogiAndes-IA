@@ -1,0 +1,1822 @@
+{
+  "heuristica": {
+    "viajes": 3,
+    "cajas": 350,
+    "costo_usd": 122.96,
+    "distancia_km": 59.109,
+    "jornada_minutos": 338.96216448333337,
+    "secuencias": [
+      [
+        "MER-046",
+        "MER-012"
+      ],
+      [
+        "MER-047"
+      ],
+      [
+        "MER-024"
+      ]
+    ],
+    "segundos": 139.533
+  },
+  "fuerza_bruta": {
+    "secuencia": [
+      [
+        "MER-046"
+      ],
+      [
+        "MER-012"
+      ],
+      [
+        "MER-047",
+        "MER-024"
+      ]
+    ],
+    "factible": true,
+    "viajes": 3,
+    "cajas": 350,
+    "costo_usd": 112.17,
+    "distancia_km": 50.512,
+    "jornada_minutos": 306.8172436,
+    "secuencias": [
+      [
+        "MER-046"
+      ],
+      [
+        "MER-012"
+      ],
+      [
+        "MER-047",
+        "MER-024"
+      ]
+    ]
+  },
+  "candidatos_capacidad": 100,
+  "factibles": 14,
+  "segundos_fuerza_bruta": 5932.129,
+  "evaluaciones": [
+    {
+      "secuencia": [
+        [
+          "MER-046",
+          "MER-012"
+        ],
+        [
+          "MER-047",
+          "MER-024"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046",
+          "MER-012"
+        ],
+        [
+          "MER-024",
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046",
+          "MER-024"
+        ],
+        [
+          "MER-012",
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046",
+          "MER-024"
+        ],
+        [
+          "MER-047",
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012",
+          "MER-046"
+        ],
+        [
+          "MER-047",
+          "MER-024"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012",
+          "MER-046"
+        ],
+        [
+          "MER-024",
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012",
+          "MER-047"
+        ],
+        [
+          "MER-046",
+          "MER-024"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012",
+          "MER-047"
+        ],
+        [
+          "MER-024",
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047",
+          "MER-012"
+        ],
+        [
+          "MER-046",
+          "MER-024"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047",
+          "MER-012"
+        ],
+        [
+          "MER-024",
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047",
+          "MER-024"
+        ],
+        [
+          "MER-046",
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047",
+          "MER-024"
+        ],
+        [
+          "MER-012",
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024",
+          "MER-046"
+        ],
+        [
+          "MER-012",
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024",
+          "MER-046"
+        ],
+        [
+          "MER-047",
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024",
+          "MER-047"
+        ],
+        [
+          "MER-046",
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024",
+          "MER-047"
+        ],
+        [
+          "MER-012",
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-047",
+          "MER-024"
+        ]
+      ],
+      "factible": true,
+      "viajes": 3,
+      "cajas": 350,
+      "costo_usd": 112.17,
+      "distancia_km": 50.512,
+      "jornada_minutos": 306.8172436,
+      "secuencias": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-047",
+          "MER-024"
+        ]
+      ]
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-012",
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": true,
+      "viajes": 3,
+      "cajas": 350,
+      "costo_usd": 118.68,
+      "distancia_km": 55.38,
+      "jornada_minutos": 328.7867770666667,
+      "secuencias": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-012",
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ]
+      ]
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046",
+          "MER-012"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": true,
+      "viajes": 3,
+      "cajas": 350,
+      "costo_usd": 122.96,
+      "distancia_km": 59.109,
+      "jornada_minutos": 338.96216448333337,
+      "secuencias": [
+        [
+          "MER-046",
+          "MER-012"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ]
+      ]
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024",
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046",
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-047",
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": true,
+      "viajes": 3,
+      "cajas": 350,
+      "costo_usd": 118.23,
+      "distancia_km": 54.958,
+      "jornada_minutos": 327.9417541166667,
+      "secuencias": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-047",
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ]
+      ]
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046",
+          "MER-047"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": true,
+      "viajes": 3,
+      "cajas": 350,
+      "costo_usd": 122.31,
+      "distancia_km": 58.639,
+      "jornada_minutos": 336.7341859,
+      "secuencias": [
+        [
+          "MER-046",
+          "MER-047"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ]
+      ]
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-047",
+          "MER-024"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046",
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-012",
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046",
+          "MER-024"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-047",
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-024",
+          "MER-047"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046",
+          "MER-024"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-047",
+          "MER-024"
+        ]
+      ],
+      "factible": true,
+      "viajes": 3,
+      "cajas": 350,
+      "costo_usd": 112.17,
+      "distancia_km": 50.512,
+      "jornada_minutos": 306.8172436,
+      "secuencias": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-047",
+          "MER-024"
+        ]
+      ]
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046",
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": true,
+      "viajes": 3,
+      "cajas": 350,
+      "costo_usd": 122.31,
+      "distancia_km": 58.639,
+      "jornada_minutos": 336.7341859,
+      "secuencias": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046",
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ]
+      ]
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012",
+          "MER-046"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": true,
+      "viajes": 3,
+      "cajas": 350,
+      "costo_usd": 122.44,
+      "distancia_km": 58.323,
+      "jornada_minutos": 340.29294591666667,
+      "secuencias": [
+        [
+          "MER-012",
+          "MER-046"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ]
+      ]
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-024",
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046",
+          "MER-024"
+        ],
+        [
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012",
+          "MER-046"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-046",
+          "MER-024"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-047",
+          "MER-046"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012",
+          "MER-047"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-024",
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-047",
+          "MER-024"
+        ],
+        [
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012",
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-046",
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024",
+          "MER-046"
+        ],
+        [
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-047",
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024",
+          "MER-047"
+        ],
+        [
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047"
+        ],
+        [
+          "MER-046",
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": true,
+      "viajes": 3,
+      "cajas": 350,
+      "costo_usd": 122.88,
+      "distancia_km": 59.109,
+      "jornada_minutos": 338.26522431666666,
+      "secuencias": [
+        [
+          "MER-047"
+        ],
+        [
+          "MER-046",
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ]
+      ]
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047",
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": true,
+      "viajes": 3,
+      "cajas": 350,
+      "costo_usd": 121.86,
+      "distancia_km": 57.898,
+      "jornada_minutos": 338.32082893333336,
+      "secuencias": [
+        [
+          "MER-047",
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ]
+      ]
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047"
+        ],
+        [
+          "MER-046",
+          "MER-024"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047",
+          "MER-046"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046",
+          "MER-024"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047"
+        ],
+        [
+          "MER-012",
+          "MER-046"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047",
+          "MER-012"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024",
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047",
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-046",
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047"
+        ],
+        [
+          "MER-024",
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047",
+          "MER-024"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-012",
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047",
+          "MER-024"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-012",
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-046",
+          "MER-012"
+        ],
+        [
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024",
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-047",
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-046",
+          "MER-047"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024",
+          "MER-046"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046",
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-012",
+          "MER-046"
+        ],
+        [
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-047",
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-012",
+          "MER-047"
+        ],
+        [
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-046",
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-047",
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024",
+          "MER-047"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-012",
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-047",
+          "MER-012"
+        ],
+        [
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024",
+          "MER-047"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": true,
+      "viajes": 4,
+      "cajas": 350,
+      "costo_usd": 146.39,
+      "distancia_km": 68.32,
+      "jornada_minutos": 372.2252347333333,
+      "secuencias": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ]
+      ]
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": true,
+      "viajes": 4,
+      "cajas": 350,
+      "costo_usd": 146.39,
+      "distancia_km": 68.32,
+      "jornada_minutos": 372.2252347333333,
+      "secuencias": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ]
+      ]
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-046"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": true,
+      "viajes": 4,
+      "cajas": 350,
+      "costo_usd": 146.39,
+      "distancia_km": 68.32,
+      "jornada_minutos": 372.2252347333333,
+      "secuencias": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ]
+      ]
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": true,
+      "viajes": 4,
+      "cajas": 350,
+      "costo_usd": 146.26,
+      "distancia_km": 68.32,
+      "jornada_minutos": 371.0636678166667,
+      "secuencias": [
+        [
+          "MER-047"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ]
+      ]
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-024"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-047"
+        ],
+        [
+          "MER-024"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-047"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-046"
+        ],
+        [
+          "MER-012"
+        ]
+      ],
+      "factible": false
+    },
+    {
+      "secuencia": [
+        [
+          "MER-024"
+        ],
+        [
+          "MER-047"
+        ],
+        [
+          "MER-012"
+        ],
+        [
+          "MER-046"
+        ]
+      ],
+      "factible": false
+    }
+  ],
+  "alcance": "Un camion, entregas completas, salida inmediata tras retorno, rutas alternativas limitadas; sin garantia de optimo global"
+}
