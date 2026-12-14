@@ -1,6 +1,9 @@
 import json
 import re
 
+from herramientas.flujo_multimodal import (
+    iniciar_flujo_multimodal
+)  
 from agentes.agente_normativa import consultar_normativa
 from agentes.agente_accion import (
     registrar_despacho, consultar_registros, validar_datos_obligatorios,
@@ -37,8 +40,8 @@ def mostrar_menu():
     print("8. Abrir mapa interactivo")
     print("9. Registrar despacho con confirmacion")
     print("10. Consultar historial de despachos")
-    print("11. Salir")
-
+    print("11. Planificar despacho desde una imagen")
+    print("12. Salir")
     print("=" * 55)
 
 
@@ -372,6 +375,24 @@ def main():
                 print(consultar_registros.invoke({}))
 
             elif opcion == "11":
+
+                resultado = iniciar_flujo_multimodal()
+
+                if resultado is not None:
+
+                    mostrar_plan(resultado["plan"])
+
+                    print(
+                        "\nMapa:",
+                        resultado["archivo_mapa"]
+                    )
+
+                    print(
+                        "JSON:",
+                        resultado["archivo_json"]
+                    )
+
+            elif opcion == "12":
 
                 print("Gracias por utilizar LogiAndes-IA.")
 
