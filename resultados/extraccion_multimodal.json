@@ -1,0 +1,31 @@
+{
+    "estado": "PENDIENTE_CONFIRMACION",
+    "modelo": "gemini-3.5-flash-lite",
+    "archivo": "nota_pedido_san_roque.png",
+    "es_pedido": true,
+    "pedidos": [
+        {
+            "mercado": "San Roque",
+            "cajas": 80,
+            "producto": "Leche entera 1 L (caja x 12)",
+            "comerciante": "Rosa Quishpe",
+            "urgente": true,
+            "hora_limite": "15/12/2026 8:00"
+        }
+    ],
+    "observaciones": [],
+    "validaciones": [
+        {
+            "pedido": 1,
+            "campos_completos": true,
+            "errores": []
+        }
+    ],
+    "tokens": {
+        "entrada": 1562,
+        "salida": 121,
+        "total": 1683
+    },
+    "confirmacion_usuario": false,
+    "planificacion_ejecutada": false
+}
