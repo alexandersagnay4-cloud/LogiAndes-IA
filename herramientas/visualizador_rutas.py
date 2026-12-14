@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 from html import escape
@@ -175,12 +174,24 @@ def generar_mapa_plan(
         )
     ).add_to(mapa)
 
+    resumen_viajes = []
     for indice, viaje in enumerate(plan["viajes"]):
 
         color = COLORES[indice % len(COLORES)]
 
-        identificador = viaje["id_viaje"]
-        camion = viaje["camion"]
+        identificador = escape(str(viaje["id_viaje"]))
+        camion = escape(str(viaje["camion"]))
+        evaluacion = viaje["evaluacion"]
+        costo = evaluacion["costos"]["costo_total_usd"]
+        distancia = evaluacion["distancia_total_km"]
+        carga = viaje["cajas_transportadas"]
+        capacidad = viaje["capacidad_cajas"]
+        resumen_viajes.append(f"""
+            <div style="border-left:5px solid {color};padding:5px 8px;margin:6px 0;background:#f4f6f8">
+            <b>{identificador} · {camion}</b><br>
+            {carga}/{capacidad} cajas · {distancia:.3f} km<br>
+            USD {costo:.2f} · {evaluacion['jornada']['duracion_viaje_minutos']:.1f} min
+            </div>""")
 
         capa = folium.FeatureGroup(
             name=f"{identificador} - {camion}",
@@ -237,6 +248,7 @@ def generar_mapa_plan(
                 {recorrido['hora_fin_descarga_estimada'][:19]}<br>
                 <b>Distancia:</b>
                 {recorrido['distancia_km']:.2f} km<br>
+                <b>Costo del viaje:</b> USD {costo:.2f}<br>
                 <b>Estado:</b>
                 {recorrido['estado']}
             </div>
@@ -244,14 +256,20 @@ def generar_mapa_plan(
 
             folium.Marker(
                 location=posicion,
-                tooltip=f"{orden}. {nombre}",
+                tooltip=f"{identificador} · Parada {orden}: {nombre}",
                 popup=folium.Popup(
                     popup,
                     max_width=320
                 ),
-                icon=folium.Icon(
-                    color=color,
-                    icon="shopping-cart"
+                icon=folium.DivIcon(
+                    icon_size=(58, 34),
+                    icon_anchor=(29, 17),
+                    class_name="logiandes-stop",
+                    html=f"""<div style="background:{color};color:white;
+                    border:2px solid white;border-radius:18px;
+                    box-shadow:0 2px 6px #555;text-align:center;
+                    font:bold 13px Arial;line-height:30px;width:58px;">
+                    V{indice + 1}-{orden}</div>"""
                 )
             ).add_to(capa)
 
@@ -318,6 +336,9 @@ def generar_mapa_plan(
         border-radius:8px;
         font-family:Arial;
         font-size:13px;
+        max-height:75vh;
+        max-width:calc(100vw - 100px);
+        overflow-y:auto;
         box-shadow:0 2px 8px #999;
     ">
         <h3 style="margin:0 0 8px 0;">
@@ -333,6 +354,9 @@ def generar_mapa_plan(
         Distancia: {plan['distancia_total_km']:.3f} km<br>
         Costo: USD {plan['costo_total_usd']:.2f}<br>
         <hr>
+        {"".join(resumen_viajes)}
+        <hr>
+        V1-2: viaje 1, parada 2<br>
         Linea continua: entregas<br>
         Linea discontinua: retorno<br>
         <small>Normativa ficticia.<br>
@@ -398,4 +422,3 @@ if __name__ == "__main__":
     resultado = generar_mapa_plan(plan)
 
     print(f"Mapa generado: {resultado}")
- 

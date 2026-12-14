@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_e5eebf988c93db82ba1bda832f14a765 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+    <div style="
+        position:fixed;
+        top:15px;
+        left:60px;
+        z-index:9999;
+        background:white;
+        color:#222;
+        padding:14px;
+        border:1px solid #aaa;
+        border-radius:8px;
+        font-family:Arial;
+        font-size:13px;
+        max-height:75vh;
+        max-width:calc(100vw - 100px);
+        overflow-y:auto;
+        box-shadow:0 2px 8px #999;
+    ">
+        <h3 style="margin:0 0 8px 0;">
+            LogiAndes-IA
+        </h3>
+        <b>Planificacion logistica inteligente</b><br>
+        Fecha: 2026-12-15<br>
+        Viajes: 3<br>
+        Cajas asignadas:
+        350
+        / 350<br>
+        Cajas pendientes: 0<br>
+        Distancia: 59.109 km<br>
+        Costo: USD 122.96<br>
+        <hr>
+        
+            <div style="border-left:5px solid blue;padding:5px 8px;margin:6px 0;background:#f4f6f8">
+            <b>VIA-001 · LA-02</b><br>
+            200/200 cajas · 15.151 km<br>
+            USD 36.79 · 110.0 min
+            </div>
+            <div style="border-left:5px solid red;padding:5px 8px;margin:6px 0;background:#f4f6f8">
+            <b>VIA-002 · LA-02</b><br>
+            60/200 cajas · 17.290 km<br>
+            USD 36.63 · 91.7 min
+            </div>
+            <div style="border-left:5px solid green;padding:5px 8px;margin:6px 0;background:#f4f6f8">
+            <b>VIA-003 · LA-02</b><br>
+            90/200 cajas · 26.668 km<br>
+            USD 49.54 · 137.3 min
+            </div>
+        <hr>
+        V1-2: viaje 1, parada 2<br>
+        Linea continua: entregas<br>
+        Linea discontinua: retorno<br>
+        <small>Normativa ficticia.<br>
+        Factibilidad provisional.</small>
+    </div>
+    
+    
+            <div class="folium-map" id="map_e5eebf988c93db82ba1bda832f14a765" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_e5eebf988c93db82ba1bda832f14a765 = L.map(
+                "map_e5eebf988c93db82ba1bda832f14a765",
+                {
+                    center: [-0.26012, -78.531237],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_e5eebf988c93db82ba1bda832f14a765);
+
+            
+
+        
+    
+            var tile_layer_26d43cb34b2de1444c5d3ab0a6f51b5c = L.tileLayer(
+                "https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; OpenStreetMap contributors, Tiles style by HOT, hosted by OpenStreetMap France",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_26d43cb34b2de1444c5d3ab0a6f51b5c.addTo(map_e5eebf988c93db82ba1bda832f14a765);
+        
+    
+            var marker_e9f737ea3b88381571284b90eb556bfd = L.marker(
+                [-0.26012, -78.531237],
+                {
+}
+            ).addTo(map_e5eebf988c93db82ba1bda832f14a765);
+        
+    
+            var icon_67a982509e462a990a4fcd5dd72e9030 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_22c321568df38afae2b977db9c229583 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a98bec854dcfef48f4600e831399be41 = $(`<div id="html_a98bec854dcfef48f4600e831399be41" style="width: 100.0%; height: 100.0%;"><b>Planta de distribucion</b><br>Referencia: Mercado Quito Sur</div>`)[0];
+                popup_22c321568df38afae2b977db9c229583.setContent(html_a98bec854dcfef48f4600e831399be41);
+            
+        
+
+        marker_e9f737ea3b88381571284b90eb556bfd.bindPopup(popup_22c321568df38afae2b977db9c229583)
+        ;
+
+        
+    
+    
+            marker_e9f737ea3b88381571284b90eb556bfd.bindTooltip(
+                `<div>
+                     Planta LogiAndes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e9f737ea3b88381571284b90eb556bfd.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e9f737ea3b88381571284b90eb556bfd.setIcon(icon_67a982509e462a990a4fcd5dd72e9030);
+            
+    
+            var feature_group_87e69e31a20ef8ce5b94d00677f8770c = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_c2f3d9e93747f50ae4d4bb757df4f30a = L.polyline(
+                [[-0.2599054, -78.5312624], [-0.2596786, -78.5310987], [-0.2597607, -78.5309768], [-0.2599501, -78.5306711], [-0.2599733, -78.5306277], [-0.2599861, -78.5305458], [-0.2598877, -78.5305068], [-0.2597637, -78.5304531], [-0.2596792, -78.5304055], [-0.2596298, -78.5303699], [-0.2595974, -78.5303211], [-0.2595617, -78.530249], [-0.2594093, -78.5299762], [-0.2593212, -78.5298735], [-0.2591321, -78.5297333], [-0.258897, -78.5295757], [-0.2587907, -78.5295338], [-0.2583019, -78.5294359], [-0.258189, -78.529407], [-0.2580116, -78.5293493], [-0.2578454, -78.5292953], [-0.2574996, -78.5292389], [-0.2572032, -78.5292854], [-0.2567619, -78.529498], [-0.2563016, -78.5297197], [-0.2557803, -78.5299662], [-0.255482, -78.5301237], [-0.2551426, -78.5302887], [-0.2548777, -78.5304377], [-0.2546627, -78.5305587], [-0.2546159, -78.5305779], [-0.2545267, -78.5306087], [-0.2544865, -78.5306121], [-0.2543561, -78.530617], [-0.2542725, -78.5305832], [-0.2541827, -78.5305754], [-0.2540816, -78.5305998], [-0.2539947, -78.530657], [-0.2539323, -78.5307402], [-0.2539048, -78.530821], [-0.253822, -78.5309205], [-0.2538092, -78.5309363], [-0.2537938, -78.5309507], [-0.2537668, -78.5309737], [-0.2537452, -78.5309869], [-0.2537214, -78.5309963], [-0.2536962, -78.5310037], [-0.2536718, -78.5310057], [-0.2535891, -78.5310123], [-0.2532239, -78.5309999], [-0.2519797, -78.5309447], [-0.2519258, -78.5309423], [-0.2518757, -78.5309401], [-0.2511337, -78.5309072], [-0.2508017, -78.5308925], [-0.2499516, -78.5308548], [-0.2498912, -78.5308367], [-0.2498336, -78.5308126], [-0.2497196, -78.5307528], [-0.2496638, -78.5307177], [-0.2496034, -78.5307], [-0.249507, -78.5304806], [-0.2493441, -78.5300092], [-0.2491811, -78.5295443], [-0.2490804, -78.5295725], [-0.2489015, -78.5295881], [-0.2486735, -78.529576], [-0.2482919, -78.5295547], [-0.2478836, -78.5295397], [-0.2475573, -78.5295277], [-0.2468456, -78.5294995], [-0.2461101, -78.5294819], [-0.2458351, -78.5294017], [-0.2457727, -78.5293588], [-0.2457278, -78.5292958], [-0.2455655, -78.5289632], [-0.2454739, -78.5288643], [-0.245071, -78.5284819], [-0.2446782, -78.5281553], [-0.2442769, -78.5278215], [-0.2436041, -78.5272569], [-0.242898, -78.5266713], [-0.2422775, -78.526199], [-0.2416531, -78.5257138], [-0.241329, -78.5253858], [-0.2409962, -78.5250095], [-0.2408539, -78.5248441], [-0.240806, -78.524795], [-0.2407255, -78.5247179], [-0.2406726, -78.5246723], [-0.2405519, -78.5245905], [-0.2402335, -78.5243298], [-0.2400873, -78.5242164], [-0.2396111, -78.5238441], [-0.2392735, -78.5235816], [-0.2391645, -78.5234968], [-0.2391014, -78.5234456], [-0.2390706, -78.5234217], [-0.2389956, -78.523373], [-0.2389726, -78.5233584], [-0.2384168, -78.5230198], [-0.2383944, -78.5230058], [-0.2383792, -78.5229972], [-0.2380292, -78.5228025], [-0.2378936, -78.5227178], [-0.2375593, -78.5224682], [-0.2371159, -78.5220906], [-0.2371017, -78.5220788], [-0.2370816, -78.5221062], [-0.2368558, -78.5223871], [-0.2367213, -78.5225004], [-0.2366809, -78.5225262], [-0.236555, -78.5226065], [-0.2362322, -78.5227891], [-0.2357528, -78.5230604], [-0.234915, -78.5235141], [-0.2348168, -78.5235673], [-0.2346994, -78.5233816], [-0.2344694, -78.5234937], [-0.2343969, -78.5235053], [-0.2343551, -78.5235047], [-0.2339739, -78.5234778], [-0.2338862, -78.5234585], [-0.233652, -78.523424], [-0.2327184, -78.5233223], [-0.2324823, -78.5233497], [-0.2322175, -78.5233904], [-0.2320093, -78.5234225], [-0.2306615, -78.5232119], [-0.2305393, -78.5231803], [-0.230436, -78.5231368], [-0.2303006, -78.5230744], [-0.2301932, -78.5230056], [-0.2301093, -78.522948], [-0.2300377, -78.5228357], [-0.2300095, -78.5227311], [-0.2299003, -78.5225266], [-0.2298071, -78.5224223], [-0.2296143, -78.5222405], [-0.2294892, -78.5221329], [-0.2292764, -78.5220145], [-0.2291681, -78.5219655], [-0.2290936, -78.5219666], [-0.2290032, -78.5219839], [-0.22847, -78.5221316], [-0.2279539, -78.522307], [-0.2278326, -78.5223314], [-0.2276774, -78.522318], [-0.2275996, -78.5222925], [-0.2275433, -78.522263], [-0.2271285, -78.5220325], [-0.226874, -78.5219126], [-0.2268098, -78.5218572], [-0.2266475, -78.5217054], [-0.226222, -78.5211171], [-0.2261893, -78.5210637], [-0.2261213, -78.5209524], [-0.2259559, -78.5206819], [-0.225939, -78.5206541], [-0.2259151, -78.5206201], [-0.2256422, -78.5202336], [-0.2248927, -78.5192661], [-0.224878, -78.519248], [-0.2248589, -78.5192615], [-0.223871, -78.5199858], [-0.2238448, -78.520005], [-0.2238263, -78.5199904], [-0.2233494, -78.5196185], [-0.2233265, -78.5196007], [-0.2233142, -78.5195908], [-0.2230489, -78.5193767], [-0.2230177, -78.5193515], [-0.2229992, -78.5193353], [-0.2228019, -78.5191612], [-0.2227375, -78.5191044], [-0.2227578, -78.5190646], [-0.2227655, -78.5190206], [-0.2227609, -78.5189854], [-0.2227597, -78.5189764], [-0.2227411, -78.5189358], [-0.2227112, -78.5189026], [-0.2226729, -78.5188797], [-0.2226252, -78.518869], [-0.2225942, -78.5188723], [-0.2225766, -78.5188742], [-0.2225324, -78.518895], [-0.2224972, -78.5189289], [-0.2224741, -78.5189109], [-0.2222223, -78.5187153], [-0.2222095, -78.5187053], [-0.2221969, -78.5186959], [-0.2217517, -78.5183351], [-0.2217204, -78.5183098], [-0.2216951, -78.5182926], [-0.221581, -78.5182057], [-0.2215497, -78.518238], [-0.2207229, -78.5191727], [-0.2199111, -78.5202198], [-0.2198638, -78.5203484], [-0.2198093, -78.5204106], [-0.2195996, -78.5205771], [-0.2193157, -78.5207569], [-0.2191383, -78.5208775], [-0.218444, -78.5213067], [-0.2182986, -78.5213934], [-0.2182691, -78.521411], [-0.218299, -78.5214542], [-0.2183066, -78.5214649], [-0.2183357, -78.5215055], [-0.2183545, -78.521492], [-0.2183843, -78.5214705], [-0.218576, -78.5213276], [-0.219026, -78.5210386]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 6}
+            ).addTo(feature_group_87e69e31a20ef8ce5b94d00677f8770c);
+        
+    
+            poly_line_c2f3d9e93747f50ae4d4bb757df4f30a.bindTooltip(
+                `<div>
+                     VIA-001 | Entrega 1 | San Roque
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_ec938acc9d300cd9c629c106a408683c = L.marker(
+                [-0.219085, -78.521437],
+                {
+}
+            ).addTo(feature_group_87e69e31a20ef8ce5b94d00677f8770c);
+        
+    
+            var div_icon_db780cdd909dbf43a4069bc20e30e951 = L.divIcon({
+  "html": "\u003cdiv style=\"background:blue;color:white;\n                    border:2px solid white;border-radius:18px;\n                    box-shadow:0 2px 6px #555;text-align:center;\n                    font:bold 13px Arial;line-height:30px;width:58px;\"\u003e\n                    V1-1\u003c/div\u003e",
+  "iconSize": [58, 34],
+  "iconAnchor": [29, 17],
+  "className": "logiandes-stop",
+});
+        
+    
+        var popup_f665e0454f7de2e4e573d181de77d4f0 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_28f1c76cb99fd66985a7fd9bab5a1ef2 = $(`<div id="html_28f1c76cb99fd66985a7fd9bab5a1ef2" style="width: 100.0%; height: 100.0%;">             <div style="width:250px">                 <h4>San Roque</h4>                 <b>Viaje:</b> VIA-001<br>                 <b>Camion:</b> LA-02<br>                 <b>Orden de entrega:</b> 1<br>                 <b>Cajas:</b> 80<br>                 <b>Zona:</b> A<br>                 <b>Llegada:</b>                 2026-12-15T05:41:22<br>                 <b>Fin descarga:</b>                 2026-12-15T06:04:22<br>                 <b>Distancia:</b>                 5.92 km<br>                 <b>Costo del viaje:</b> USD 36.79<br>                 <b>Estado:</b>                 FACTIBLE_PROVISIONAL             </div>             </div>`)[0];
+                popup_f665e0454f7de2e4e573d181de77d4f0.setContent(html_28f1c76cb99fd66985a7fd9bab5a1ef2);
+            
+        
+
+        marker_ec938acc9d300cd9c629c106a408683c.bindPopup(popup_f665e0454f7de2e4e573d181de77d4f0)
+        ;
+
+        
+    
+    
+            marker_ec938acc9d300cd9c629c106a408683c.bindTooltip(
+                `<div>
+                     VIA-001 · Parada 1: San Roque
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_ec938acc9d300cd9c629c106a408683c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ec938acc9d300cd9c629c106a408683c.setIcon(div_icon_db780cdd909dbf43a4069bc20e30e951);
+            
+    
+            var poly_line_4b2ae79ef7486e45e5f0a4b31004b01e = L.polyline(
+                [[-0.219026, -78.5210386], [-0.2198093, -78.5205178], [-0.2199845, -78.5203334], [-0.2205455, -78.5196468], [-0.2206668, -78.5196348], [-0.2206869, -78.5195962], [-0.220705, -78.5195533], [-0.2207138, -78.5195336], [-0.2207447, -78.5194873], [-0.220771, -78.5194668], [-0.2208313, -78.5194559], [-0.2208693, -78.5194493], [-0.2208893, -78.519443], [-0.2209183, -78.5194414], [-0.2209432, -78.5194448], [-0.2209715, -78.5194497], [-0.2210128, -78.5194705], [-0.2210646, -78.5194969], [-0.2211953, -78.5195704], [-0.2215801, -78.5198107], [-0.2216085, -78.5198284], [-0.2216224, -78.519802], [-0.2219784, -78.5191247], [-0.2219979, -78.5190875], [-0.2220149, -78.5190575], [-0.2220598, -78.5189802], [-0.2222013, -78.5187192], [-0.2222095, -78.5187053], [-0.2222179, -78.518688], [-0.2225349, -78.5180325], [-0.2225381, -78.5180259], [-0.2225436, -78.5180125], [-0.2227924, -78.5174129], [-0.2227925, -78.5173986], [-0.2227867, -78.5173868], [-0.2226397, -78.5172638], [-0.2226157, -78.5172554], [-0.222598, -78.5172452], [-0.2225902, -78.5172407], [-0.2224985, -78.5171628], [-0.2224871, -78.5171531], [-0.2224634, -78.5171215], [-0.2224589, -78.5170852], [-0.2226852, -78.5167575], [-0.2226664, -78.5167421], [-0.2220534, -78.5162426], [-0.2217865, -78.5160324], [-0.2217544, -78.5160097], [-0.221717, -78.5159812], [-0.2210152, -78.5154494], [-0.2209943, -78.5154306], [-0.2210298, -78.5153895], [-0.2213036, -78.5150718], [-0.2213135, -78.5150603], [-0.2213705, -78.5149964], [-0.2214295, -78.5149282], [-0.2217328, -78.5145778], [-0.2219293, -78.5143506], [-0.2219504, -78.5143262], [-0.2219721, -78.5142979], [-0.2225216, -78.5135825], [-0.2225459, -78.5135509], [-0.2225973, -78.5134873], [-0.2230986, -78.5128664], [-0.2231197, -78.5128402], [-0.223145, -78.5128101], [-0.2233439, -78.5125734], [-0.2235329, -78.5123515], [-0.2233879, -78.5122361], [-0.2232262, -78.5120842], [-0.223211, -78.5120702], [-0.223187, -78.5120394], [-0.223036, -78.5118421], [-0.2230114, -78.5118099], [-0.2229907, -78.5117826], [-0.2229135, -78.5116808], [-0.2228874, -78.5116464], [-0.2228401, -78.511603], [-0.2223366, -78.5111417], [-0.2223122, -78.5111193], [-0.2222842, -78.5110946], [-0.2220019, -78.5108459], [-0.2217024, -78.5106089], [-0.2216736, -78.5105861], [-0.221701, -78.5105419], [-0.2219799, -78.5101558], [-0.2222124, -78.5098318], [-0.2222456, -78.5097831], [-0.2222174, -78.5097621], [-0.2218939, -78.5095207], [-0.2215247, -78.5092419], [-0.2214968, -78.5092209], [-0.2214479, -78.5091863], [-0.2211081, -78.5089194], [-0.2210673, -78.5088923], [-0.221078, -78.5088601], [-0.2210968, -78.5088038], [-0.2211927, -78.5087249], [-0.2212805, -78.508734], [-0.2213738, -78.5087373], [-0.2214165, -78.5087387], [-0.2217889, -78.5087537], [-0.2218804, -78.508748], [-0.2219514, -78.5087248], [-0.2220181, -78.5086986], [-0.2220264, -78.5086989], [-0.2220823, -78.5087011], [-0.2221772, -78.5086926], [-0.222262, -78.508667], [-0.222315, -78.5086387], [-0.2223643, -78.5086054], [-0.2224813, -78.5084894], [-0.2224864, -78.5084843], [-0.2224874, -78.5084277], [-0.2224835, -78.5083833], [-0.2224825, -78.5083774], [-0.222469, -78.5083314], [-0.2224501, -78.5082904], [-0.2224459, -78.5082827], [-0.2224211, -78.5082462], [-0.2224157, -78.508243], [-0.2223881, -78.5082101], [-0.2222788, -78.5082334], [-0.222141, -78.508246], [-0.2220914, -78.5082505], [-0.2220386, -78.5082472], [-0.2219641, -78.5082462], [-0.2219071, -78.508243], [-0.2218432, -78.5082448], [-0.2218058, -78.5082458], [-0.221704, -78.5082127], [-0.2214942, -78.5081445], [-0.221133, -78.5080639], [-0.2209962, -78.5080187], [-0.2209141, -78.507984], [-0.2207575, -78.5078893], [-0.2202634, -78.5075274], [-0.2202398, -78.5075086], [-0.220129, -78.5074205], [-0.220048, -78.5073537], [-0.2195526, -78.5069453], [-0.2194992, -78.5069012], [-0.2194448, -78.506969], [-0.2195003, -78.5070122], [-0.2198335, -78.5072716], [-0.2199989, -78.5074117], [-0.2200789, -78.5074817]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 6}
+            ).addTo(feature_group_87e69e31a20ef8ce5b94d00677f8770c);
+        
+    
+            poly_line_4b2ae79ef7486e45e5f0a4b31004b01e.bindTooltip(
+                `<div>
+                     VIA-001 | Entrega 2 | Central
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c089a8049a1c0fc3e69f2c4359905fbe = L.marker(
+                [-0.219977, -78.507051],
+                {
+}
+            ).addTo(feature_group_87e69e31a20ef8ce5b94d00677f8770c);
+        
+    
+            var div_icon_1a81de86b1be68259b40c9d7fd4dd1ab = L.divIcon({
+  "html": "\u003cdiv style=\"background:blue;color:white;\n                    border:2px solid white;border-radius:18px;\n                    box-shadow:0 2px 6px #555;text-align:center;\n                    font:bold 13px Arial;line-height:30px;width:58px;\"\u003e\n                    V1-2\u003c/div\u003e",
+  "iconSize": [58, 34],
+  "iconAnchor": [29, 17],
+  "className": "logiandes-stop",
+});
+        
+    
+        var popup_bbc9d4c49d6e3ebb87d3ac6ada7c45ee = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_452f3cc408f12890e847973648718719 = $(`<div id="html_452f3cc408f12890e847973648718719" style="width: 100.0%; height: 100.0%;">             <div style="width:250px">                 <h4>Central</h4>                 <b>Viaje:</b> VIA-001<br>                 <b>Camion:</b> LA-02<br>                 <b>Orden de entrega:</b> 2<br>                 <b>Cajas:</b> 120<br>                 <b>Zona:</b> A<br>                 <b>Llegada:</b>                 2026-12-15T06:17:50<br>                 <b>Fin descarga:</b>                 2026-12-15T06:44:50<br>                 <b>Distancia:</b>                 2.69 km<br>                 <b>Costo del viaje:</b> USD 36.79<br>                 <b>Estado:</b>                 FACTIBLE_PROVISIONAL             </div>             </div>`)[0];
+                popup_bbc9d4c49d6e3ebb87d3ac6ada7c45ee.setContent(html_452f3cc408f12890e847973648718719);
+            
+        
+
+        marker_c089a8049a1c0fc3e69f2c4359905fbe.bindPopup(popup_bbc9d4c49d6e3ebb87d3ac6ada7c45ee)
+        ;
+
+        
+    
+    
+            marker_c089a8049a1c0fc3e69f2c4359905fbe.bindTooltip(
+                `<div>
+                     VIA-001 · Parada 2: Central
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c089a8049a1c0fc3e69f2c4359905fbe.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c089a8049a1c0fc3e69f2c4359905fbe.setIcon(div_icon_1a81de86b1be68259b40c9d7fd4dd1ab);
+            
+    
+            var poly_line_cdf4e569f6de49a2d22cecb1732cd369 = L.polyline(
+                [[-0.2200789, -78.5074817], [-0.2201003, -78.5075788], [-0.2201604, -78.5076288], [-0.2205743, -78.5079731], [-0.2205939, -78.5079894], [-0.2205821, -78.5080065], [-0.2203732, -78.5082767], [-0.2203552, -78.5083001], [-0.2203256, -78.5082759], [-0.2198023, -78.5078487], [-0.2197937, -78.5078417], [-0.2197775, -78.5078284], [-0.2197629, -78.5078163], [-0.2197463, -78.5078025], [-0.2191876, -78.507339], [-0.2191825, -78.5073348], [-0.2191618, -78.5073176], [-0.2191412, -78.507342], [-0.2184155, -78.508202], [-0.2184108, -78.5082076], [-0.2183876, -78.5082351], [-0.2184052, -78.508265], [-0.2184104, -78.5082739], [-0.2186652, -78.5087064], [-0.2188143, -78.5089632], [-0.2188281, -78.508987], [-0.218838, -78.5090044], [-0.2188394, -78.5090079], [-0.2192283, -78.5096873], [-0.2192535, -78.5097314], [-0.2192793, -78.5097527], [-0.2197691, -78.5101575], [-0.2197963, -78.5101828], [-0.2198302, -78.5102143], [-0.2198637, -78.5102416], [-0.2205049, -78.5107643], [-0.2210611, -78.5112055], [-0.2211549, -78.5112905], [-0.2211732, -78.5113058], [-0.2211912, -78.5113199], [-0.2224694, -78.5123217], [-0.2224923, -78.5123397], [-0.2225207, -78.5123623], [-0.2226781, -78.5124879], [-0.2230906, -78.512817], [-0.2231197, -78.5128402], [-0.2231475, -78.5128593], [-0.2234312, -78.5130546], [-0.2238009, -78.5133135], [-0.2238174, -78.5133294], [-0.2238332, -78.5133084], [-0.2241109, -78.5129765], [-0.2242101, -78.5128527], [-0.2243343, -78.5127236], [-0.2244063, -78.5127308], [-0.2247442, -78.51277], [-0.225177, -78.5127998], [-0.2253091, -78.5128056], [-0.2259418, -78.5128796], [-0.2260453, -78.5129018], [-0.2260686, -78.5129044], [-0.2262076, -78.5129251], [-0.2262111, -78.5129256], [-0.2263481, -78.512946], [-0.2264349, -78.512959], [-0.2265097, -78.5129594], [-0.2266037, -78.5129502], [-0.2266603, -78.5129446], [-0.2266832, -78.5129428], [-0.2273049, -78.5128773], [-0.228413, -78.5127616], [-0.2284209, -78.5127608], [-0.2284598, -78.5127559], [-0.2290858, -78.5126765], [-0.2294141, -78.5126639], [-0.2294692, -78.5126677], [-0.2297434, -78.5127244], [-0.2298996, -78.5128167], [-0.2302389, -78.5130172], [-0.2303974, -78.5131116], [-0.2304145, -78.5131222], [-0.2304247, -78.5131279], [-0.231071, -78.5134907], [-0.2310902, -78.5135015], [-0.2311065, -78.5135112], [-0.2313349, -78.5136471], [-0.2316817, -78.5138245], [-0.2318458, -78.513887], [-0.2322917, -78.5139181], [-0.2323272, -78.513921], [-0.2325665, -78.5139293], [-0.23271, -78.513923], [-0.2330288, -78.5138769], [-0.2331543, -78.5138301], [-0.2331674, -78.5138316], [-0.233419, -78.5138608], [-0.2334797, -78.5138672], [-0.2335143, -78.5138666], [-0.2335851, -78.5139761], [-0.233719, -78.5141329], [-0.2338023, -78.5141772], [-0.2338826, -78.5142065], [-0.2339571, -78.5142268], [-0.2342116, -78.5142721], [-0.2343261, -78.5142552], [-0.2343687, -78.514261], [-0.2345791, -78.5142941], [-0.2347476, -78.5143318], [-0.2348656, -78.5143706], [-0.2351666, -78.5145239], [-0.2352679, -78.514589], [-0.2354051, -78.5146974], [-0.2354283, -78.5147188], [-0.2355951, -78.5148601], [-0.2358403, -78.5150363], [-0.2361718, -78.5152544], [-0.2365782, -78.5154784], [-0.2372384, -78.5157579], [-0.237816, -78.5160133], [-0.2379261, -78.5160547], [-0.2384645, -78.516312], [-0.2394637, -78.5168358], [-0.2410896, -78.5174793], [-0.2413576, -78.5176015], [-0.2412353, -78.5179013], [-0.2411615, -78.5185296], [-0.2411582, -78.5186011], [-0.2411935, -78.5186023], [-0.2412723, -78.5186127], [-0.241286, -78.5186147], [-0.2416174, -78.5186417], [-0.2420767, -78.5186836], [-0.2424961, -78.5186879], [-0.2425365, -78.5186885], [-0.2426433, -78.5186908], [-0.2429111, -78.5186964], [-0.2432421, -78.5186816], [-0.2433071, -78.5186787], [-0.2434824, -78.5186735], [-0.2435626, -78.5186756], [-0.2436382, -78.5186892], [-0.2437417, -78.5187158], [-0.2438353, -78.5187526], [-0.2439247, -78.5187869], [-0.2440012, -78.5188338], [-0.2440682, -78.5188821], [-0.2441379, -78.5189616], [-0.2441391, -78.5190217], [-0.2441511, -78.5190806], [-0.2441803, -78.5191489], [-0.2442242, -78.5192088], [-0.2442803, -78.5192574], [-0.2443459, -78.5192923], [-0.2444258, -78.5193126], [-0.2445083, -78.5193125], [-0.2445882, -78.5192919], [-0.2446605, -78.5192521], [-0.2447421, -78.5192288], [-0.2447763, -78.5192207], [-0.2448159, -78.519218], [-0.2448755, -78.5192328], [-0.244955, -78.5192647], [-0.2456053, -78.5195023], [-0.245751, -78.5195463], [-0.2460692, -78.519659], [-0.2465357, -78.519845], [-0.2470245, -78.5200304], [-0.2472122, -78.5201035], [-0.2487457, -78.5206863], [-0.2494039, -78.5209195], [-0.2495297, -78.5209588], [-0.2497357, -78.5210252], [-0.250104, -78.5211401], [-0.2512363, -78.5214797], [-0.2513467, -78.5215128], [-0.2514539, -78.521545], [-0.2516975, -78.521618], [-0.2524185, -78.5218258], [-0.2532916, -78.5220645], [-0.2540603, -78.5222524], [-0.2541602, -78.5222768], [-0.2542051, -78.5222889], [-0.2542967, -78.5223053], [-0.2544619, -78.5224186], [-0.2546789, -78.5225675], [-0.2560354, -78.5236417], [-0.2561756, -78.523757], [-0.2562983, -78.5238938], [-0.256429, -78.5240614], [-0.2565819, -78.5242492], [-0.2566664, -78.5243558], [-0.2567448, -78.5244322], [-0.2568388, -78.5245053], [-0.2569427, -78.5245683], [-0.2571431, -78.5246662], [-0.2581071, -78.5251003], [-0.2582572, -78.5251679], [-0.2586145, -78.5253288], [-0.2586514, -78.5253517], [-0.2586707, -78.5253704], [-0.2586882, -78.5253997], [-0.2587051, -78.5254327], [-0.2587144, -78.525465], [-0.2587159, -78.5255211], [-0.2587102, -78.525553], [-0.2586944, -78.5255901], [-0.2586729, -78.5256212], [-0.2584282, -78.5259014], [-0.2583726, -78.5259651], [-0.2583179, -78.5260277], [-0.258153, -78.5261994], [-0.2580441, -78.5263128], [-0.2579729, -78.5263869], [-0.257806, -78.5266338], [-0.2578547, -78.5266972], [-0.257884, -78.5267744], [-0.2579479, -78.526931], [-0.257984, -78.5270192], [-0.2579934, -78.5270655], [-0.2580004, -78.5271109], [-0.2580028, -78.527203], [-0.2580015, -78.5272506], [-0.2579894, -78.5272915], [-0.2579254, -78.527473], [-0.2578365, -78.5276315], [-0.2577601, -78.5277823], [-0.257685, -78.5279517], [-0.2576511, -78.5280241], [-0.2576311, -78.5280851], [-0.2576193, -78.5281316], [-0.2575576, -78.5285266], [-0.2575314, -78.5287258], [-0.2575053, -78.528925], [-0.2574999, -78.5290785], [-0.2574996, -78.5292389], [-0.2575314, -78.5292807], [-0.2575623, -78.5293105], [-0.2575901, -78.5293327], [-0.257631, -78.5293584], [-0.2576532, -78.5293612], [-0.2577648, -78.5293749], [-0.257874, -78.5294028], [-0.2580035, -78.5294487], [-0.2581275, -78.5295092], [-0.2579149, -78.5298484], [-0.2593921, -78.5308882], [-0.2596786, -78.5310987], [-0.2599054, -78.5312624]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "10,8", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(feature_group_87e69e31a20ef8ce5b94d00677f8770c);
+        
+    
+            poly_line_cdf4e569f6de49a2d22cecb1732cd369.bindTooltip(
+                `<div>
+                     VIA-001 - Retorno a planta
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_87e69e31a20ef8ce5b94d00677f8770c.addTo(map_e5eebf988c93db82ba1bda832f14a765);
+        
+    
+            var feature_group_584956396f642c75e6fa681e869c2d0a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_387ad6180ac02dc4f49875b2a431aa3f = L.polyline(
+                [[-0.2599054, -78.5312624], [-0.2596786, -78.5310987], [-0.2597607, -78.5309768], [-0.2599501, -78.5306711], [-0.2599733, -78.5306277], [-0.2599861, -78.5305458], [-0.2598877, -78.5305068], [-0.2597637, -78.5304531], [-0.2596792, -78.5304055], [-0.2596298, -78.5303699], [-0.2595974, -78.5303211], [-0.2595617, -78.530249], [-0.2594093, -78.5299762], [-0.2593212, -78.5298735], [-0.2591321, -78.5297333], [-0.258897, -78.5295757], [-0.2587907, -78.5295338], [-0.2583019, -78.5294359], [-0.258189, -78.529407], [-0.2580116, -78.5293493], [-0.2578454, -78.5292953], [-0.2574996, -78.5292389], [-0.2572032, -78.5292854], [-0.2567619, -78.529498], [-0.2563016, -78.5297197], [-0.2557803, -78.5299662], [-0.255482, -78.5301237], [-0.2551426, -78.5302887], [-0.2548777, -78.5304377], [-0.2546627, -78.5305587], [-0.2546159, -78.5305779], [-0.2545267, -78.5306087], [-0.2544865, -78.5306121], [-0.2543561, -78.530617], [-0.2542725, -78.5305832], [-0.2541827, -78.5305754], [-0.2540816, -78.5305998], [-0.2539947, -78.530657], [-0.2539323, -78.5307402], [-0.2539048, -78.530821], [-0.253822, -78.5309205], [-0.2538092, -78.5309363], [-0.2537938, -78.5309507], [-0.2537668, -78.5309737], [-0.2537452, -78.5309869], [-0.2537214, -78.5309963], [-0.2536962, -78.5310037], [-0.2536718, -78.5310057], [-0.2535891, -78.5310123], [-0.2532239, -78.5309999], [-0.2519797, -78.5309447], [-0.2519258, -78.5309423], [-0.2518757, -78.5309401], [-0.2511337, -78.5309072], [-0.2508017, -78.5308925], [-0.2499516, -78.5308548], [-0.2498912, -78.5308367], [-0.2498336, -78.5308126], [-0.2497196, -78.5307528], [-0.2496638, -78.5307177], [-0.2496034, -78.5307], [-0.249507, -78.5304806], [-0.2493441, -78.5300092], [-0.2491811, -78.5295443], [-0.2490804, -78.5295725], [-0.2489015, -78.5295881], [-0.2486735, -78.529576], [-0.2482919, -78.5295547], [-0.2478836, -78.5295397], [-0.2475573, -78.5295277], [-0.2468456, -78.5294995], [-0.2461101, -78.5294819], [-0.2458351, -78.5294017], [-0.2457727, -78.5293588], [-0.2457278, -78.5292958], [-0.2455655, -78.5289632], [-0.2454739, -78.5288643], [-0.245071, -78.5284819], [-0.2446782, -78.5281553], [-0.2442769, -78.5278215], [-0.2436041, -78.5272569], [-0.242898, -78.5266713], [-0.2422775, -78.526199], [-0.2416531, -78.5257138], [-0.241329, -78.5253858], [-0.2409962, -78.5250095], [-0.2408539, -78.5248441], [-0.240806, -78.524795], [-0.2407255, -78.5247179], [-0.2406726, -78.5246723], [-0.2405519, -78.5245905], [-0.2402335, -78.5243298], [-0.2400873, -78.5242164], [-0.2396111, -78.5238441], [-0.2392735, -78.5235816], [-0.2391645, -78.5234968], [-0.2391014, -78.5234456], [-0.2390706, -78.5234217], [-0.2389956, -78.523373], [-0.2389726, -78.5233584], [-0.2384168, -78.5230198], [-0.2383944, -78.5230058], [-0.2383792, -78.5229972], [-0.2380292, -78.5228025], [-0.2378936, -78.5227178], [-0.2375593, -78.5224682], [-0.2371159, -78.5220906], [-0.2371017, -78.5220788], [-0.2370829, -78.5220654], [-0.2368786, -78.5218948], [-0.2364456, -78.5215513], [-0.2364113, -78.5215239], [-0.2364017, -78.5215107], [-0.2362471, -78.5213282], [-0.2362334, -78.5213085], [-0.2362242, -78.5212929], [-0.2361468, -78.5210902], [-0.2361408, -78.5210721], [-0.2360009, -78.5206525], [-0.235951, -78.5204994], [-0.235806, -78.5202344], [-0.2353806, -78.5197565], [-0.2351459, -78.5195567], [-0.2349555, -78.5194185], [-0.2348388, -78.5193434], [-0.2345853, -78.5192348], [-0.2344981, -78.5191825], [-0.2344504, -78.5191038], [-0.2344211, -78.5189893], [-0.2342451, -78.5181434], [-0.2341871, -78.5179807], [-0.2340749, -78.5178538], [-0.2338701, -78.5177064], [-0.2337612, -78.5175984], [-0.2335992, -78.5174071], [-0.2333909, -78.5172443], [-0.2330659, -78.517042], [-0.2329137, -78.5169283], [-0.2325883, -78.5166854], [-0.2322225, -78.5165073], [-0.2321258, -78.516429], [-0.2321005, -78.5164027], [-0.2318681, -78.5161612], [-0.2315448, -78.51594], [-0.2312387, -78.5157958], [-0.2311421, -78.5157502], [-0.2310701, -78.5157163], [-0.2308416, -78.5156149], [-0.2307014, -78.5155399], [-0.2306343, -78.5155041], [-0.2305149, -78.5153851], [-0.2304056, -78.5153203], [-0.2303151, -78.5152667], [-0.2301823, -78.5152241], [-0.2300225, -78.5152025], [-0.2298427, -78.5151249], [-0.2296058, -78.5149218], [-0.2293034, -78.5146636], [-0.2292018, -78.5145958], [-0.229096, -78.514555], [-0.2284889, -78.514445], [-0.2284447, -78.5144343], [-0.2284165, -78.5144404], [-0.2281994, -78.5144876], [-0.2280572, -78.5145067], [-0.2280477, -78.5145081], [-0.2280239, -78.5145205], [-0.2273446, -78.5148683], [-0.2273259, -78.514878], [-0.2272523, -78.5149136], [-0.2264402, -78.5153071], [-0.2264141, -78.5153193], [-0.2263901, -78.5153326], [-0.2256732, -78.5157295], [-0.2251548, -78.5160743], [-0.2251408, -78.5160846], [-0.2251223, -78.5160642], [-0.2245345, -78.5154367], [-0.2245044, -78.5154064], [-0.2243611, -78.5152625], [-0.2243446, -78.5152432], [-0.2242466, -78.5151442], [-0.2242392, -78.5151367], [-0.2242322, -78.5151295], [-0.2241306, -78.5150253], [-0.2241257, -78.5150202], [-0.2240178, -78.5149093], [-0.2238802, -78.5147621], [-0.2234693, -78.5143554], [-0.2232348, -78.5141059], [-0.2231778, -78.5140367], [-0.2225745, -78.5135729], [-0.2225459, -78.5135509], [-0.2224894, -78.5135045], [-0.2223106, -78.5133578], [-0.2218701, -78.5129967], [-0.2218544, -78.5129835], [-0.2218284, -78.5129618], [-0.2206883, -78.5120109], [-0.2206751, -78.5119999], [-0.2200567, -78.5114883], [-0.2200406, -78.511475], [-0.2200232, -78.5114606], [-0.2196212, -78.5111295], [-0.2194292, -78.5109713], [-0.2194003, -78.5109467], [-0.2193811, -78.5109324], [-0.2193586, -78.5109156], [-0.2193171, -78.5108784], [-0.2190317, -78.5106624], [-0.2187183, -78.5104253], [-0.2186985, -78.5104103], [-0.2186638, -78.5103825], [-0.2183992, -78.5101705], [-0.21811, -78.509939], [-0.2180906, -78.5099232], [-0.2180722, -78.5099067], [-0.2174523, -78.509343], [-0.2174321, -78.5093242], [-0.2174108, -78.5093054], [-0.2168312, -78.5087789], [-0.2168134, -78.5087633], [-0.2167964, -78.5087478], [-0.2168099, -78.5087313], [-0.2172827, -78.5081516], [-0.2173109, -78.5081171], [-0.2172908, -78.5080995], [-0.2166837, -78.5075758], [-0.216671, -78.5075649], [-0.2166492, -78.5075461], [-0.2163455, -78.5072794], [-0.2158162, -78.5068117], [-0.2154426, -78.5065109], [-0.2153404, -78.5064293], [-0.215305, -78.5063986], [-0.2149469, -78.5060876], [-0.2148351, -78.5059786], [-0.2148033, -78.5059597], [-0.2146811, -78.505842], [-0.214668, -78.5058294], [-0.2146119, -78.5057853], [-0.2145261, -78.5057179], [-0.2144644, -78.5056694], [-0.2141098, -78.5053484], [-0.214078, -78.5053196], [-0.2140348, -78.5052876], [-0.2134072, -78.5048227], [-0.2133818, -78.504801], [-0.2133428, -78.5047877], [-0.2126478, -78.5045397], [-0.2126049, -78.5045232], [-0.2125512, -78.5045107], [-0.2112951, -78.5042185], [-0.2112594, -78.5042103], [-0.2105684, -78.5040443], [-0.2105257, -78.5040344], [-0.210479, -78.5040203], [-0.2097539, -78.5038006], [-0.2097018, -78.5037848], [-0.2096667, -78.5037744], [-0.2089204, -78.503556], [-0.2088797, -78.5035443], [-0.2088458, -78.5035311], [-0.2081495, -78.5033045], [-0.2081125, -78.5032925], [-0.2080799, -78.5032823], [-0.2075991, -78.5031319], [-0.2075759, -78.5031246], [-0.2075613, -78.5031208], [-0.2069183, -78.5029537], [-0.2068864, -78.5029444], [-0.2068525, -78.5029344], [-0.2060896, -78.5027093], [-0.2060599, -78.5027005], [-0.206042, -78.5026957], [-0.2056052, -78.5025773], [-0.2054789, -78.5025459], [-0.205361, -78.5025065], [-0.2047618, -78.5023214], [-0.2046899, -78.5022992], [-0.2046889, -78.5022989], [-0.2046243, -78.5022792], [-0.2042004, -78.5021497], [-0.2038881, -78.5020543], [-0.2038095, -78.5020304], [-0.2034768, -78.50192], [-0.203472, -78.5019185], [-0.2034042, -78.501896], [-0.2033057, -78.5018633], [-0.2032165, -78.5018346], [-0.2024773, -78.5015939], [-0.2024453, -78.5015836], [-0.2024057, -78.5015195], [-0.2023164, -78.501419], [-0.2022878, -78.5013894], [-0.202269, -78.5013586], [-0.2022469, -78.501325], [-0.2022301, -78.5012862], [-0.2022048, -78.5012172], [-0.2021939, -78.5011768], [-0.2021856, -78.5011179], [-0.2021859, -78.5010816], [-0.2021939, -78.5010333], [-0.2022096, -78.5009881], [-0.2022283, -78.5009449], [-0.2022739, -78.5008393], [-0.2022891, -78.5007344], [-0.2022918, -78.5007061], [-0.2022838, -78.5006779], [-0.2022723, -78.5006531], [-0.202255, -78.5006296], [-0.2022214, -78.5005984], [-0.202203, -78.5005927], [-0.2016099, -78.5004099], [-0.2015989, -78.5004065], [-0.2015408, -78.5003882], [-0.2002393, -78.4999783], [-0.2002114, -78.4999687], [-0.1993374, -78.4996681], [-0.1992918, -78.4996524], [-0.1993342, -78.4996235], [-0.1993488, -78.4996135], [-0.1993871, -78.4995697], [-0.1996098, -78.4990199], [-0.1996287, -78.4989742], [-0.199678, -78.4989927], [-0.1999492, -78.4990848]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 6}
+            ).addTo(feature_group_584956396f642c75e6fa681e869c2d0a);
+        
+    
+            poly_line_387ad6180ac02dc4f49875b2a431aa3f.bindTooltip(
+                `<div>
+                     VIA-002 | Entrega 1 | Santa Clara
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_7bed964fe7b362baff0ab24174d76af5 = L.marker(
+                [-0.200055, -78.499453],
+                {
+}
+            ).addTo(feature_group_584956396f642c75e6fa681e869c2d0a);
+        
+    
+            var div_icon_d7e3a9cabdb11fd1250adfc7245229c3 = L.divIcon({
+  "html": "\u003cdiv style=\"background:red;color:white;\n                    border:2px solid white;border-radius:18px;\n                    box-shadow:0 2px 6px #555;text-align:center;\n                    font:bold 13px Arial;line-height:30px;width:58px;\"\u003e\n                    V2-1\u003c/div\u003e",
+  "iconSize": [58, 34],
+  "iconAnchor": [29, 17],
+  "className": "logiandes-stop",
+});
+        
+    
+        var popup_713344db40731d79984fc4e146acdb09 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c46e8fb047e05c27181cc08f7ed78b9d = $(`<div id="html_c46e8fb047e05c27181cc08f7ed78b9d" style="width: 100.0%; height: 100.0%;">             <div style="width:250px">                 <h4>Santa Clara</h4>                 <b>Viaje:</b> VIA-002<br>                 <b>Camion:</b> LA-02<br>                 <b>Orden de entrega:</b> 1<br>                 <b>Cajas:</b> 60<br>                 <b>Zona:</b> A<br>                 <b>Llegada:</b>                 2026-12-15T07:45:09<br>                 <b>Fin descarga:</b>                 2026-12-15T08:06:09<br>                 <b>Distancia:</b>                 8.68 km<br>                 <b>Costo del viaje:</b> USD 36.63<br>                 <b>Estado:</b>                 FACTIBLE_PROVISIONAL             </div>             </div>`)[0];
+                popup_713344db40731d79984fc4e146acdb09.setContent(html_c46e8fb047e05c27181cc08f7ed78b9d);
+            
+        
+
+        marker_7bed964fe7b362baff0ab24174d76af5.bindPopup(popup_713344db40731d79984fc4e146acdb09)
+        ;
+
+        
+    
+    
+            marker_7bed964fe7b362baff0ab24174d76af5.bindTooltip(
+                `<div>
+                     VIA-002 · Parada 1: Santa Clara
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_7bed964fe7b362baff0ab24174d76af5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_7bed964fe7b362baff0ab24174d76af5.setIcon(div_icon_d7e3a9cabdb11fd1250adfc7245229c3);
+            
+    
+            var poly_line_1f6684b81236588176f97203c2f4d22f = L.polyline(
+                [[-0.1999492, -78.4990848], [-0.2004749, -78.4992878], [-0.2005205, -78.4993054], [-0.2005615, -78.4993206], [-0.2012451, -78.4995709], [-0.2012843, -78.4995844], [-0.2013219, -78.4995956], [-0.2013559, -78.4996081], [-0.2025641, -78.4999988], [-0.2026104, -78.5000138], [-0.2026518, -78.5000278], [-0.2027623, -78.500065], [-0.202884, -78.500106], [-0.2031441, -78.5001702], [-0.203331, -78.5002293], [-0.2034633, -78.5002721], [-0.2035491, -78.500315], [-0.2036081, -78.5003767], [-0.2036591, -78.5004491], [-0.2037101, -78.500535], [-0.2037254, -78.5005645], [-0.2037464, -78.500605], [-0.2038019, -78.5007162], [-0.2038357, -78.5006987], [-0.203985, -78.5006311], [-0.2042828, -78.5005012], [-0.2043577, -78.5004651], [-0.2044224, -78.500437], [-0.2047729, -78.5002846], [-0.2048466, -78.5003122], [-0.2053191, -78.5004886], [-0.2053619, -78.5005055], [-0.2054379, -78.5005339], [-0.2061469, -78.5007898], [-0.206194, -78.5008067], [-0.2062435, -78.5008259], [-0.2066008, -78.500979], [-0.2066387, -78.5009931], [-0.2074331, -78.5012809], [-0.2074596, -78.501291], [-0.2074871, -78.5013013], [-0.2074921, -78.5013032], [-0.2080922, -78.5015275], [-0.2083508, -78.5016257], [-0.2085745, -78.501704], [-0.2086107, -78.5017162], [-0.2086433, -78.5017288], [-0.2087449, -78.5017682], [-0.2089423, -78.5018466], [-0.2093638, -78.5020138], [-0.2093996, -78.5020277], [-0.2094697, -78.5020537], [-0.2102181, -78.5023308], [-0.2102585, -78.5023457], [-0.2102973, -78.50236], [-0.2109522, -78.5025955], [-0.2109705, -78.5026021], [-0.211007, -78.5026153], [-0.2110429, -78.5026286], [-0.2110629, -78.502636], [-0.2119662, -78.5029711], [-0.2120213, -78.5029915], [-0.212085, -78.5030138], [-0.2126251, -78.5032102], [-0.2130853, -78.5033775], [-0.2131263, -78.5033922], [-0.2131896, -78.5034163], [-0.2133534, -78.5034818], [-0.2134817, -78.5035403], [-0.2139047, -78.503691], [-0.2139448, -78.5037078], [-0.2143072, -78.5038547], [-0.2144003, -78.5038639], [-0.2145714, -78.5038583], [-0.2146077, -78.5038563], [-0.214601, -78.503737], [-0.2146218, -78.5036587], [-0.2146352, -78.5036082], [-0.2147038, -78.5035122], [-0.2147154, -78.5034959], [-0.2147408, -78.5034604], [-0.2147924, -78.5034964], [-0.2152636, -78.5038346], [-0.2156283, -78.5040964], [-0.2158247, -78.5042395], [-0.2158815, -78.5042843], [-0.2159348, -78.5043264], [-0.2161144, -78.5044681], [-0.216593, -78.5048643], [-0.216697, -78.5049401], [-0.2168206, -78.5050601], [-0.2169918, -78.5052255], [-0.2172844, -78.505552], [-0.2174891, -78.5057473], [-0.2175374, -78.5057969], [-0.2175665, -78.5058647], [-0.2175792, -78.5059109], [-0.2176759, -78.5062637], [-0.2178176, -78.5067906], [-0.2178736, -78.506999], [-0.2178802, -78.5070234], [-0.2178848, -78.5070347], [-0.2179817, -78.5072722], [-0.2179942, -78.5073035], [-0.2180051, -78.5073291], [-0.2182183, -78.5078343], [-0.218371, -78.5081968], [-0.2183876, -78.5082351], [-0.2184052, -78.508265], [-0.2184104, -78.5082739], [-0.2186652, -78.5087064], [-0.2188143, -78.5089632], [-0.2188281, -78.508987], [-0.218838, -78.5090044], [-0.2188394, -78.5090079], [-0.2192283, -78.5096873], [-0.2192535, -78.5097314], [-0.2192793, -78.5097527], [-0.2197691, -78.5101575], [-0.2197963, -78.5101828], [-0.2198302, -78.5102143], [-0.2198637, -78.5102416], [-0.2205049, -78.5107643], [-0.2210611, -78.5112055], [-0.2211549, -78.5112905], [-0.2211732, -78.5113058], [-0.2211912, -78.5113199], [-0.2224694, -78.5123217], [-0.2224923, -78.5123397], [-0.2225207, -78.5123623], [-0.2226781, -78.5124879], [-0.2230906, -78.512817], [-0.2231197, -78.5128402], [-0.2231475, -78.5128593], [-0.2234312, -78.5130546], [-0.2238009, -78.5133135], [-0.2238174, -78.5133294], [-0.2238332, -78.5133084], [-0.2241109, -78.5129765], [-0.2242101, -78.5128527], [-0.2243343, -78.5127236], [-0.2244063, -78.5127308], [-0.2247442, -78.51277], [-0.225177, -78.5127998], [-0.2253091, -78.5128056], [-0.2259418, -78.5128796], [-0.2260453, -78.5129018], [-0.2260686, -78.5129044], [-0.2262076, -78.5129251], [-0.2262111, -78.5129256], [-0.2263481, -78.512946], [-0.2264349, -78.512959], [-0.2265097, -78.5129594], [-0.2266037, -78.5129502], [-0.2266603, -78.5129446], [-0.2266832, -78.5129428], [-0.2273049, -78.5128773], [-0.228413, -78.5127616], [-0.2284209, -78.5127608], [-0.2284598, -78.5127559], [-0.2290858, -78.5126765], [-0.2294141, -78.5126639], [-0.2294692, -78.5126677], [-0.2297434, -78.5127244], [-0.2298996, -78.5128167], [-0.2302389, -78.5130172], [-0.2303974, -78.5131116], [-0.2304145, -78.5131222], [-0.2304247, -78.5131279], [-0.231071, -78.5134907], [-0.2310902, -78.5135015], [-0.2311065, -78.5135112], [-0.2313349, -78.5136471], [-0.2316817, -78.5138245], [-0.2318458, -78.513887], [-0.2322917, -78.5139181], [-0.2323272, -78.513921], [-0.2325665, -78.5139293], [-0.23271, -78.513923], [-0.2330288, -78.5138769], [-0.2331543, -78.5138301], [-0.2331674, -78.5138316], [-0.233419, -78.5138608], [-0.2334797, -78.5138672], [-0.2335143, -78.5138666], [-0.2335851, -78.5139761], [-0.233719, -78.5141329], [-0.2338023, -78.5141772], [-0.2338826, -78.5142065], [-0.2339571, -78.5142268], [-0.2342116, -78.5142721], [-0.2343261, -78.5142552], [-0.2343687, -78.514261], [-0.2345791, -78.5142941], [-0.2347476, -78.5143318], [-0.2348656, -78.5143706], [-0.2351666, -78.5145239], [-0.2352679, -78.514589], [-0.2354051, -78.5146974], [-0.2354283, -78.5147188], [-0.2355951, -78.5148601], [-0.2358403, -78.5150363], [-0.2361718, -78.5152544], [-0.2365782, -78.5154784], [-0.2372384, -78.5157579], [-0.237816, -78.5160133], [-0.2379261, -78.5160547], [-0.2384645, -78.516312], [-0.2394637, -78.5168358], [-0.2410896, -78.5174793], [-0.2413576, -78.5176015], [-0.2412353, -78.5179013], [-0.2411615, -78.5185296], [-0.2411582, -78.5186011], [-0.2411935, -78.5186023], [-0.2412723, -78.5186127], [-0.241286, -78.5186147], [-0.2416174, -78.5186417], [-0.2420767, -78.5186836], [-0.2424961, -78.5186879], [-0.2425365, -78.5186885], [-0.2426433, -78.5186908], [-0.2429111, -78.5186964], [-0.2432421, -78.5186816], [-0.2433071, -78.5186787], [-0.2434824, -78.5186735], [-0.2435626, -78.5186756], [-0.2436382, -78.5186892], [-0.2437417, -78.5187158], [-0.2438353, -78.5187526], [-0.2439247, -78.5187869], [-0.2440012, -78.5188338], [-0.2440682, -78.5188821], [-0.2441379, -78.5189616], [-0.2441391, -78.5190217], [-0.2441511, -78.5190806], [-0.2441803, -78.5191489], [-0.2442242, -78.5192088], [-0.2442803, -78.5192574], [-0.2443459, -78.5192923], [-0.2444258, -78.5193126], [-0.2445083, -78.5193125], [-0.2445882, -78.5192919], [-0.2446605, -78.5192521], [-0.2447421, -78.5192288], [-0.2447763, -78.5192207], [-0.2448159, -78.519218], [-0.2448755, -78.5192328], [-0.244955, -78.5192647], [-0.2456053, -78.5195023], [-0.245751, -78.5195463], [-0.2460692, -78.519659], [-0.2465357, -78.519845], [-0.2470245, -78.5200304], [-0.2472122, -78.5201035], [-0.2487457, -78.5206863], [-0.2494039, -78.5209195], [-0.2495297, -78.5209588], [-0.2497357, -78.5210252], [-0.250104, -78.5211401], [-0.2512363, -78.5214797], [-0.2513467, -78.5215128], [-0.2514539, -78.521545], [-0.2516975, -78.521618], [-0.2524185, -78.5218258], [-0.2532916, -78.5220645], [-0.2540603, -78.5222524], [-0.2541602, -78.5222768], [-0.2542051, -78.5222889], [-0.2542967, -78.5223053], [-0.2544619, -78.5224186], [-0.2546789, -78.5225675], [-0.2560354, -78.5236417], [-0.2561756, -78.523757], [-0.2562983, -78.5238938], [-0.256429, -78.5240614], [-0.2565819, -78.5242492], [-0.2566664, -78.5243558], [-0.2567448, -78.5244322], [-0.2568388, -78.5245053], [-0.2569427, -78.5245683], [-0.2571431, -78.5246662], [-0.2581071, -78.5251003], [-0.2582572, -78.5251679], [-0.2586145, -78.5253288], [-0.2586514, -78.5253517], [-0.2586707, -78.5253704], [-0.2586882, -78.5253997], [-0.2587051, -78.5254327], [-0.2587144, -78.525465], [-0.2587159, -78.5255211], [-0.2587102, -78.525553], [-0.2586944, -78.5255901], [-0.2586729, -78.5256212], [-0.2584282, -78.5259014], [-0.2583726, -78.5259651], [-0.2583179, -78.5260277], [-0.258153, -78.5261994], [-0.2580441, -78.5263128], [-0.2579729, -78.5263869], [-0.257806, -78.5266338], [-0.2578547, -78.5266972], [-0.257884, -78.5267744], [-0.2579479, -78.526931], [-0.257984, -78.5270192], [-0.2579934, -78.5270655], [-0.2580004, -78.5271109], [-0.2580028, -78.527203], [-0.2580015, -78.5272506], [-0.2579894, -78.5272915], [-0.2579254, -78.527473], [-0.2578365, -78.5276315], [-0.2577601, -78.5277823], [-0.257685, -78.5279517], [-0.2576511, -78.5280241], [-0.2576311, -78.5280851], [-0.2576193, -78.5281316], [-0.2575576, -78.5285266], [-0.2575314, -78.5287258], [-0.2575053, -78.528925], [-0.2574999, -78.5290785], [-0.2574996, -78.5292389], [-0.2575314, -78.5292807], [-0.2575623, -78.5293105], [-0.2575901, -78.5293327], [-0.257631, -78.5293584], [-0.2576532, -78.5293612], [-0.2577648, -78.5293749], [-0.257874, -78.5294028], [-0.2580035, -78.5294487], [-0.2581275, -78.5295092], [-0.2579149, -78.5298484], [-0.2593921, -78.5308882], [-0.2596786, -78.5310987], [-0.2599054, -78.5312624]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": "10,8", "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(feature_group_584956396f642c75e6fa681e869c2d0a);
+        
+    
+            poly_line_1f6684b81236588176f97203c2f4d22f.bindTooltip(
+                `<div>
+                     VIA-002 - Retorno a planta
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_584956396f642c75e6fa681e869c2d0a.addTo(map_e5eebf988c93db82ba1bda832f14a765);
+        
+    
+            var feature_group_4281fb383c61b54051233a6a5b5e14ca = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_b2e6672eb2ae2835cfb88817f345c09b = L.polyline(
+                [[-0.2599054, -78.5312624], [-0.2596786, -78.5310987], [-0.2597607, -78.5309768], [-0.2599501, -78.5306711], [-0.2599733, -78.5306277], [-0.2599861, -78.5305458], [-0.2598877, -78.5305068], [-0.2597637, -78.5304531], [-0.2596792, -78.5304055], [-0.2596298, -78.5303699], [-0.2595974, -78.5303211], [-0.2595617, -78.530249], [-0.2594093, -78.5299762], [-0.2593212, -78.5298735], [-0.2591321, -78.5297333], [-0.258897, -78.5295757], [-0.2587907, -78.5295338], [-0.2583019, -78.5294359], [-0.258189, -78.529407], [-0.2580116, -78.5293493], [-0.2578454, -78.5292953], [-0.2574996, -78.5292389], [-0.2572032, -78.5292854], [-0.2567619, -78.529498], [-0.2563016, -78.5297197], [-0.2557803, -78.5299662], [-0.255482, -78.5301237], [-0.2551426, -78.5302887], [-0.2548777, -78.5304377], [-0.2546627, -78.5305587], [-0.2546159, -78.5305779], [-0.2545267, -78.5306087], [-0.2544865, -78.5306121], [-0.2543561, -78.530617], [-0.2542725, -78.5305832], [-0.2541827, -78.5305754], [-0.2540816, -78.5305998], [-0.2539947, -78.530657], [-0.2539323, -78.5307402], [-0.2539048, -78.530821], [-0.253822, -78.5309205], [-0.2538092, -78.5309363], [-0.2537938, -78.5309507], [-0.2537668, -78.5309737], [-0.2537452, -78.5309869], [-0.2537214, -78.5309963], [-0.2536962, -78.5310037], [-0.2536718, -78.5310057], [-0.2535891, -78.5310123], [-0.2532239, -78.5309999], [-0.2519797, -78.5309447], [-0.2519258, -78.5309423], [-0.2518757, -78.5309401], [-0.2511337, -78.5309072], [-0.2508017, -78.5308925], [-0.2499516, -78.5308548], [-0.2498912, -78.5308367], [-0.2498336, -78.5308126], [-0.2497196, -78.5307528], [-0.2496638, -78.5307177], [-0.2496034, -78.5307], [-0.249507, -78.5304806], [-0.2493441, -78.5300092], [-0.2491811, -78.5295443], [-0.2490804, -78.5295725], [-0.2489015, -78.5295881], [-0.2486735, -78.529576], [-0.2482919, -78.5295547], [-0.2478836, -78.5295397], [-0.2475573, -78.5295277], [-0.2468456, -78.5294995], [-0.2461101, -78.5294819], [-0.2458351, -78.5294017], [-0.2457727, -78.5293588], [-0.2457278, -78.5292958], [-0.2455655, -78.5289632], [-0.2454739, -78.5288643], [-0.245071, -78.5284819], [-0.2446782, -78.5281553], [-0.2442769, -78.5278215], [-0.2436041, -78.5272569], [-0.242898, -78.5266713], [-0.2422775, -78.526199], [-0.2416531, -78.5257138], [-0.241329, -78.5253858], [-0.2409962, -78.5250095], [-0.2408539, -78.5248441], [-0.240806, -78.524795], [-0.2407255, -78.5247179], [-0.2406726, -78.5246723], [-0.2405519, -78.5245905], [-0.2402335, -78.5243298], [-0.2400873, -78.5242164], [-0.2396111, -78.5238441], [-0.2392735, -78.5235816], [-0.2391645, -78.5234968], [-0.2391014, -78.5234456], [-0.2390706, -78.5234217], [-0.2389956, -78.523373], [-0.2389726, -78.5233584], [-0.2384168, -78.5230198], [-0.2383944, -78.5230058], [-0.2383792, -78.5229972], [-0.2380292, -78.5228025], [-0.2378936, -78.5227178], [-0.2375593, -78.5224682], [-0.2371159, -78.5220906], [-0.2371017, -78.5220788], [-0.2370829, -78.5220654], [-0.2368786, -78.5218948], [-0.2364456, -78.5215513], [-0.2364113, -78.5215239], [-0.2364017, -78.5215107], [-0.2362471, -78.5213282], [-0.2362334, -78.5213085], [-0.2362242, -78.5212929], [-0.2361468, -78.5210902], [-0.2361408, -78.5210721], [-0.2360009, -78.5206525], [-0.235951, -78.5204994], [-0.235806, -78.5202344], [-0.2353806, -78.5197565], [-0.2351459, -78.5195567], [-0.2349555, -78.5194185], [-0.2348388, -78.5193434], [-0.2345853, -78.5192348], [-0.2344981, -78.5191825], [-0.2344504, -78.5191038], [-0.2344211, -78.5189893], [-0.2342451, -78.5181434], [-0.2341871, -78.5179807], [-0.2340749, -78.5178538], [-0.2338701, -78.5177064], [-0.2337612, -78.5175984], [-0.2335992, -78.5174071], [-0.2333909, -78.5172443], [-0.2330659, -78.517042], [-0.2329137, -78.5169283], [-0.2325883, -78.5166854], [-0.2322225, -78.5165073], [-0.2321258, -78.516429], [-0.2321005, -78.5164027], [-0.2318681, -78.5161612], [-0.2315448, -78.51594], [-0.2312387, -78.5157958], [-0.2311421, -78.5157502], [-0.2310701, -78.5157163], [-0.2308416, -78.5156149], [-0.2307014, -78.5155399], [-0.2306343, -78.5155041], [-0.2305149, -78.5153851], [-0.2304056, -78.5153203], [-0.2303151, -78.5152667], [-0.2301823, -78.5152241], [-0.2300225, -78.5152025], [-0.2298427, -78.5151249], [-0.2296058, -78.5149218], [-0.2293034, -78.5146636], [-0.2292018, -78.5145958], [-0.229096, -78.514555], [-0.2284889, -78.514445], [-0.2284447, -78.5144343], [-0.2284165, -78.5144404], [-0.2281994, -78.5144876], [-0.2280572, -78.5145067], [-0.2280477, -78.5145081], [-0.2280239, -78.5145205], [-0.2273446, -78.5148683], [-0.2273259, -78.514878], [-0.2272523, -78.5149136], [-0.2264402, -78.5153071], [-0.2264141, -78.5153193], [-0.2263901, -78.5153326], [-0.2256732, -78.5157295], [-0.2251548, -78.5160743], [-0.2251408, -78.5160846], [-0.2251223, -78.5160642], [-0.2245345, -78.5154367], [-0.2245044, -78.5154064], [-0.2243611, -78.5152625], [-0.2243446, -78.5152432], [-0.2242466, -78.5151442], [-0.2242392, -78.5151367], [-0.2242322, -78.5151295], [-0.2241306, -78.5150253], [-0.2241257, -78.5150202], [-0.2240178, -78.5149093], [-0.2238802, -78.5147621], [-0.2234693, -78.5143554], [-0.2232348, -78.5141059], [-0.2231778, -78.5140367], [-0.2225745, -78.5135729], [-0.2225459, -78.5135509], [-0.2224894, -78.5135045], [-0.2223106, -78.5133578], [-0.2218701, -78.5129967], [-0.2218544, -78.5129835], [-0.2218284, -78.5129618], [-0.2206883, -78.5120109], [-0.2206751, -78.5119999], [-0.2200567, -78.5114883], [-0.2200406, -78.511475], [-0.2200232, -78.5114606], [-0.2196212, -78.5111295], [-0.2194292, -78.5109713], [-0.2194003, -78.5109467], [-0.2193811, -78.5109324], [-0.2193586, -78.5109156], [-0.2193171, -78.5108784], [-0.2190317, -78.5106624], [-0.2187183, -78.5104253], [-0.2186985, -78.5104103], [-0.2186778, -78.5104409], [-0.2185156, -78.5106802], [-0.2182699, -78.5110422], [-0.2182419, -78.511084], [-0.2182146, -78.5111208], [-0.2179796, -78.5114439], [-0.2177467, -78.5117513], [-0.2177236, -78.5117818], [-0.2177009, -78.5118122], [-0.2172157, -78.5124616], [-0.2171964, -78.5124874], [-0.2171644, -78.5124601], [-0.2165315, -78.5119185], [-0.2165095, -78.5118997], [-0.2164867, -78.5118803], [-0.2157755, -78.5112743], [-0.2155133, -78.5110551], [-0.2151552, -78.5107588], [-0.2144464, -78.5101347], [-0.2137927, -78.5095785], [-0.2137433, -78.509539], [-0.2136996, -78.5095167], [-0.2132055, -78.5091614], [-0.2131713, -78.5091376], [-0.2131331, -78.5091215], [-0.2126554, -78.5089219], [-0.212391, -78.5088147], [-0.2123644, -78.5088037], [-0.2123777, -78.508761], [-0.2125618, -78.5081717], [-0.2125696, -78.508146], [-0.2125391, -78.5081424], [-0.2118709, -78.5080634], [-0.2118332, -78.5080576], [-0.2117848, -78.5080666], [-0.2112777, -78.508226], [-0.2110961, -78.5082588], [-0.2109219, -78.5082574], [-0.2106918, -78.5082019], [-0.2106431, -78.5081876], [-0.2100039, -78.5079999], [-0.2099862, -78.5079942], [-0.209994, -78.5079674], [-0.2102256, -78.5072393], [-0.2101998, -78.5072311], [-0.2095853, -78.5070338], [-0.2095421, -78.5070231], [-0.2095555, -78.5069846], [-0.2097917, -78.5062674], [-0.2097986, -78.5062462], [-0.2098082, -78.5062152], [-0.2100412, -78.5054793], [-0.2100498, -78.5054521], [-0.2100594, -78.5054233], [-0.2102641, -78.5047873], [-0.2102715, -78.5047642], [-0.2105083, -78.5040846], [-0.2105133, -78.50407], [-0.2105257, -78.5040344], [-0.2105428, -78.5039805], [-0.2106507, -78.5036409], [-0.2106612, -78.5036078], [-0.2106725, -78.5035746], [-0.2107793, -78.503264], [-0.210795, -78.5032184], [-0.2108082, -78.5031809], [-0.2109916, -78.5026591], [-0.210996, -78.5026466], [-0.211007, -78.5026153], [-0.2110202, -78.5025769], [-0.211026, -78.5025598], [-0.2111748, -78.5021255], [-0.2111879, -78.5020874], [-0.2111472, -78.5020717], [-0.2104771, -78.5018139], [-0.2104392, -78.5017993], [-0.2104075, -78.5017864], [-0.2096248, -78.5014686], [-0.2095824, -78.5014512], [-0.2095946, -78.5014125], [-0.2098023, -78.500758], [-0.2098106, -78.5007315], [-0.2098218, -78.5006961], [-0.2098584, -78.5005883], [-0.2098521, -78.5005858], [-0.2091621, -78.5003166], [-0.2090846, -78.5002854], [-0.2089603, -78.5002371], [-0.2080606, -78.4998875], [-0.2077682, -78.4997723], [-0.2076016, -78.4997065], [-0.2075063, -78.4996686], [-0.2071914, -78.4995552], [-0.2069605, -78.4994721], [-0.2068535, -78.4994353], [-0.2066474, -78.4993813], [-0.2065213, -78.499352], [-0.2062234, -78.4993039], [-0.2062048, -78.4993009], [-0.2061137, -78.4992862], [-0.2059944, -78.499256], [-0.2058183, -78.4992044], [-0.2058244, -78.499171], [-0.2059235, -78.4986302], [-0.2060152, -78.4981745], [-0.2060202, -78.4981494], [-0.206033, -78.4981274], [-0.2064501, -78.4974125], [-0.2064717, -78.4973747], [-0.2064487, -78.4973603], [-0.2063482, -78.4972999], [-0.2057097, -78.4969131], [-0.2056863, -78.4968989], [-0.2056613, -78.4968847], [-0.2049415, -78.4964745], [-0.2048812, -78.4964401], [-0.2048474, -78.4964207], [-0.204165, -78.4960034], [-0.2041065, -78.4959702], [-0.2040627, -78.4959476], [-0.2034013, -78.4956043], [-0.2032968, -78.4955523], [-0.2032725, -78.4955412], [-0.2026629, -78.495264], [-0.2026362, -78.4952519], [-0.2026163, -78.4952421], [-0.2022575, -78.4950663], [-0.2018506, -78.4948669], [-0.2018008, -78.4948462], [-0.2017444, -78.4948235], [-0.2017325, -78.4948196], [-0.2016527, -78.4947938], [-0.2016278, -78.4947857], [-0.2014366, -78.4947236], [-0.2006692, -78.4944745], [-0.2004895, -78.4944162], [-0.200346, -78.4943664], [-0.1999812, -78.4942463], [-0.1999301, -78.4942293], [-0.1989947, -78.4939782], [-0.1989937, -78.493978], [-0.1989717, -78.4939746], [-0.1989488, -78.4939711], [-0.1989251, -78.4939675], [-0.1985896, -78.4938465], [-0.1983454, -78.4937693], [-0.1976268, -78.4935419], [-0.197486, -78.4934974], [-0.1971205, -78.493389], [-0.1969061, -78.4933281], [-0.1967609, -78.4932789], [-0.1965861, -78.4932197], [-0.1965467, -78.4932065], [-0.1964337, -78.493166], [-0.1963969, -78.4931528], [-0.1963591, -78.4931379], [-0.1962813, -78.4931066], [-0.1962339, -78.4930909], [-0.1959605, -78.4930036], [-0.1957262, -78.4928969], [-0.1956811, -78.4928769], [-0.1956632, -78.4928458], [-0.1955863, -78.4927008], [-0.1955525, -78.4926221], [-0.1955116, -78.4925712], [-0.1954299, -78.4925076], [-0.1953447, -78.4924593], [-0.1948165, -78.4921264], [-0.1947039, -78.4921056], [-0.1945885, -78.4921096], [-0.1945164, -78.4921246], [-0.1942812, -78.4922392], [-0.194181, -78.492287], [-0.1940576, -78.4923421], [-0.1940091, -78.4923641], [-0.1936554, -78.4925246], [-0.1936192, -78.4925408], [-0.1935341, -78.4925862], [-0.1934328, -78.4926219], [-0.1933118, -78.4926648], [-0.1932407, -78.4926796], [-0.1931723, -78.4926903], [-0.1931044, -78.4926864], [-0.1930436, -78.4926756], [-0.1926136, -78.4925053], [-0.1922671, -78.4923681], [-0.1922036, -78.4923429], [-0.1921794, -78.4923902], [-0.1920265, -78.4926889], [-0.191807, -78.4931474], [-0.1917924, -78.493179], [-0.191771, -78.4932227], [-0.1917348, -78.4932074], [-0.1917172, -78.4931999], [-0.1916805, -78.4931844], [-0.1913657, -78.4930509], [-0.1909618, -78.4928797], [-0.19092, -78.4928636], [-0.1903048, -78.492627], [-0.1892706, -78.4922288], [-0.188778, -78.492039], [-0.1886038, -78.4919734], [-0.1885326, -78.4919466], [-0.1885315, -78.4919461], [-0.1884995, -78.4919322], [-0.1884787, -78.4919232], [-0.1882362, -78.4918179], [-0.1879032, -78.4916715], [-0.1871105, -78.4913482], [-0.1870488, -78.4913293], [-0.1870458, -78.4913284], [-0.1864367, -78.4911417], [-0.1854721, -78.4908479], [-0.1849823, -78.4907096], [-0.1848789, -78.4906804], [-0.1844592, -78.4905619], [-0.1840703, -78.4904521], [-0.1836345, -78.4903315], [-0.1833186, -78.4902406], [-0.1828995, -78.4901211], [-0.1828245, -78.4901006], [-0.1822793, -78.4899116], [-0.1818642, -78.4897826], [-0.1814837, -78.4896715], [-0.1814093, -78.4896514], [-0.1812235, -78.4896011], [-0.1807511, -78.4894627], [-0.1804066, -78.4893617], [-0.1800991, -78.4892736], [-0.1792093, -78.4890442], [-0.1791571, -78.4890307], [-0.179045, -78.4890032], [-0.1785796, -78.488884], [-0.1784654, -78.4888581], [-0.1783346, -78.4888285], [-0.1779546, -78.4887416], [-0.1779164, -78.4887338], [-0.1778158, -78.4887158], [-0.177502, -78.4886597], [-0.1774688, -78.4886538], [-0.1769599, -78.4885369], [-0.175791, -78.4883066], [-0.1757301, -78.4882847], [-0.1756698, -78.488263], [-0.1756483, -78.4882553], [-0.1755794, -78.4882244], [-0.1755661, -78.4881898], [-0.1755211, -78.4881301], [-0.1755096, -78.4880731], [-0.1754933, -78.4879921], [-0.1754993, -78.4878721], [-0.1755462, -78.487648], [-0.1755664, -78.4875512], [-0.1754655, -78.487531], [-0.1753246, -78.4875027], [-0.1752159, -78.4874786], [-0.1751492, -78.4874667], [-0.1748301, -78.4874023], [-0.1743009, -78.4872968], [-0.1738766, -78.48722], [-0.1737991, -78.487206], [-0.1728452, -78.4870349], [-0.1727114, -78.4870109], [-0.1726335, -78.4869969], [-0.1726072, -78.4869916], [-0.1716262, -78.4868034], [-0.1712978, -78.486741], [-0.1712526, -78.4867323], [-0.1712594, -78.486693], [-0.1713189, -78.4863765], [-0.1713634, -78.4861395]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 6}
+            ).addTo(feature_group_4281fb383c61b54051233a6a5b5e14ca);
+        
+    
+            poly_line_b2e6672eb2ae2835cfb88817f345c09b.bindTooltip(
+                `<div>
+                     VIA-003 | Entrega 1 | Iñaquito
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9a769b7265bfc2f732182d1e87428455 = L.marker(
+                [-0.171879, -78.486347],
+                {
+}
+            ).addTo(feature_group_4281fb383c61b54051233a6a5b5e14ca);
+        
+    
+            var div_icon_f4c2f86c366da704a54dc2cffcde0709 = L.divIcon({
+  "html": "\u003cdiv style=\"background:green;color:white;\n                    border:2px solid white;border-radius:18px;\n                    box-shadow:0 2px 6px #555;text-align:center;\n                    font:bold 13px Arial;line-height:30px;width:58px;\"\u003e\n                    V3-1\u003c/div\u003e",
+  "iconSize": [58, 34],
+  "iconAnchor": [29, 17],
+  "className": "logiandes-stop",
+});
+        
+    
+        var popup_7fe0ccf43c8ab65749964666b3b3b3f2 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_260e4fe2311e466ef594cea47734f894 = $(`<div id="html_260e4fe2311e466ef594cea47734f894" style="width: 100.0%; height: 100.0%;">             <div style="width:250px">                 <h4>Iñaquito</h4>                 <b>Viaje:</b> VIA-003<br>                 <b>Camion:</b> LA-02<br>                 <b>Orden de entrega:</b> 1<br>                 <b>Cajas:</b> 90<br>                 <b>Zona:</b> B<br>                 <b>Llegada:</b>                 2026-12-15T09:36:29<br>                 <b>Fin descarga:</b>                 2026-12-15T10:00:29<br>                 <b>Distancia:</b>                 13.33 km<br>                 <b>Costo del viaje:</b> USD 49.54<br>                 <b>Estado:</b>                 FACTIBLE_PROVISIONAL             </div>             </div>`)[0];
+                popup_7fe0ccf43c8ab65749964666b3b3b3f2.setContent(html_260e4fe2311e466ef594cea47734f894);
+            
+        
+
+        marker_9a769b7265bfc2f732182d1e87428455.bindPopup(popup_7fe0ccf43c8ab65749964666b3b3b3f2)
+        ;
+
+        
+    
+    
+            marker_9a769b7265bfc2f732182d1e87428455.bindTooltip(
+                `<div>
+                     VIA-003 · Parada 1: Iñaquito
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_9a769b7265bfc2f732182d1e87428455.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9a769b7265bfc2f732182d1e87428455.setIcon(div_icon_f4c2f86c366da704a54dc2cffcde0709);
+            
+    
+            var poly_line_04d63739399d6cb366153420396afc06 = L.polyline(
+                [[-0.1713634, -78.4861395], [-0.1714642, -78.4856271], [-0.1714663, -78.4856169], [-0.1714732, -78.4855816], [-0.1715215, -78.4855891], [-0.1716121, -78.4856032], [-0.1727454, -78.4857802], [-0.1728507, -78.4857966], [-0.1729309, -78.48581], [-0.1732863, -78.4858679], [-0.1737458, -78.4859442], [-0.1739272, -78.4859743], [-0.1739931, -78.4859836], [-0.1741369, -78.4860071], [-0.1741954, -78.4860175], [-0.1744767, -78.4860627], [-0.1744831, -78.4860637], [-0.1745223, -78.4860701], [-0.17464, -78.4854616], [-0.1746477, -78.4854218], [-0.1753185, -78.4855415], [-0.1756376, -78.4856093], [-0.1756535, -78.4856127], [-0.1756975, -78.4856221], [-0.1759303, -78.4856623], [-0.1760258, -78.4856791], [-0.1763344, -78.4857334], [-0.1763896, -78.4857431], [-0.1767957, -78.4858145], [-0.176831, -78.4858207], [-0.1769061, -78.4858339], [-0.1774099, -78.4859251], [-0.1774167, -78.4859262], [-0.1774219, -78.485927], [-0.1775403, -78.4859455], [-0.177711, -78.4859755], [-0.1777334, -78.4859795], [-0.1777671, -78.4859854], [-0.1777795, -78.4859876], [-0.1777932, -78.48599], [-0.1778139, -78.4859937], [-0.1778605, -78.4860018], [-0.1779118, -78.4860109], [-0.1779236, -78.4860129], [-0.1779733, -78.4860217], [-0.1780053, -78.4860273], [-0.1782155, -78.4860644], [-0.1782448, -78.4860696], [-0.1785018, -78.4861149], [-0.178543, -78.4861222], [-0.1787651, -78.4861613], [-0.1788275, -78.4861718], [-0.1788842, -78.4861827], [-0.1789614, -78.4861959], [-0.1790247, -78.4862071], [-0.1790912, -78.4862188], [-0.1791475, -78.4862287], [-0.1791563, -78.4862303], [-0.1792532, -78.4862474], [-0.1793656, -78.4862672], [-0.1794291, -78.4862784], [-0.1795851, -78.486306], [-0.1796275, -78.4863134], [-0.1796421, -78.486316], [-0.1796589, -78.4863189], [-0.1796707, -78.486321], [-0.1797116, -78.4863281], [-0.1797454, -78.4863341], [-0.1797855, -78.4863411], [-0.1798441, -78.4863516], [-0.1798998, -78.4863616], [-0.1799217, -78.4863655], [-0.1802991, -78.4864313], [-0.1803157, -78.4864342], [-0.1804029, -78.4864494], [-0.1805319, -78.486472], [-0.1805602, -78.4864769], [-0.1810955, -78.486571], [-0.181422, -78.4866292], [-0.1814506, -78.4866335], [-0.181589, -78.4866579], [-0.1817206, -78.4866811], [-0.182753, -78.4868628], [-0.1832691, -78.4869541], [-0.1832779, -78.4869556], [-0.1833044, -78.4869603], [-0.1838538, -78.4870564], [-0.1844185, -78.4871557], [-0.1849785, -78.4872465], [-0.185641, -78.4873609], [-0.1856595, -78.4873641], [-0.1857042, -78.4873721], [-0.1861319, -78.4874426], [-0.1863608, -78.4874787], [-0.186629, -78.487521], [-0.1869432, -78.4875706], [-0.1873648, -78.4876536], [-0.1874169, -78.4876638], [-0.1876452, -78.4877071], [-0.1876566, -78.4877085], [-0.1877592, -78.4877207], [-0.1884461, -78.4878534], [-0.1887448, -78.4879079], [-0.1891167, -78.4879742], [-0.189353, -78.4880163], [-0.1894685, -78.4880369], [-0.1899601, -78.4881457], [-0.1899962, -78.4881537], [-0.1900071, -78.4881561], [-0.1900976, -78.4881708], [-0.1901111, -78.488173], [-0.1912209, -78.488354], [-0.1916695, -78.4884339], [-0.1920756, -78.4885013], [-0.1921641, -78.488516], [-0.1922912, -78.4885203], [-0.1924353, -78.4885201], [-0.1926585, -78.4885199], [-0.1932944, -78.48852], [-0.1941145, -78.4885202], [-0.1946965, -78.4885738], [-0.1952705, -78.4887616], [-0.1965417, -78.4894365], [-0.1967658, -78.4895555], [-0.1971089, -78.4897466], [-0.1971894, -78.4897875], [-0.1972886, -78.4898419], [-0.1973618, -78.4898704], [-0.1976378, -78.4899776], [-0.1977948, -78.4900226], [-0.1985883, -78.4903977], [-0.1988986, -78.4905332], [-0.1992882, -78.4906754], [-0.199323, -78.4906881], [-0.199362, -78.4907024], [-0.1994446, -78.49073], [-0.1995093, -78.4907516], [-0.1999236, -78.49089], [-0.2000828, -78.4909445], [-0.2000872, -78.490946], [-0.200167, -78.4909734], [-0.2001915, -78.4909812], [-0.2002165, -78.4909892], [-0.2002464, -78.4909987], [-0.2003241, -78.4910297], [-0.2003686, -78.4910476], [-0.2009479, -78.4912797], [-0.2009916, -78.4912969], [-0.2010188, -78.4913404], [-0.2011455, -78.4915432], [-0.2011659, -78.4915759], [-0.2011778, -78.4915989], [-0.2014173, -78.4920411], [-0.2014449, -78.4920922], [-0.2014694, -78.4921364], [-0.2016515, -78.4924643], [-0.2016826, -78.4925202], [-0.2017364, -78.4926132], [-0.2019308, -78.4929491], [-0.2019438, -78.4929746], [-0.2019638, -78.4930098], [-0.2019791, -78.4930365], [-0.2025002, -78.4939508], [-0.2025285, -78.4940006], [-0.202579, -78.4940338], [-0.2030913, -78.4943726], [-0.203124, -78.4943922], [-0.2031477, -78.4944075], [-0.2036778, -78.4947214], [-0.2037118, -78.4947411], [-0.2037561, -78.4947689], [-0.2038081, -78.4948015], [-0.2045034, -78.4952154], [-0.2045401, -78.4952371], [-0.2045749, -78.4952573], [-0.2052879, -78.4956645], [-0.2053013, -78.4956722], [-0.2053188, -78.4956822], [-0.2053642, -78.4957097], [-0.2059362, -78.4960397], [-0.206076, -78.4961163], [-0.2061213, -78.4961417], [-0.2061685, -78.4961686], [-0.2068856, -78.4965791], [-0.2069382, -78.4966116], [-0.2070091, -78.4966529], [-0.2073651, -78.4968571], [-0.2076259, -78.4970026], [-0.2076974, -78.4970389], [-0.2077601, -78.497071], [-0.207673, -78.4972272], [-0.2074145, -78.4976908], [-0.2073044, -78.4978855], [-0.2072728, -78.4979415], [-0.2072558, -78.4979839], [-0.2072317, -78.4981238], [-0.2068696, -78.4987488], [-0.2066457, -78.4991223], [-0.2065997, -78.4992379], [-0.2066021, -78.4992798], [-0.2066159, -78.4993353], [-0.2066349, -78.4993759], [-0.2066556, -78.4994199], [-0.2066959, -78.4994582], [-0.2068292, -78.4995088], [-0.2073908, -78.4997011], [-0.2075735, -78.4997889], [-0.2076863, -78.4999021], [-0.2077214, -78.499914], [-0.2079113, -78.4999804], [-0.2078944, -78.5000362], [-0.2076853, -78.500637], [-0.207666, -78.5006924], [-0.2076535, -78.5007286], [-0.2074727, -78.5012557], [-0.2074596, -78.501291], [-0.2074503, -78.5013171], [-0.2073166, -78.5016846], [-0.2071397, -78.5021709], [-0.2071306, -78.5021988], [-0.2071218, -78.5022256], [-0.2068956, -78.5029142], [-0.2068864, -78.5029444], [-0.2068811, -78.5029764], [-0.2066538, -78.5043681], [-0.2066518, -78.5043802], [-0.2066629, -78.5043839], [-0.2070821, -78.5045239], [-0.207102, -78.5045309], [-0.2070953, -78.5045514], [-0.2068667, -78.5052695], [-0.20686, -78.5052907], [-0.2068782, -78.5052963], [-0.2073641, -78.5054546], [-0.2074056, -78.5054701], [-0.2073961, -78.5054997], [-0.2072284, -78.5060227], [-0.2071673, -78.5062134], [-0.2071561, -78.5062457], [-0.2071517, -78.5062711], [-0.2070431, -78.5069886], [-0.2070373, -78.5070319], [-0.2070711, -78.5070423], [-0.2076466, -78.5072273], [-0.2076808, -78.5072368], [-0.2077274, -78.5072509], [-0.2084536, -78.5074922], [-0.2084888, -78.5075039], [-0.2085219, -78.5075149], [-0.2092714, -78.5077639], [-0.2092976, -78.507774], [-0.2093163, -78.5077816], [-0.2099423, -78.5079807], [-0.2099862, -78.5079942], [-0.2100039, -78.5079999], [-0.2106431, -78.5081876], [-0.2106918, -78.5082019], [-0.2109219, -78.5082574], [-0.2110961, -78.5082588], [-0.2112777, -78.508226], [-0.2117848, -78.5080666], [-0.2118332, -78.5080576], [-0.2118709, -78.5080634], [-0.2125391, -78.5081424], [-0.2125696, -78.508146], [-0.2125896, -78.5081461], [-0.2126638, -78.5081452], [-0.2128194, -78.5081506], [-0.2131815, -78.5081989], [-0.2132834, -78.5082123], [-0.2133639, -78.508231], [-0.2134872, -78.5082901], [-0.2136333, -78.5083759], [-0.2136562, -78.5083893], [-0.2136716, -78.5083997], [-0.2138547, -78.5085234], [-0.2142863, -78.5089085], [-0.2143093, -78.5089291], [-0.2143323, -78.5089477], [-0.2149829, -78.509474], [-0.2150019, -78.5094903], [-0.2150211, -78.5095075], [-0.2154702, -78.5099095], [-0.2156389, -78.5100578], [-0.2157639, -78.5101477], [-0.2163481, -78.510628], [-0.2163598, -78.5106376], [-0.2170247, -78.5111883], [-0.2170472, -78.5112059], [-0.2170693, -78.5112224], [-0.2176958, -78.5117581], [-0.2177236, -78.5117818], [-0.2177481, -78.5118033], [-0.2183694, -78.5123308], [-0.218382, -78.5123409], [-0.2184085, -78.5123621], [-0.2184338, -78.5123831], [-0.218467, -78.5124106], [-0.2187567, -78.5126507], [-0.2190389, -78.5128846], [-0.2190584, -78.5129007], [-0.219078, -78.5129181], [-0.2195629, -78.5133483], [-0.2195979, -78.5133793], [-0.2197086, -78.5134948], [-0.2198501, -78.5136311], [-0.2205641, -78.5142929], [-0.2205923, -78.5143188], [-0.2206145, -78.5143381], [-0.2213297, -78.5149609], [-0.2213705, -78.5149964], [-0.2213954, -78.5150178], [-0.2214277, -78.5150455], [-0.2220544, -78.5155846], [-0.2220789, -78.5156046], [-0.2221181, -78.515642], [-0.2223582, -78.5158709], [-0.2229506, -78.5164006], [-0.2229901, -78.5164359], [-0.2231794, -78.5165498], [-0.2232003, -78.5165629], [-0.2232143, -78.5165719], [-0.2233345, -78.5166392], [-0.2234025, -78.5166778], [-0.2234261, -78.5166537], [-0.2238839, -78.5161851], [-0.2239599, -78.5161073], [-0.2239784, -78.5160883], [-0.2239945, -78.5161027], [-0.2246059, -78.5166508], [-0.2246375, -78.5166791], [-0.2246495, -78.5166649], [-0.2251284, -78.5160992], [-0.2251408, -78.5160846], [-0.2251548, -78.5160743], [-0.2256732, -78.5157295], [-0.2263901, -78.5153326], [-0.2264141, -78.5153193], [-0.2264402, -78.5153071], [-0.2272523, -78.5149136], [-0.2273259, -78.514878], [-0.2273446, -78.5148683], [-0.2280239, -78.5145205], [-0.2280477, -78.5145081], [-0.2280572, -78.5145067], [-0.2281994, -78.5144876], [-0.2284165, -78.5144404], [-0.2284447, -78.5144343], [-0.2284889, -78.514445], [-0.229096, -78.514555], [-0.2292018, -78.5145958], [-0.2293034, -78.5146636], [-0.2296058, -78.5149218], [-0.2298427, -78.5151249], [-0.2300225, -78.5152025], [-0.2301823, -78.5152241], [-0.2303151, -78.5152667], [-0.2304056, -78.5153203], [-0.2305149, -78.5153851], [-0.2306343, -78.5155041], [-0.2307014, -78.5155399], [-0.2308416, -78.5156149], [-0.2310701, -78.5157163], [-0.2311421, -78.5157502], [-0.2312387, -78.5157958], [-0.2315448, -78.51594], [-0.2318681, -78.5161612], [-0.2321005, -78.5164027], [-0.2321258, -78.516429], [-0.2322225, -78.5165073], [-0.2325883, -78.5166854], [-0.2329137, -78.5169283], [-0.2330659, -78.517042], [-0.2333909, -78.5172443], [-0.2335992, -78.5174071], [-0.2337612, -78.5175984], [-0.2338701, -78.5177064], [-0.2340749, -78.5178538], [-0.2341871, -78.5179807], [-0.2342451, -78.5181434], [-0.2344211, -78.5189893], [-0.2344504, -78.5191038], [-0.2344981, -78.5191825], [-0.2345853, -78.5192348], [-0.2348388, -78.5193434], [-0.2349555, -78.5194185], [-0.2351459, -78.5195567], [-0.2353806, -78.5197565], [-0.235806, -78.5202344], [-0.235951, -78.5204994], [-0.2360009, -78.5206525], [-0.2361408, -78.5210721], [-0.2361468, -78.5210902], [-0.2362242, -78.5212929], [-0.2362334, -78.5213085], [-0.2362471, -78.5213282], [-0.2364017, -78.5215107], [-0.2364113, -78.5215239], [-0.2364456, -78.5215513], [-0.2368786, -78.5218948], [-0.2370829, -78.5220654], [-0.2371017, -78.5220788], [-0.2371159, -78.5220906], [-0.2375593, -78.5224682], [-0.2378936, -78.5227178], [-0.2380292, -78.5228025], [-0.2383792, -78.5229972], [-0.2383944, -78.5230058], [-0.2384168, -78.5230198], [-0.2389726, -78.5233584], [-0.2389956, -78.523373], [-0.2390706, -78.5234217], [-0.2391014, -78.5234456], [-0.2391645, -78.5234968], [-0.2392735, -78.5235816], [-0.2396111, -78.5238441], [-0.2400873, -78.5242164], [-0.2402335, -78.5243298], [-0.2405519, -78.5245905], [-0.2406405, -78.5247669], [-0.240653, -78.5247919], [-0.2407007, -78.5249023], [-0.2406853, -78.5249626], [-0.2406856, -78.5250267], [-0.2407162, -78.5250914], [-0.2407913, -78.5251752], [-0.2408529, -78.5252114], [-0.2409257, -78.5252175], [-0.2411088, -78.5252581], [-0.241329, -78.5253858], [-0.2416531, -78.5257138], [-0.2422775, -78.526199], [-0.242898, -78.5266713], [-0.2436041, -78.5272569], [-0.2442769, -78.5278215], [-0.2446782, -78.5281553], [-0.245071, -78.5284819], [-0.2454739, -78.5288643], [-0.2455655, -78.5289632], [-0.2457278, -78.5292958], [-0.2457727, -78.5293588], [-0.2458351, -78.5294017], [-0.2461101, -78.5294819], [-0.2460887, -78.530408], [-0.2460902, -78.5307147], [-0.246094, -78.5308168], [-0.2467492, -78.5308482], [-0.2475079, -78.5308745], [-0.2480811, -78.5309062], [-0.2482917, -78.5309197], [-0.2483405, -78.5309253], [-0.2486802, -78.5309647], [-0.2487366, -78.5309896], [-0.2487801, -78.5310219], [-0.2489916, -78.5312556], [-0.2490569, -78.5313903], [-0.2491278, -78.5314739], [-0.2493257, -78.5316327], [-0.2493427, -78.5316387], [-0.2494464, -78.5316686], [-0.2495453, -78.5316809], [-0.2496583, -78.531673], [-0.2497104, -78.5316464], [-0.2497413, -78.5315975], [-0.24977, -78.5315081], [-0.2497838, -78.5313269], [-0.2497926, -78.5310926], [-0.2498497, -78.5310526], [-0.2499124, -78.5310021], [-0.2499368, -78.5309882], [-0.249965, -78.5309815], [-0.2500154, -78.5309789], [-0.2502306, -78.5309913], [-0.250684, -78.5310175], [-0.2507954, -78.5310239], [-0.2509293, -78.5310316], [-0.2511291, -78.5310393], [-0.2518711, -78.531068], [-0.2519236, -78.53107], [-0.251979, -78.531072], [-0.2525707, -78.5310933], [-0.2532228, -78.5311167], [-0.2537558, -78.5311378], [-0.2538984, -78.5311423], [-0.2540485, -78.531138], [-0.2541062, -78.5311643], [-0.2542005, -78.5311798], [-0.2542949, -78.5311652], [-0.25438, -78.5311219], [-0.2544474, -78.5310542], [-0.2544903, -78.5309689], [-0.2545045, -78.5308778], [-0.2545985, -78.5307704], [-0.2546856, -78.5306912], [-0.2547497, -78.5306488], [-0.2550865, -78.5304868], [-0.2554359, -78.5303107], [-0.2558253, -78.5301183], [-0.2558262, -78.5302614], [-0.2567824, -78.5303532], [-0.2570413, -78.5299945], [-0.2571282, -78.5298852], [-0.2571948, -78.5298543], [-0.2572679, -78.5298271], [-0.257396, -78.5297839], [-0.2575258, -78.5297633], [-0.2576433, -78.529743], [-0.2577103, -78.5297426], [-0.2577744, -78.5297621], [-0.2579149, -78.5298484], [-0.2593921, -78.5308882], [-0.2596786, -78.5310987], [-0.2599054, -78.5312624]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": "10,8", "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(feature_group_4281fb383c61b54051233a6a5b5e14ca);
+        
+    
+            poly_line_04d63739399d6cb366153420396afc06.bindTooltip(
+                `<div>
+                     VIA-003 - Retorno a planta
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_4281fb383c61b54051233a6a5b5e14ca.addTo(map_e5eebf988c93db82ba1bda832f14a765);
+        
+    
+            var layer_control_3cebf16aba4d4fb30b4e3f735d59e52e_layers = {
+                base_layers : {
+                    "Mapa de Quito" : tile_layer_26d43cb34b2de1444c5d3ab0a6f51b5c,
+                },
+                overlays :  {
+                    "VIA-001 - LA-02" : feature_group_87e69e31a20ef8ce5b94d00677f8770c,
+                    "VIA-002 - LA-02" : feature_group_584956396f642c75e6fa681e869c2d0a,
+                    "VIA-003 - LA-02" : feature_group_4281fb383c61b54051233a6a5b5e14ca,
+                },
+            };
+            let layer_control_3cebf16aba4d4fb30b4e3f735d59e52e = L.control.layers(
+                layer_control_3cebf16aba4d4fb30b4e3f735d59e52e_layers.base_layers,
+                layer_control_3cebf16aba4d4fb30b4e3f735d59e52e_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_e5eebf988c93db82ba1bda832f14a765);
+
+        
+    
+            map_e5eebf988c93db82ba1bda832f14a765.fitBounds(
+                [[-0.26012, -78.531237], [-0.219085, -78.521437], [-0.2599054, -78.5312624], [-0.2596786, -78.5310987], [-0.2597607, -78.5309768], [-0.2599501, -78.5306711], [-0.2599733, -78.5306277], [-0.2599861, -78.5305458], [-0.2598877, -78.5305068], [-0.2597637, -78.5304531], [-0.2596792, -78.5304055], [-0.2596298, -78.5303699], [-0.2595974, -78.5303211], [-0.2595617, -78.530249], [-0.2594093, -78.5299762], [-0.2593212, -78.5298735], [-0.2591321, -78.5297333], [-0.258897, -78.5295757], [-0.2587907, -78.5295338], [-0.2583019, -78.5294359], [-0.258189, -78.529407], [-0.2580116, -78.5293493], [-0.2578454, -78.5292953], [-0.2574996, -78.5292389], [-0.2572032, -78.5292854], [-0.2567619, -78.529498], [-0.2563016, -78.5297197], [-0.2557803, -78.5299662], [-0.255482, -78.5301237], [-0.2551426, -78.5302887], [-0.2548777, -78.5304377], [-0.2546627, -78.5305587], [-0.2546159, -78.5305779], [-0.2545267, -78.5306087], [-0.2544865, -78.5306121], [-0.2543561, -78.530617], [-0.2542725, -78.5305832], [-0.2541827, -78.5305754], [-0.2540816, -78.5305998], [-0.2539947, -78.530657], [-0.2539323, -78.5307402], [-0.2539048, -78.530821], [-0.253822, -78.5309205], [-0.2538092, -78.5309363], [-0.2537938, -78.5309507], [-0.2537668, -78.5309737], [-0.2537452, -78.5309869], [-0.2537214, -78.5309963], [-0.2536962, -78.5310037], [-0.2536718, -78.5310057], [-0.2535891, -78.5310123], [-0.2532239, -78.5309999], [-0.2519797, -78.5309447], [-0.2519258, -78.5309423], [-0.2518757, -78.5309401], [-0.2511337, -78.5309072], [-0.2508017, -78.5308925], [-0.2499516, -78.5308548], [-0.2498912, -78.5308367], [-0.2498336, -78.5308126], [-0.2497196, -78.5307528], [-0.2496638, -78.5307177], [-0.2496034, -78.5307], [-0.249507, -78.5304806], [-0.2493441, -78.5300092], [-0.2491811, -78.5295443], [-0.2490804, -78.5295725], [-0.2489015, -78.5295881], [-0.2486735, -78.529576], [-0.2482919, -78.5295547], [-0.2478836, -78.5295397], [-0.2475573, -78.5295277], [-0.2468456, -78.5294995], [-0.2461101, -78.5294819], [-0.2458351, -78.5294017], [-0.2457727, -78.5293588], [-0.2457278, -78.5292958], [-0.2455655, -78.5289632], [-0.2454739, -78.5288643], [-0.245071, -78.5284819], [-0.2446782, -78.5281553], [-0.2442769, -78.5278215], [-0.2436041, -78.5272569], [-0.242898, -78.5266713], [-0.2422775, -78.526199], [-0.2416531, -78.5257138], [-0.241329, -78.5253858], [-0.2409962, -78.5250095], [-0.2408539, -78.5248441], [-0.240806, -78.524795], [-0.2407255, -78.5247179], [-0.2406726, -78.5246723], [-0.2405519, -78.5245905], [-0.2402335, -78.5243298], [-0.2400873, -78.5242164], [-0.2396111, -78.5238441], [-0.2392735, -78.5235816], [-0.2391645, -78.5234968], [-0.2391014, -78.5234456], [-0.2390706, -78.5234217], [-0.2389956, -78.523373], [-0.2389726, -78.5233584], [-0.2384168, -78.5230198], [-0.2383944, -78.5230058], [-0.2383792, -78.5229972], [-0.2380292, -78.5228025], [-0.2378936, -78.5227178], [-0.2375593, -78.5224682], [-0.2371159, -78.5220906], [-0.2371017, -78.5220788], [-0.2370816, -78.5221062], [-0.2368558, -78.5223871], [-0.2367213, -78.5225004], [-0.2366809, -78.5225262], [-0.236555, -78.5226065], [-0.2362322, -78.5227891], [-0.2357528, -78.5230604], [-0.234915, -78.5235141], [-0.2348168, -78.5235673], [-0.2346994, -78.5233816], [-0.2344694, -78.5234937], [-0.2343969, -78.5235053], [-0.2343551, -78.5235047], [-0.2339739, -78.5234778], [-0.2338862, -78.5234585], [-0.233652, -78.523424], [-0.2327184, -78.5233223], [-0.2324823, -78.5233497], [-0.2322175, -78.5233904], [-0.2320093, -78.5234225], [-0.2306615, -78.5232119], [-0.2305393, -78.5231803], [-0.230436, -78.5231368], [-0.2303006, -78.5230744], [-0.2301932, -78.5230056], [-0.2301093, -78.522948], [-0.2300377, -78.5228357], [-0.2300095, -78.5227311], [-0.2299003, -78.5225266], [-0.2298071, -78.5224223], [-0.2296143, -78.5222405], [-0.2294892, -78.5221329], [-0.2292764, -78.5220145], [-0.2291681, -78.5219655], [-0.2290936, -78.5219666], [-0.2290032, -78.5219839], [-0.22847, -78.5221316], [-0.2279539, -78.522307], [-0.2278326, -78.5223314], [-0.2276774, -78.522318], [-0.2275996, -78.5222925], [-0.2275433, -78.522263], [-0.2271285, -78.5220325], [-0.226874, -78.5219126], [-0.2268098, -78.5218572], [-0.2266475, -78.5217054], [-0.226222, -78.5211171], [-0.2261893, -78.5210637], [-0.2261213, -78.5209524], [-0.2259559, -78.5206819], [-0.225939, -78.5206541], [-0.2259151, -78.5206201], [-0.2256422, -78.5202336], [-0.2248927, -78.5192661], [-0.224878, -78.519248], [-0.2248589, -78.5192615], [-0.223871, -78.5199858], [-0.2238448, -78.520005], [-0.2238263, -78.5199904], [-0.2233494, -78.5196185], [-0.2233265, -78.5196007], [-0.2233142, -78.5195908], [-0.2230489, -78.5193767], [-0.2230177, -78.5193515], [-0.2229992, -78.5193353], [-0.2228019, -78.5191612], [-0.2227375, -78.5191044], [-0.2227578, -78.5190646], [-0.2227655, -78.5190206], [-0.2227609, -78.5189854], [-0.2227597, -78.5189764], [-0.2227411, -78.5189358], [-0.2227112, -78.5189026], [-0.2226729, -78.5188797], [-0.2226252, -78.518869], [-0.2225942, -78.5188723], [-0.2225766, -78.5188742], [-0.2225324, -78.518895], [-0.2224972, -78.5189289], [-0.2224741, -78.5189109], [-0.2222223, -78.5187153], [-0.2222095, -78.5187053], [-0.2221969, -78.5186959], [-0.2217517, -78.5183351], [-0.2217204, -78.5183098], [-0.2216951, -78.5182926], [-0.221581, -78.5182057], [-0.2215497, -78.518238], [-0.2207229, -78.5191727], [-0.2199111, -78.5202198], [-0.2198638, -78.5203484], [-0.2198093, -78.5204106], [-0.2195996, -78.5205771], [-0.2193157, -78.5207569], [-0.2191383, -78.5208775], [-0.218444, -78.5213067], [-0.2182986, -78.5213934], [-0.2182691, -78.521411], [-0.218299, -78.5214542], [-0.2183066, -78.5214649], [-0.2183357, -78.5215055], [-0.2183545, -78.521492], [-0.2183843, -78.5214705], [-0.218576, -78.5213276], [-0.219026, -78.5210386], [-0.219977, -78.507051], [-0.219026, -78.5210386], [-0.2198093, -78.5205178], [-0.2199845, -78.5203334], [-0.2205455, -78.5196468], [-0.2206668, -78.5196348], [-0.2206869, -78.5195962], [-0.220705, -78.5195533], [-0.2207138, -78.5195336], [-0.2207447, -78.5194873], [-0.220771, -78.5194668], [-0.2208313, -78.5194559], [-0.2208693, -78.5194493], [-0.2208893, -78.519443], [-0.2209183, -78.5194414], [-0.2209432, -78.5194448], [-0.2209715, -78.5194497], [-0.2210128, -78.5194705], [-0.2210646, -78.5194969], [-0.2211953, -78.5195704], [-0.2215801, -78.5198107], [-0.2216085, -78.5198284], [-0.2216224, -78.519802], [-0.2219784, -78.5191247], [-0.2219979, -78.5190875], [-0.2220149, -78.5190575], [-0.2220598, -78.5189802], [-0.2222013, -78.5187192], [-0.2222095, -78.5187053], [-0.2222179, -78.518688], [-0.2225349, -78.5180325], [-0.2225381, -78.5180259], [-0.2225436, -78.5180125], [-0.2227924, -78.5174129], [-0.2227925, -78.5173986], [-0.2227867, -78.5173868], [-0.2226397, -78.5172638], [-0.2226157, -78.5172554], [-0.222598, -78.5172452], [-0.2225902, -78.5172407], [-0.2224985, -78.5171628], [-0.2224871, -78.5171531], [-0.2224634, -78.5171215], [-0.2224589, -78.5170852], [-0.2226852, -78.5167575], [-0.2226664, -78.5167421], [-0.2220534, -78.5162426], [-0.2217865, -78.5160324], [-0.2217544, -78.5160097], [-0.221717, -78.5159812], [-0.2210152, -78.5154494], [-0.2209943, -78.5154306], [-0.2210298, -78.5153895], [-0.2213036, -78.5150718], [-0.2213135, -78.5150603], [-0.2213705, -78.5149964], [-0.2214295, -78.5149282], [-0.2217328, -78.5145778], [-0.2219293, -78.5143506], [-0.2219504, -78.5143262], [-0.2219721, -78.5142979], [-0.2225216, -78.5135825], [-0.2225459, -78.5135509], [-0.2225973, -78.5134873], [-0.2230986, -78.5128664], [-0.2231197, -78.5128402], [-0.223145, -78.5128101], [-0.2233439, -78.5125734], [-0.2235329, -78.5123515], [-0.2233879, -78.5122361], [-0.2232262, -78.5120842], [-0.223211, -78.5120702], [-0.223187, -78.5120394], [-0.223036, -78.5118421], [-0.2230114, -78.5118099], [-0.2229907, -78.5117826], [-0.2229135, -78.5116808], [-0.2228874, -78.5116464], [-0.2228401, -78.511603], [-0.2223366, -78.5111417], [-0.2223122, -78.5111193], [-0.2222842, -78.5110946], [-0.2220019, -78.5108459], [-0.2217024, -78.5106089], [-0.2216736, -78.5105861], [-0.221701, -78.5105419], [-0.2219799, -78.5101558], [-0.2222124, -78.5098318], [-0.2222456, -78.5097831], [-0.2222174, -78.5097621], [-0.2218939, -78.5095207], [-0.2215247, -78.5092419], [-0.2214968, -78.5092209], [-0.2214479, -78.5091863], [-0.2211081, -78.5089194], [-0.2210673, -78.5088923], [-0.221078, -78.5088601], [-0.2210968, -78.5088038], [-0.2211927, -78.5087249], [-0.2212805, -78.508734], [-0.2213738, -78.5087373], [-0.2214165, -78.5087387], [-0.2217889, -78.5087537], [-0.2218804, -78.508748], [-0.2219514, -78.5087248], [-0.2220181, -78.5086986], [-0.2220264, -78.5086989], [-0.2220823, -78.5087011], [-0.2221772, -78.5086926], [-0.222262, -78.508667], [-0.222315, -78.5086387], [-0.2223643, -78.5086054], [-0.2224813, -78.5084894], [-0.2224864, -78.5084843], [-0.2224874, -78.5084277], [-0.2224835, -78.5083833], [-0.2224825, -78.5083774], [-0.222469, -78.5083314], [-0.2224501, -78.5082904], [-0.2224459, -78.5082827], [-0.2224211, -78.5082462], [-0.2224157, -78.508243], [-0.2223881, -78.5082101], [-0.2222788, -78.5082334], [-0.222141, -78.508246], [-0.2220914, -78.5082505], [-0.2220386, -78.5082472], [-0.2219641, -78.5082462], [-0.2219071, -78.508243], [-0.2218432, -78.5082448], [-0.2218058, -78.5082458], [-0.221704, -78.5082127], [-0.2214942, -78.5081445], [-0.221133, -78.5080639], [-0.2209962, -78.5080187], [-0.2209141, -78.507984], [-0.2207575, -78.5078893], [-0.2202634, -78.5075274], [-0.2202398, -78.5075086], [-0.220129, -78.5074205], [-0.220048, -78.5073537], [-0.2195526, -78.5069453], [-0.2194992, -78.5069012], [-0.2194448, -78.506969], [-0.2195003, -78.5070122], [-0.2198335, -78.5072716], [-0.2199989, -78.5074117], [-0.2200789, -78.5074817], [-0.2200789, -78.5074817], [-0.2201003, -78.5075788], [-0.2201604, -78.5076288], [-0.2205743, -78.5079731], [-0.2205939, -78.5079894], [-0.2205821, -78.5080065], [-0.2203732, -78.5082767], [-0.2203552, -78.5083001], [-0.2203256, -78.5082759], [-0.2198023, -78.5078487], [-0.2197937, -78.5078417], [-0.2197775, -78.5078284], [-0.2197629, -78.5078163], [-0.2197463, -78.5078025], [-0.2191876, -78.507339], [-0.2191825, -78.5073348], [-0.2191618, -78.5073176], [-0.2191412, -78.507342], [-0.2184155, -78.508202], [-0.2184108, -78.5082076], [-0.2183876, -78.5082351], [-0.2184052, -78.508265], [-0.2184104, -78.5082739], [-0.2186652, -78.5087064], [-0.2188143, -78.5089632], [-0.2188281, -78.508987], [-0.218838, -78.5090044], [-0.2188394, -78.5090079], [-0.2192283, -78.5096873], [-0.2192535, -78.5097314], [-0.2192793, -78.5097527], [-0.2197691, -78.5101575], [-0.2197963, -78.5101828], [-0.2198302, -78.5102143], [-0.2198637, -78.5102416], [-0.2205049, -78.5107643], [-0.2210611, -78.5112055], [-0.2211549, -78.5112905], [-0.2211732, -78.5113058], [-0.2211912, -78.5113199], [-0.2224694, -78.5123217], [-0.2224923, -78.5123397], [-0.2225207, -78.5123623], [-0.2226781, -78.5124879], [-0.2230906, -78.512817], [-0.2231197, -78.5128402], [-0.2231475, -78.5128593], [-0.2234312, -78.5130546], [-0.2238009, -78.5133135], [-0.2238174, -78.5133294], [-0.2238332, -78.5133084], [-0.2241109, -78.5129765], [-0.2242101, -78.5128527], [-0.2243343, -78.5127236], [-0.2244063, -78.5127308], [-0.2247442, -78.51277], [-0.225177, -78.5127998], [-0.2253091, -78.5128056], [-0.2259418, -78.5128796], [-0.2260453, -78.5129018], [-0.2260686, -78.5129044], [-0.2262076, -78.5129251], [-0.2262111, -78.5129256], [-0.2263481, -78.512946], [-0.2264349, -78.512959], [-0.2265097, -78.5129594], [-0.2266037, -78.5129502], [-0.2266603, -78.5129446], [-0.2266832, -78.5129428], [-0.2273049, -78.5128773], [-0.228413, -78.5127616], [-0.2284209, -78.5127608], [-0.2284598, -78.5127559], [-0.2290858, -78.5126765], [-0.2294141, -78.5126639], [-0.2294692, -78.5126677], [-0.2297434, -78.5127244], [-0.2298996, -78.5128167], [-0.2302389, -78.5130172], [-0.2303974, -78.5131116], [-0.2304145, -78.5131222], [-0.2304247, -78.5131279], [-0.231071, -78.5134907], [-0.2310902, -78.5135015], [-0.2311065, -78.5135112], [-0.2313349, -78.5136471], [-0.2316817, -78.5138245], [-0.2318458, -78.513887], [-0.2322917, -78.5139181], [-0.2323272, -78.513921], [-0.2325665, -78.5139293], [-0.23271, -78.513923], [-0.2330288, -78.5138769], [-0.2331543, -78.5138301], [-0.2331674, -78.5138316], [-0.233419, -78.5138608], [-0.2334797, -78.5138672], [-0.2335143, -78.5138666], [-0.2335851, -78.5139761], [-0.233719, -78.5141329], [-0.2338023, -78.5141772], [-0.2338826, -78.5142065], [-0.2339571, -78.5142268], [-0.2342116, -78.5142721], [-0.2343261, -78.5142552], [-0.2343687, -78.514261], [-0.2345791, -78.5142941], [-0.2347476, -78.5143318], [-0.2348656, -78.5143706], [-0.2351666, -78.5145239], [-0.2352679, -78.514589], [-0.2354051, -78.5146974], [-0.2354283, -78.5147188], [-0.2355951, -78.5148601], [-0.2358403, -78.5150363], [-0.2361718, -78.5152544], [-0.2365782, -78.5154784], [-0.2372384, -78.5157579], [-0.237816, -78.5160133], [-0.2379261, -78.5160547], [-0.2384645, -78.516312], [-0.2394637, -78.5168358], [-0.2410896, -78.5174793], [-0.2413576, -78.5176015], [-0.2412353, -78.5179013], [-0.2411615, -78.5185296], [-0.2411582, -78.5186011], [-0.2411935, -78.5186023], [-0.2412723, -78.5186127], [-0.241286, -78.5186147], [-0.2416174, -78.5186417], [-0.2420767, -78.5186836], [-0.2424961, -78.5186879], [-0.2425365, -78.5186885], [-0.2426433, -78.5186908], [-0.2429111, -78.5186964], [-0.2432421, -78.5186816], [-0.2433071, -78.5186787], [-0.2434824, -78.5186735], [-0.2435626, -78.5186756], [-0.2436382, -78.5186892], [-0.2437417, -78.5187158], [-0.2438353, -78.5187526], [-0.2439247, -78.5187869], [-0.2440012, -78.5188338], [-0.2440682, -78.5188821], [-0.2441379, -78.5189616], [-0.2441391, -78.5190217], [-0.2441511, -78.5190806], [-0.2441803, -78.5191489], [-0.2442242, -78.5192088], [-0.2442803, -78.5192574], [-0.2443459, -78.5192923], [-0.2444258, -78.5193126], [-0.2445083, -78.5193125], [-0.2445882, -78.5192919], [-0.2446605, -78.5192521], [-0.2447421, -78.5192288], [-0.2447763, -78.5192207], [-0.2448159, -78.519218], [-0.2448755, -78.5192328], [-0.244955, -78.5192647], [-0.2456053, -78.5195023], [-0.245751, -78.5195463], [-0.2460692, -78.519659], [-0.2465357, -78.519845], [-0.2470245, -78.5200304], [-0.2472122, -78.5201035], [-0.2487457, -78.5206863], [-0.2494039, -78.5209195], [-0.2495297, -78.5209588], [-0.2497357, -78.5210252], [-0.250104, -78.5211401], [-0.2512363, -78.5214797], [-0.2513467, -78.5215128], [-0.2514539, -78.521545], [-0.2516975, -78.521618], [-0.2524185, -78.5218258], [-0.2532916, -78.5220645], [-0.2540603, -78.5222524], [-0.2541602, -78.5222768], [-0.2542051, -78.5222889], [-0.2542967, -78.5223053], [-0.2544619, -78.5224186], [-0.2546789, -78.5225675], [-0.2560354, -78.5236417], [-0.2561756, -78.523757], [-0.2562983, -78.5238938], [-0.256429, -78.5240614], [-0.2565819, -78.5242492], [-0.2566664, -78.5243558], [-0.2567448, -78.5244322], [-0.2568388, -78.5245053], [-0.2569427, -78.5245683], [-0.2571431, -78.5246662], [-0.2581071, -78.5251003], [-0.2582572, -78.5251679], [-0.2586145, -78.5253288], [-0.2586514, -78.5253517], [-0.2586707, -78.5253704], [-0.2586882, -78.5253997], [-0.2587051, -78.5254327], [-0.2587144, -78.525465], [-0.2587159, -78.5255211], [-0.2587102, -78.525553], [-0.2586944, -78.5255901], [-0.2586729, -78.5256212], [-0.2584282, -78.5259014], [-0.2583726, -78.5259651], [-0.2583179, -78.5260277], [-0.258153, -78.5261994], [-0.2580441, -78.5263128], [-0.2579729, -78.5263869], [-0.257806, -78.5266338], [-0.2578547, -78.5266972], [-0.257884, -78.5267744], [-0.2579479, -78.526931], [-0.257984, -78.5270192], [-0.2579934, -78.5270655], [-0.2580004, -78.5271109], [-0.2580028, -78.527203], [-0.2580015, -78.5272506], [-0.2579894, -78.5272915], [-0.2579254, -78.527473], [-0.2578365, -78.5276315], [-0.2577601, -78.5277823], [-0.257685, -78.5279517], [-0.2576511, -78.5280241], [-0.2576311, -78.5280851], [-0.2576193, -78.5281316], [-0.2575576, -78.5285266], [-0.2575314, -78.5287258], [-0.2575053, -78.528925], [-0.2574999, -78.5290785], [-0.2574996, -78.5292389], [-0.2575314, -78.5292807], [-0.2575623, -78.5293105], [-0.2575901, -78.5293327], [-0.257631, -78.5293584], [-0.2576532, -78.5293612], [-0.2577648, -78.5293749], [-0.257874, -78.5294028], [-0.2580035, -78.5294487], [-0.2581275, -78.5295092], [-0.2579149, -78.5298484], [-0.2593921, -78.5308882], [-0.2596786, -78.5310987], [-0.2599054, -78.5312624], [-0.200055, -78.499453], [-0.2599054, -78.5312624], [-0.2596786, -78.5310987], [-0.2597607, -78.5309768], [-0.2599501, -78.5306711], [-0.2599733, -78.5306277], [-0.2599861, -78.5305458], [-0.2598877, -78.5305068], [-0.2597637, -78.5304531], [-0.2596792, -78.5304055], [-0.2596298, -78.5303699], [-0.2595974, -78.5303211], [-0.2595617, -78.530249], [-0.2594093, -78.5299762], [-0.2593212, -78.5298735], [-0.2591321, -78.5297333], [-0.258897, -78.5295757], [-0.2587907, -78.5295338], [-0.2583019, -78.5294359], [-0.258189, -78.529407], [-0.2580116, -78.5293493], [-0.2578454, -78.5292953], [-0.2574996, -78.5292389], [-0.2572032, -78.5292854], [-0.2567619, -78.529498], [-0.2563016, -78.5297197], [-0.2557803, -78.5299662], [-0.255482, -78.5301237], [-0.2551426, -78.5302887], [-0.2548777, -78.5304377], [-0.2546627, -78.5305587], [-0.2546159, -78.5305779], [-0.2545267, -78.5306087], [-0.2544865, -78.5306121], [-0.2543561, -78.530617], [-0.2542725, -78.5305832], [-0.2541827, -78.5305754], [-0.2540816, -78.5305998], [-0.2539947, -78.530657], [-0.2539323, -78.5307402], [-0.2539048, -78.530821], [-0.253822, -78.5309205], [-0.2538092, -78.5309363], [-0.2537938, -78.5309507], [-0.2537668, -78.5309737], [-0.2537452, -78.5309869], [-0.2537214, -78.5309963], [-0.2536962, -78.5310037], [-0.2536718, -78.5310057], [-0.2535891, -78.5310123], [-0.2532239, -78.5309999], [-0.2519797, -78.5309447], [-0.2519258, -78.5309423], [-0.2518757, -78.5309401], [-0.2511337, -78.5309072], [-0.2508017, -78.5308925], [-0.2499516, -78.5308548], [-0.2498912, -78.5308367], [-0.2498336, -78.5308126], [-0.2497196, -78.5307528], [-0.2496638, -78.5307177], [-0.2496034, -78.5307], [-0.249507, -78.5304806], [-0.2493441, -78.5300092], [-0.2491811, -78.5295443], [-0.2490804, -78.5295725], [-0.2489015, -78.5295881], [-0.2486735, -78.529576], [-0.2482919, -78.5295547], [-0.2478836, -78.5295397], [-0.2475573, -78.5295277], [-0.2468456, -78.5294995], [-0.2461101, -78.5294819], [-0.2458351, -78.5294017], [-0.2457727, -78.5293588], [-0.2457278, -78.5292958], [-0.2455655, -78.5289632], [-0.2454739, -78.5288643], [-0.245071, -78.5284819], [-0.2446782, -78.5281553], [-0.2442769, -78.5278215], [-0.2436041, -78.5272569], [-0.242898, -78.5266713], [-0.2422775, -78.526199], [-0.2416531, -78.5257138], [-0.241329, -78.5253858], [-0.2409962, -78.5250095], [-0.2408539, -78.5248441], [-0.240806, -78.524795], [-0.2407255, -78.5247179], [-0.2406726, -78.5246723], [-0.2405519, -78.5245905], [-0.2402335, -78.5243298], [-0.2400873, -78.5242164], [-0.2396111, -78.5238441], [-0.2392735, -78.5235816], [-0.2391645, -78.5234968], [-0.2391014, -78.5234456], [-0.2390706, -78.5234217], [-0.2389956, -78.523373], [-0.2389726, -78.5233584], [-0.2384168, -78.5230198], [-0.2383944, -78.5230058], [-0.2383792, -78.5229972], [-0.2380292, -78.5228025], [-0.2378936, -78.5227178], [-0.2375593, -78.5224682], [-0.2371159, -78.5220906], [-0.2371017, -78.5220788], [-0.2370829, -78.5220654], [-0.2368786, -78.5218948], [-0.2364456, -78.5215513], [-0.2364113, -78.5215239], [-0.2364017, -78.5215107], [-0.2362471, -78.5213282], [-0.2362334, -78.5213085], [-0.2362242, -78.5212929], [-0.2361468, -78.5210902], [-0.2361408, -78.5210721], [-0.2360009, -78.5206525], [-0.235951, -78.5204994], [-0.235806, -78.5202344], [-0.2353806, -78.5197565], [-0.2351459, -78.5195567], [-0.2349555, -78.5194185], [-0.2348388, -78.5193434], [-0.2345853, -78.5192348], [-0.2344981, -78.5191825], [-0.2344504, -78.5191038], [-0.2344211, -78.5189893], [-0.2342451, -78.5181434], [-0.2341871, -78.5179807], [-0.2340749, -78.5178538], [-0.2338701, -78.5177064], [-0.2337612, -78.5175984], [-0.2335992, -78.5174071], [-0.2333909, -78.5172443], [-0.2330659, -78.517042], [-0.2329137, -78.5169283], [-0.2325883, -78.5166854], [-0.2322225, -78.5165073], [-0.2321258, -78.516429], [-0.2321005, -78.5164027], [-0.2318681, -78.5161612], [-0.2315448, -78.51594], [-0.2312387, -78.5157958], [-0.2311421, -78.5157502], [-0.2310701, -78.5157163], [-0.2308416, -78.5156149], [-0.2307014, -78.5155399], [-0.2306343, -78.5155041], [-0.2305149, -78.5153851], [-0.2304056, -78.5153203], [-0.2303151, -78.5152667], [-0.2301823, -78.5152241], [-0.2300225, -78.5152025], [-0.2298427, -78.5151249], [-0.2296058, -78.5149218], [-0.2293034, -78.5146636], [-0.2292018, -78.5145958], [-0.229096, -78.514555], [-0.2284889, -78.514445], [-0.2284447, -78.5144343], [-0.2284165, -78.5144404], [-0.2281994, -78.5144876], [-0.2280572, -78.5145067], [-0.2280477, -78.5145081], [-0.2280239, -78.5145205], [-0.2273446, -78.5148683], [-0.2273259, -78.514878], [-0.2272523, -78.5149136], [-0.2264402, -78.5153071], [-0.2264141, -78.5153193], [-0.2263901, -78.5153326], [-0.2256732, -78.5157295], [-0.2251548, -78.5160743], [-0.2251408, -78.5160846], [-0.2251223, -78.5160642], [-0.2245345, -78.5154367], [-0.2245044, -78.5154064], [-0.2243611, -78.5152625], [-0.2243446, -78.5152432], [-0.2242466, -78.5151442], [-0.2242392, -78.5151367], [-0.2242322, -78.5151295], [-0.2241306, -78.5150253], [-0.2241257, -78.5150202], [-0.2240178, -78.5149093], [-0.2238802, -78.5147621], [-0.2234693, -78.5143554], [-0.2232348, -78.5141059], [-0.2231778, -78.5140367], [-0.2225745, -78.5135729], [-0.2225459, -78.5135509], [-0.2224894, -78.5135045], [-0.2223106, -78.5133578], [-0.2218701, -78.5129967], [-0.2218544, -78.5129835], [-0.2218284, -78.5129618], [-0.2206883, -78.5120109], [-0.2206751, -78.5119999], [-0.2200567, -78.5114883], [-0.2200406, -78.511475], [-0.2200232, -78.5114606], [-0.2196212, -78.5111295], [-0.2194292, -78.5109713], [-0.2194003, -78.5109467], [-0.2193811, -78.5109324], [-0.2193586, -78.5109156], [-0.2193171, -78.5108784], [-0.2190317, -78.5106624], [-0.2187183, -78.5104253], [-0.2186985, -78.5104103], [-0.2186638, -78.5103825], [-0.2183992, -78.5101705], [-0.21811, -78.509939], [-0.2180906, -78.5099232], [-0.2180722, -78.5099067], [-0.2174523, -78.509343], [-0.2174321, -78.5093242], [-0.2174108, -78.5093054], [-0.2168312, -78.5087789], [-0.2168134, -78.5087633], [-0.2167964, -78.5087478], [-0.2168099, -78.5087313], [-0.2172827, -78.5081516], [-0.2173109, -78.5081171], [-0.2172908, -78.5080995], [-0.2166837, -78.5075758], [-0.216671, -78.5075649], [-0.2166492, -78.5075461], [-0.2163455, -78.5072794], [-0.2158162, -78.5068117], [-0.2154426, -78.5065109], [-0.2153404, -78.5064293], [-0.215305, -78.5063986], [-0.2149469, -78.5060876], [-0.2148351, -78.5059786], [-0.2148033, -78.5059597], [-0.2146811, -78.505842], [-0.214668, -78.5058294], [-0.2146119, -78.5057853], [-0.2145261, -78.5057179], [-0.2144644, -78.5056694], [-0.2141098, -78.5053484], [-0.214078, -78.5053196], [-0.2140348, -78.5052876], [-0.2134072, -78.5048227], [-0.2133818, -78.504801], [-0.2133428, -78.5047877], [-0.2126478, -78.5045397], [-0.2126049, -78.5045232], [-0.2125512, -78.5045107], [-0.2112951, -78.5042185], [-0.2112594, -78.5042103], [-0.2105684, -78.5040443], [-0.2105257, -78.5040344], [-0.210479, -78.5040203], [-0.2097539, -78.5038006], [-0.2097018, -78.5037848], [-0.2096667, -78.5037744], [-0.2089204, -78.503556], [-0.2088797, -78.5035443], [-0.2088458, -78.5035311], [-0.2081495, -78.5033045], [-0.2081125, -78.5032925], [-0.2080799, -78.5032823], [-0.2075991, -78.5031319], [-0.2075759, -78.5031246], [-0.2075613, -78.5031208], [-0.2069183, -78.5029537], [-0.2068864, -78.5029444], [-0.2068525, -78.5029344], [-0.2060896, -78.5027093], [-0.2060599, -78.5027005], [-0.206042, -78.5026957], [-0.2056052, -78.5025773], [-0.2054789, -78.5025459], [-0.205361, -78.5025065], [-0.2047618, -78.5023214], [-0.2046899, -78.5022992], [-0.2046889, -78.5022989], [-0.2046243, -78.5022792], [-0.2042004, -78.5021497], [-0.2038881, -78.5020543], [-0.2038095, -78.5020304], [-0.2034768, -78.50192], [-0.203472, -78.5019185], [-0.2034042, -78.501896], [-0.2033057, -78.5018633], [-0.2032165, -78.5018346], [-0.2024773, -78.5015939], [-0.2024453, -78.5015836], [-0.2024057, -78.5015195], [-0.2023164, -78.501419], [-0.2022878, -78.5013894], [-0.202269, -78.5013586], [-0.2022469, -78.501325], [-0.2022301, -78.5012862], [-0.2022048, -78.5012172], [-0.2021939, -78.5011768], [-0.2021856, -78.5011179], [-0.2021859, -78.5010816], [-0.2021939, -78.5010333], [-0.2022096, -78.5009881], [-0.2022283, -78.5009449], [-0.2022739, -78.5008393], [-0.2022891, -78.5007344], [-0.2022918, -78.5007061], [-0.2022838, -78.5006779], [-0.2022723, -78.5006531], [-0.202255, -78.5006296], [-0.2022214, -78.5005984], [-0.202203, -78.5005927], [-0.2016099, -78.5004099], [-0.2015989, -78.5004065], [-0.2015408, -78.5003882], [-0.2002393, -78.4999783], [-0.2002114, -78.4999687], [-0.1993374, -78.4996681], [-0.1992918, -78.4996524], [-0.1993342, -78.4996235], [-0.1993488, -78.4996135], [-0.1993871, -78.4995697], [-0.1996098, -78.4990199], [-0.1996287, -78.4989742], [-0.199678, -78.4989927], [-0.1999492, -78.4990848], [-0.1999492, -78.4990848], [-0.2004749, -78.4992878], [-0.2005205, -78.4993054], [-0.2005615, -78.4993206], [-0.2012451, -78.4995709], [-0.2012843, -78.4995844], [-0.2013219, -78.4995956], [-0.2013559, -78.4996081], [-0.2025641, -78.4999988], [-0.2026104, -78.5000138], [-0.2026518, -78.5000278], [-0.2027623, -78.500065], [-0.202884, -78.500106], [-0.2031441, -78.5001702], [-0.203331, -78.5002293], [-0.2034633, -78.5002721], [-0.2035491, -78.500315], [-0.2036081, -78.5003767], [-0.2036591, -78.5004491], [-0.2037101, -78.500535], [-0.2037254, -78.5005645], [-0.2037464, -78.500605], [-0.2038019, -78.5007162], [-0.2038357, -78.5006987], [-0.203985, -78.5006311], [-0.2042828, -78.5005012], [-0.2043577, -78.5004651], [-0.2044224, -78.500437], [-0.2047729, -78.5002846], [-0.2048466, -78.5003122], [-0.2053191, -78.5004886], [-0.2053619, -78.5005055], [-0.2054379, -78.5005339], [-0.2061469, -78.5007898], [-0.206194, -78.5008067], [-0.2062435, -78.5008259], [-0.2066008, -78.500979], [-0.2066387, -78.5009931], [-0.2074331, -78.5012809], [-0.2074596, -78.501291], [-0.2074871, -78.5013013], [-0.2074921, -78.5013032], [-0.2080922, -78.5015275], [-0.2083508, -78.5016257], [-0.2085745, -78.501704], [-0.2086107, -78.5017162], [-0.2086433, -78.5017288], [-0.2087449, -78.5017682], [-0.2089423, -78.5018466], [-0.2093638, -78.5020138], [-0.2093996, -78.5020277], [-0.2094697, -78.5020537], [-0.2102181, -78.5023308], [-0.2102585, -78.5023457], [-0.2102973, -78.50236], [-0.2109522, -78.5025955], [-0.2109705, -78.5026021], [-0.211007, -78.5026153], [-0.2110429, -78.5026286], [-0.2110629, -78.502636], [-0.2119662, -78.5029711], [-0.2120213, -78.5029915], [-0.212085, -78.5030138], [-0.2126251, -78.5032102], [-0.2130853, -78.5033775], [-0.2131263, -78.5033922], [-0.2131896, -78.5034163], [-0.2133534, -78.5034818], [-0.2134817, -78.5035403], [-0.2139047, -78.503691], [-0.2139448, -78.5037078], [-0.2143072, -78.5038547], [-0.2144003, -78.5038639], [-0.2145714, -78.5038583], [-0.2146077, -78.5038563], [-0.214601, -78.503737], [-0.2146218, -78.5036587], [-0.2146352, -78.5036082], [-0.2147038, -78.5035122], [-0.2147154, -78.5034959], [-0.2147408, -78.5034604], [-0.2147924, -78.5034964], [-0.2152636, -78.5038346], [-0.2156283, -78.5040964], [-0.2158247, -78.5042395], [-0.2158815, -78.5042843], [-0.2159348, -78.5043264], [-0.2161144, -78.5044681], [-0.216593, -78.5048643], [-0.216697, -78.5049401], [-0.2168206, -78.5050601], [-0.2169918, -78.5052255], [-0.2172844, -78.505552], [-0.2174891, -78.5057473], [-0.2175374, -78.5057969], [-0.2175665, -78.5058647], [-0.2175792, -78.5059109], [-0.2176759, -78.5062637], [-0.2178176, -78.5067906], [-0.2178736, -78.506999], [-0.2178802, -78.5070234], [-0.2178848, -78.5070347], [-0.2179817, -78.5072722], [-0.2179942, -78.5073035], [-0.2180051, -78.5073291], [-0.2182183, -78.5078343], [-0.218371, -78.5081968], [-0.2183876, -78.5082351], [-0.2184052, -78.508265], [-0.2184104, -78.5082739], [-0.2186652, -78.5087064], [-0.2188143, -78.5089632], [-0.2188281, -78.508987], [-0.218838, -78.5090044], [-0.2188394, -78.5090079], [-0.2192283, -78.5096873], [-0.2192535, -78.5097314], [-0.2192793, -78.5097527], [-0.2197691, -78.5101575], [-0.2197963, -78.5101828], [-0.2198302, -78.5102143], [-0.2198637, -78.5102416], [-0.2205049, -78.5107643], [-0.2210611, -78.5112055], [-0.2211549, -78.5112905], [-0.2211732, -78.5113058], [-0.2211912, -78.5113199], [-0.2224694, -78.5123217], [-0.2224923, -78.5123397], [-0.2225207, -78.5123623], [-0.2226781, -78.5124879], [-0.2230906, -78.512817], [-0.2231197, -78.5128402], [-0.2231475, -78.5128593], [-0.2234312, -78.5130546], [-0.2238009, -78.5133135], [-0.2238174, -78.5133294], [-0.2238332, -78.5133084], [-0.2241109, -78.5129765], [-0.2242101, -78.5128527], [-0.2243343, -78.5127236], [-0.2244063, -78.5127308], [-0.2247442, -78.51277], [-0.225177, -78.5127998], [-0.2253091, -78.5128056], [-0.2259418, -78.5128796], [-0.2260453, -78.5129018], [-0.2260686, -78.5129044], [-0.2262076, -78.5129251], [-0.2262111, -78.5129256], [-0.2263481, -78.512946], [-0.2264349, -78.512959], [-0.2265097, -78.5129594], [-0.2266037, -78.5129502], [-0.2266603, -78.5129446], [-0.2266832, -78.5129428], [-0.2273049, -78.5128773], [-0.228413, -78.5127616], [-0.2284209, -78.5127608], [-0.2284598, -78.5127559], [-0.2290858, -78.5126765], [-0.2294141, -78.5126639], [-0.2294692, -78.5126677], [-0.2297434, -78.5127244], [-0.2298996, -78.5128167], [-0.2302389, -78.5130172], [-0.2303974, -78.5131116], [-0.2304145, -78.5131222], [-0.2304247, -78.5131279], [-0.231071, -78.5134907], [-0.2310902, -78.5135015], [-0.2311065, -78.5135112], [-0.2313349, -78.5136471], [-0.2316817, -78.5138245], [-0.2318458, -78.513887], [-0.2322917, -78.5139181], [-0.2323272, -78.513921], [-0.2325665, -78.5139293], [-0.23271, -78.513923], [-0.2330288, -78.5138769], [-0.2331543, -78.5138301], [-0.2331674, -78.5138316], [-0.233419, -78.5138608], [-0.2334797, -78.5138672], [-0.2335143, -78.5138666], [-0.2335851, -78.5139761], [-0.233719, -78.5141329], [-0.2338023, -78.5141772], [-0.2338826, -78.5142065], [-0.2339571, -78.5142268], [-0.2342116, -78.5142721], [-0.2343261, -78.5142552], [-0.2343687, -78.514261], [-0.2345791, -78.5142941], [-0.2347476, -78.5143318], [-0.2348656, -78.5143706], [-0.2351666, -78.5145239], [-0.2352679, -78.514589], [-0.2354051, -78.5146974], [-0.2354283, -78.5147188], [-0.2355951, -78.5148601], [-0.2358403, -78.5150363], [-0.2361718, -78.5152544], [-0.2365782, -78.5154784], [-0.2372384, -78.5157579], [-0.237816, -78.5160133], [-0.2379261, -78.5160547], [-0.2384645, -78.516312], [-0.2394637, -78.5168358], [-0.2410896, -78.5174793], [-0.2413576, -78.5176015], [-0.2412353, -78.5179013], [-0.2411615, -78.5185296], [-0.2411582, -78.5186011], [-0.2411935, -78.5186023], [-0.2412723, -78.5186127], [-0.241286, -78.5186147], [-0.2416174, -78.5186417], [-0.2420767, -78.5186836], [-0.2424961, -78.5186879], [-0.2425365, -78.5186885], [-0.2426433, -78.5186908], [-0.2429111, -78.5186964], [-0.2432421, -78.5186816], [-0.2433071, -78.5186787], [-0.2434824, -78.5186735], [-0.2435626, -78.5186756], [-0.2436382, -78.5186892], [-0.2437417, -78.5187158], [-0.2438353, -78.5187526], [-0.2439247, -78.5187869], [-0.2440012, -78.5188338], [-0.2440682, -78.5188821], [-0.2441379, -78.5189616], [-0.2441391, -78.5190217], [-0.2441511, -78.5190806], [-0.2441803, -78.5191489], [-0.2442242, -78.5192088], [-0.2442803, -78.5192574], [-0.2443459, -78.5192923], [-0.2444258, -78.5193126], [-0.2445083, -78.5193125], [-0.2445882, -78.5192919], [-0.2446605, -78.5192521], [-0.2447421, -78.5192288], [-0.2447763, -78.5192207], [-0.2448159, -78.519218], [-0.2448755, -78.5192328], [-0.244955, -78.5192647], [-0.2456053, -78.5195023], [-0.245751, -78.5195463], [-0.2460692, -78.519659], [-0.2465357, -78.519845], [-0.2470245, -78.5200304], [-0.2472122, -78.5201035], [-0.2487457, -78.5206863], [-0.2494039, -78.5209195], [-0.2495297, -78.5209588], [-0.2497357, -78.5210252], [-0.250104, -78.5211401], [-0.2512363, -78.5214797], [-0.2513467, -78.5215128], [-0.2514539, -78.521545], [-0.2516975, -78.521618], [-0.2524185, -78.5218258], [-0.2532916, -78.5220645], [-0.2540603, -78.5222524], [-0.2541602, -78.5222768], [-0.2542051, -78.5222889], [-0.2542967, -78.5223053], [-0.2544619, -78.5224186], [-0.2546789, -78.5225675], [-0.2560354, -78.5236417], [-0.2561756, -78.523757], [-0.2562983, -78.5238938], [-0.256429, -78.5240614], [-0.2565819, -78.5242492], [-0.2566664, -78.5243558], [-0.2567448, -78.5244322], [-0.2568388, -78.5245053], [-0.2569427, -78.5245683], [-0.2571431, -78.5246662], [-0.2581071, -78.5251003], [-0.2582572, -78.5251679], [-0.2586145, -78.5253288], [-0.2586514, -78.5253517], [-0.2586707, -78.5253704], [-0.2586882, -78.5253997], [-0.2587051, -78.5254327], [-0.2587144, -78.525465], [-0.2587159, -78.5255211], [-0.2587102, -78.525553], [-0.2586944, -78.5255901], [-0.2586729, -78.5256212], [-0.2584282, -78.5259014], [-0.2583726, -78.5259651], [-0.2583179, -78.5260277], [-0.258153, -78.5261994], [-0.2580441, -78.5263128], [-0.2579729, -78.5263869], [-0.257806, -78.5266338], [-0.2578547, -78.5266972], [-0.257884, -78.5267744], [-0.2579479, -78.526931], [-0.257984, -78.5270192], [-0.2579934, -78.5270655], [-0.2580004, -78.5271109], [-0.2580028, -78.527203], [-0.2580015, -78.5272506], [-0.2579894, -78.5272915], [-0.2579254, -78.527473], [-0.2578365, -78.5276315], [-0.2577601, -78.5277823], [-0.257685, -78.5279517], [-0.2576511, -78.5280241], [-0.2576311, -78.5280851], [-0.2576193, -78.5281316], [-0.2575576, -78.5285266], [-0.2575314, -78.5287258], [-0.2575053, -78.528925], [-0.2574999, -78.5290785], [-0.2574996, -78.5292389], [-0.2575314, -78.5292807], [-0.2575623, -78.5293105], [-0.2575901, -78.5293327], [-0.257631, -78.5293584], [-0.2576532, -78.5293612], [-0.2577648, -78.5293749], [-0.257874, -78.5294028], [-0.2580035, -78.5294487], [-0.2581275, -78.5295092], [-0.2579149, -78.5298484], [-0.2593921, -78.5308882], [-0.2596786, -78.5310987], [-0.2599054, -78.5312624], [-0.171879, -78.486347], [-0.2599054, -78.5312624], [-0.2596786, -78.5310987], [-0.2597607, -78.5309768], [-0.2599501, -78.5306711], [-0.2599733, -78.5306277], [-0.2599861, -78.5305458], [-0.2598877, -78.5305068], [-0.2597637, -78.5304531], [-0.2596792, -78.5304055], [-0.2596298, -78.5303699], [-0.2595974, -78.5303211], [-0.2595617, -78.530249], [-0.2594093, -78.5299762], [-0.2593212, -78.5298735], [-0.2591321, -78.5297333], [-0.258897, -78.5295757], [-0.2587907, -78.5295338], [-0.2583019, -78.5294359], [-0.258189, -78.529407], [-0.2580116, -78.5293493], [-0.2578454, -78.5292953], [-0.2574996, -78.5292389], [-0.2572032, -78.5292854], [-0.2567619, -78.529498], [-0.2563016, -78.5297197], [-0.2557803, -78.5299662], [-0.255482, -78.5301237], [-0.2551426, -78.5302887], [-0.2548777, -78.5304377], [-0.2546627, -78.5305587], [-0.2546159, -78.5305779], [-0.2545267, -78.5306087], [-0.2544865, -78.5306121], [-0.2543561, -78.530617], [-0.2542725, -78.5305832], [-0.2541827, -78.5305754], [-0.2540816, -78.5305998], [-0.2539947, -78.530657], [-0.2539323, -78.5307402], [-0.2539048, -78.530821], [-0.253822, -78.5309205], [-0.2538092, -78.5309363], [-0.2537938, -78.5309507], [-0.2537668, -78.5309737], [-0.2537452, -78.5309869], [-0.2537214, -78.5309963], [-0.2536962, -78.5310037], [-0.2536718, -78.5310057], [-0.2535891, -78.5310123], [-0.2532239, -78.5309999], [-0.2519797, -78.5309447], [-0.2519258, -78.5309423], [-0.2518757, -78.5309401], [-0.2511337, -78.5309072], [-0.2508017, -78.5308925], [-0.2499516, -78.5308548], [-0.2498912, -78.5308367], [-0.2498336, -78.5308126], [-0.2497196, -78.5307528], [-0.2496638, -78.5307177], [-0.2496034, -78.5307], [-0.249507, -78.5304806], [-0.2493441, -78.5300092], [-0.2491811, -78.5295443], [-0.2490804, -78.5295725], [-0.2489015, -78.5295881], [-0.2486735, -78.529576], [-0.2482919, -78.5295547], [-0.2478836, -78.5295397], [-0.2475573, -78.5295277], [-0.2468456, -78.5294995], [-0.2461101, -78.5294819], [-0.2458351, -78.5294017], [-0.2457727, -78.5293588], [-0.2457278, -78.5292958], [-0.2455655, -78.5289632], [-0.2454739, -78.5288643], [-0.245071, -78.5284819], [-0.2446782, -78.5281553], [-0.2442769, -78.5278215], [-0.2436041, -78.5272569], [-0.242898, -78.5266713], [-0.2422775, -78.526199], [-0.2416531, -78.5257138], [-0.241329, -78.5253858], [-0.2409962, -78.5250095], [-0.2408539, -78.5248441], [-0.240806, -78.524795], [-0.2407255, -78.5247179], [-0.2406726, -78.5246723], [-0.2405519, -78.5245905], [-0.2402335, -78.5243298], [-0.2400873, -78.5242164], [-0.2396111, -78.5238441], [-0.2392735, -78.5235816], [-0.2391645, -78.5234968], [-0.2391014, -78.5234456], [-0.2390706, -78.5234217], [-0.2389956, -78.523373], [-0.2389726, -78.5233584], [-0.2384168, -78.5230198], [-0.2383944, -78.5230058], [-0.2383792, -78.5229972], [-0.2380292, -78.5228025], [-0.2378936, -78.5227178], [-0.2375593, -78.5224682], [-0.2371159, -78.5220906], [-0.2371017, -78.5220788], [-0.2370829, -78.5220654], [-0.2368786, -78.5218948], [-0.2364456, -78.5215513], [-0.2364113, -78.5215239], [-0.2364017, -78.5215107], [-0.2362471, -78.5213282], [-0.2362334, -78.5213085], [-0.2362242, -78.5212929], [-0.2361468, -78.5210902], [-0.2361408, -78.5210721], [-0.2360009, -78.5206525], [-0.235951, -78.5204994], [-0.235806, -78.5202344], [-0.2353806, -78.5197565], [-0.2351459, -78.5195567], [-0.2349555, -78.5194185], [-0.2348388, -78.5193434], [-0.2345853, -78.5192348], [-0.2344981, -78.5191825], [-0.2344504, -78.5191038], [-0.2344211, -78.5189893], [-0.2342451, -78.5181434], [-0.2341871, -78.5179807], [-0.2340749, -78.5178538], [-0.2338701, -78.5177064], [-0.2337612, -78.5175984], [-0.2335992, -78.5174071], [-0.2333909, -78.5172443], [-0.2330659, -78.517042], [-0.2329137, -78.5169283], [-0.2325883, -78.5166854], [-0.2322225, -78.5165073], [-0.2321258, -78.516429], [-0.2321005, -78.5164027], [-0.2318681, -78.5161612], [-0.2315448, -78.51594], [-0.2312387, -78.5157958], [-0.2311421, -78.5157502], [-0.2310701, -78.5157163], [-0.2308416, -78.5156149], [-0.2307014, -78.5155399], [-0.2306343, -78.5155041], [-0.2305149, -78.5153851], [-0.2304056, -78.5153203], [-0.2303151, -78.5152667], [-0.2301823, -78.5152241], [-0.2300225, -78.5152025], [-0.2298427, -78.5151249], [-0.2296058, -78.5149218], [-0.2293034, -78.5146636], [-0.2292018, -78.5145958], [-0.229096, -78.514555], [-0.2284889, -78.514445], [-0.2284447, -78.5144343], [-0.2284165, -78.5144404], [-0.2281994, -78.5144876], [-0.2280572, -78.5145067], [-0.2280477, -78.5145081], [-0.2280239, -78.5145205], [-0.2273446, -78.5148683], [-0.2273259, -78.514878], [-0.2272523, -78.5149136], [-0.2264402, -78.5153071], [-0.2264141, -78.5153193], [-0.2263901, -78.5153326], [-0.2256732, -78.5157295], [-0.2251548, -78.5160743], [-0.2251408, -78.5160846], [-0.2251223, -78.5160642], [-0.2245345, -78.5154367], [-0.2245044, -78.5154064], [-0.2243611, -78.5152625], [-0.2243446, -78.5152432], [-0.2242466, -78.5151442], [-0.2242392, -78.5151367], [-0.2242322, -78.5151295], [-0.2241306, -78.5150253], [-0.2241257, -78.5150202], [-0.2240178, -78.5149093], [-0.2238802, -78.5147621], [-0.2234693, -78.5143554], [-0.2232348, -78.5141059], [-0.2231778, -78.5140367], [-0.2225745, -78.5135729], [-0.2225459, -78.5135509], [-0.2224894, -78.5135045], [-0.2223106, -78.5133578], [-0.2218701, -78.5129967], [-0.2218544, -78.5129835], [-0.2218284, -78.5129618], [-0.2206883, -78.5120109], [-0.2206751, -78.5119999], [-0.2200567, -78.5114883], [-0.2200406, -78.511475], [-0.2200232, -78.5114606], [-0.2196212, -78.5111295], [-0.2194292, -78.5109713], [-0.2194003, -78.5109467], [-0.2193811, -78.5109324], [-0.2193586, -78.5109156], [-0.2193171, -78.5108784], [-0.2190317, -78.5106624], [-0.2187183, -78.5104253], [-0.2186985, -78.5104103], [-0.2186778, -78.5104409], [-0.2185156, -78.5106802], [-0.2182699, -78.5110422], [-0.2182419, -78.511084], [-0.2182146, -78.5111208], [-0.2179796, -78.5114439], [-0.2177467, -78.5117513], [-0.2177236, -78.5117818], [-0.2177009, -78.5118122], [-0.2172157, -78.5124616], [-0.2171964, -78.5124874], [-0.2171644, -78.5124601], [-0.2165315, -78.5119185], [-0.2165095, -78.5118997], [-0.2164867, -78.5118803], [-0.2157755, -78.5112743], [-0.2155133, -78.5110551], [-0.2151552, -78.5107588], [-0.2144464, -78.5101347], [-0.2137927, -78.5095785], [-0.2137433, -78.509539], [-0.2136996, -78.5095167], [-0.2132055, -78.5091614], [-0.2131713, -78.5091376], [-0.2131331, -78.5091215], [-0.2126554, -78.5089219], [-0.212391, -78.5088147], [-0.2123644, -78.5088037], [-0.2123777, -78.508761], [-0.2125618, -78.5081717], [-0.2125696, -78.508146], [-0.2125391, -78.5081424], [-0.2118709, -78.5080634], [-0.2118332, -78.5080576], [-0.2117848, -78.5080666], [-0.2112777, -78.508226], [-0.2110961, -78.5082588], [-0.2109219, -78.5082574], [-0.2106918, -78.5082019], [-0.2106431, -78.5081876], [-0.2100039, -78.5079999], [-0.2099862, -78.5079942], [-0.209994, -78.5079674], [-0.2102256, -78.5072393], [-0.2101998, -78.5072311], [-0.2095853, -78.5070338], [-0.2095421, -78.5070231], [-0.2095555, -78.5069846], [-0.2097917, -78.5062674], [-0.2097986, -78.5062462], [-0.2098082, -78.5062152], [-0.2100412, -78.5054793], [-0.2100498, -78.5054521], [-0.2100594, -78.5054233], [-0.2102641, -78.5047873], [-0.2102715, -78.5047642], [-0.2105083, -78.5040846], [-0.2105133, -78.50407], [-0.2105257, -78.5040344], [-0.2105428, -78.5039805], [-0.2106507, -78.5036409], [-0.2106612, -78.5036078], [-0.2106725, -78.5035746], [-0.2107793, -78.503264], [-0.210795, -78.5032184], [-0.2108082, -78.5031809], [-0.2109916, -78.5026591], [-0.210996, -78.5026466], [-0.211007, -78.5026153], [-0.2110202, -78.5025769], [-0.211026, -78.5025598], [-0.2111748, -78.5021255], [-0.2111879, -78.5020874], [-0.2111472, -78.5020717], [-0.2104771, -78.5018139], [-0.2104392, -78.5017993], [-0.2104075, -78.5017864], [-0.2096248, -78.5014686], [-0.2095824, -78.5014512], [-0.2095946, -78.5014125], [-0.2098023, -78.500758], [-0.2098106, -78.5007315], [-0.2098218, -78.5006961], [-0.2098584, -78.5005883], [-0.2098521, -78.5005858], [-0.2091621, -78.5003166], [-0.2090846, -78.5002854], [-0.2089603, -78.5002371], [-0.2080606, -78.4998875], [-0.2077682, -78.4997723], [-0.2076016, -78.4997065], [-0.2075063, -78.4996686], [-0.2071914, -78.4995552], [-0.2069605, -78.4994721], [-0.2068535, -78.4994353], [-0.2066474, -78.4993813], [-0.2065213, -78.499352], [-0.2062234, -78.4993039], [-0.2062048, -78.4993009], [-0.2061137, -78.4992862], [-0.2059944, -78.499256], [-0.2058183, -78.4992044], [-0.2058244, -78.499171], [-0.2059235, -78.4986302], [-0.2060152, -78.4981745], [-0.2060202, -78.4981494], [-0.206033, -78.4981274], [-0.2064501, -78.4974125], [-0.2064717, -78.4973747], [-0.2064487, -78.4973603], [-0.2063482, -78.4972999], [-0.2057097, -78.4969131], [-0.2056863, -78.4968989], [-0.2056613, -78.4968847], [-0.2049415, -78.4964745], [-0.2048812, -78.4964401], [-0.2048474, -78.4964207], [-0.204165, -78.4960034], [-0.2041065, -78.4959702], [-0.2040627, -78.4959476], [-0.2034013, -78.4956043], [-0.2032968, -78.4955523], [-0.2032725, -78.4955412], [-0.2026629, -78.495264], [-0.2026362, -78.4952519], [-0.2026163, -78.4952421], [-0.2022575, -78.4950663], [-0.2018506, -78.4948669], [-0.2018008, -78.4948462], [-0.2017444, -78.4948235], [-0.2017325, -78.4948196], [-0.2016527, -78.4947938], [-0.2016278, -78.4947857], [-0.2014366, -78.4947236], [-0.2006692, -78.4944745], [-0.2004895, -78.4944162], [-0.200346, -78.4943664], [-0.1999812, -78.4942463], [-0.1999301, -78.4942293], [-0.1989947, -78.4939782], [-0.1989937, -78.493978], [-0.1989717, -78.4939746], [-0.1989488, -78.4939711], [-0.1989251, -78.4939675], [-0.1985896, -78.4938465], [-0.1983454, -78.4937693], [-0.1976268, -78.4935419], [-0.197486, -78.4934974], [-0.1971205, -78.493389], [-0.1969061, -78.4933281], [-0.1967609, -78.4932789], [-0.1965861, -78.4932197], [-0.1965467, -78.4932065], [-0.1964337, -78.493166], [-0.1963969, -78.4931528], [-0.1963591, -78.4931379], [-0.1962813, -78.4931066], [-0.1962339, -78.4930909], [-0.1959605, -78.4930036], [-0.1957262, -78.4928969], [-0.1956811, -78.4928769], [-0.1956632, -78.4928458], [-0.1955863, -78.4927008], [-0.1955525, -78.4926221], [-0.1955116, -78.4925712], [-0.1954299, -78.4925076], [-0.1953447, -78.4924593], [-0.1948165, -78.4921264], [-0.1947039, -78.4921056], [-0.1945885, -78.4921096], [-0.1945164, -78.4921246], [-0.1942812, -78.4922392], [-0.194181, -78.492287], [-0.1940576, -78.4923421], [-0.1940091, -78.4923641], [-0.1936554, -78.4925246], [-0.1936192, -78.4925408], [-0.1935341, -78.4925862], [-0.1934328, -78.4926219], [-0.1933118, -78.4926648], [-0.1932407, -78.4926796], [-0.1931723, -78.4926903], [-0.1931044, -78.4926864], [-0.1930436, -78.4926756], [-0.1926136, -78.4925053], [-0.1922671, -78.4923681], [-0.1922036, -78.4923429], [-0.1921794, -78.4923902], [-0.1920265, -78.4926889], [-0.191807, -78.4931474], [-0.1917924, -78.493179], [-0.191771, -78.4932227], [-0.1917348, -78.4932074], [-0.1917172, -78.4931999], [-0.1916805, -78.4931844], [-0.1913657, -78.4930509], [-0.1909618, -78.4928797], [-0.19092, -78.4928636], [-0.1903048, -78.492627], [-0.1892706, -78.4922288], [-0.188778, -78.492039], [-0.1886038, -78.4919734], [-0.1885326, -78.4919466], [-0.1885315, -78.4919461], [-0.1884995, -78.4919322], [-0.1884787, -78.4919232], [-0.1882362, -78.4918179], [-0.1879032, -78.4916715], [-0.1871105, -78.4913482], [-0.1870488, -78.4913293], [-0.1870458, -78.4913284], [-0.1864367, -78.4911417], [-0.1854721, -78.4908479], [-0.1849823, -78.4907096], [-0.1848789, -78.4906804], [-0.1844592, -78.4905619], [-0.1840703, -78.4904521], [-0.1836345, -78.4903315], [-0.1833186, -78.4902406], [-0.1828995, -78.4901211], [-0.1828245, -78.4901006], [-0.1822793, -78.4899116], [-0.1818642, -78.4897826], [-0.1814837, -78.4896715], [-0.1814093, -78.4896514], [-0.1812235, -78.4896011], [-0.1807511, -78.4894627], [-0.1804066, -78.4893617], [-0.1800991, -78.4892736], [-0.1792093, -78.4890442], [-0.1791571, -78.4890307], [-0.179045, -78.4890032], [-0.1785796, -78.488884], [-0.1784654, -78.4888581], [-0.1783346, -78.4888285], [-0.1779546, -78.4887416], [-0.1779164, -78.4887338], [-0.1778158, -78.4887158], [-0.177502, -78.4886597], [-0.1774688, -78.4886538], [-0.1769599, -78.4885369], [-0.175791, -78.4883066], [-0.1757301, -78.4882847], [-0.1756698, -78.488263], [-0.1756483, -78.4882553], [-0.1755794, -78.4882244], [-0.1755661, -78.4881898], [-0.1755211, -78.4881301], [-0.1755096, -78.4880731], [-0.1754933, -78.4879921], [-0.1754993, -78.4878721], [-0.1755462, -78.487648], [-0.1755664, -78.4875512], [-0.1754655, -78.487531], [-0.1753246, -78.4875027], [-0.1752159, -78.4874786], [-0.1751492, -78.4874667], [-0.1748301, -78.4874023], [-0.1743009, -78.4872968], [-0.1738766, -78.48722], [-0.1737991, -78.487206], [-0.1728452, -78.4870349], [-0.1727114, -78.4870109], [-0.1726335, -78.4869969], [-0.1726072, -78.4869916], [-0.1716262, -78.4868034], [-0.1712978, -78.486741], [-0.1712526, -78.4867323], [-0.1712594, -78.486693], [-0.1713189, -78.4863765], [-0.1713634, -78.4861395], [-0.1713634, -78.4861395], [-0.1714642, -78.4856271], [-0.1714663, -78.4856169], [-0.1714732, -78.4855816], [-0.1715215, -78.4855891], [-0.1716121, -78.4856032], [-0.1727454, -78.4857802], [-0.1728507, -78.4857966], [-0.1729309, -78.48581], [-0.1732863, -78.4858679], [-0.1737458, -78.4859442], [-0.1739272, -78.4859743], [-0.1739931, -78.4859836], [-0.1741369, -78.4860071], [-0.1741954, -78.4860175], [-0.1744767, -78.4860627], [-0.1744831, -78.4860637], [-0.1745223, -78.4860701], [-0.17464, -78.4854616], [-0.1746477, -78.4854218], [-0.1753185, -78.4855415], [-0.1756376, -78.4856093], [-0.1756535, -78.4856127], [-0.1756975, -78.4856221], [-0.1759303, -78.4856623], [-0.1760258, -78.4856791], [-0.1763344, -78.4857334], [-0.1763896, -78.4857431], [-0.1767957, -78.4858145], [-0.176831, -78.4858207], [-0.1769061, -78.4858339], [-0.1774099, -78.4859251], [-0.1774167, -78.4859262], [-0.1774219, -78.485927], [-0.1775403, -78.4859455], [-0.177711, -78.4859755], [-0.1777334, -78.4859795], [-0.1777671, -78.4859854], [-0.1777795, -78.4859876], [-0.1777932, -78.48599], [-0.1778139, -78.4859937], [-0.1778605, -78.4860018], [-0.1779118, -78.4860109], [-0.1779236, -78.4860129], [-0.1779733, -78.4860217], [-0.1780053, -78.4860273], [-0.1782155, -78.4860644], [-0.1782448, -78.4860696], [-0.1785018, -78.4861149], [-0.178543, -78.4861222], [-0.1787651, -78.4861613], [-0.1788275, -78.4861718], [-0.1788842, -78.4861827], [-0.1789614, -78.4861959], [-0.1790247, -78.4862071], [-0.1790912, -78.4862188], [-0.1791475, -78.4862287], [-0.1791563, -78.4862303], [-0.1792532, -78.4862474], [-0.1793656, -78.4862672], [-0.1794291, -78.4862784], [-0.1795851, -78.486306], [-0.1796275, -78.4863134], [-0.1796421, -78.486316], [-0.1796589, -78.4863189], [-0.1796707, -78.486321], [-0.1797116, -78.4863281], [-0.1797454, -78.4863341], [-0.1797855, -78.4863411], [-0.1798441, -78.4863516], [-0.1798998, -78.4863616], [-0.1799217, -78.4863655], [-0.1802991, -78.4864313], [-0.1803157, -78.4864342], [-0.1804029, -78.4864494], [-0.1805319, -78.486472], [-0.1805602, -78.4864769], [-0.1810955, -78.486571], [-0.181422, -78.4866292], [-0.1814506, -78.4866335], [-0.181589, -78.4866579], [-0.1817206, -78.4866811], [-0.182753, -78.4868628], [-0.1832691, -78.4869541], [-0.1832779, -78.4869556], [-0.1833044, -78.4869603], [-0.1838538, -78.4870564], [-0.1844185, -78.4871557], [-0.1849785, -78.4872465], [-0.185641, -78.4873609], [-0.1856595, -78.4873641], [-0.1857042, -78.4873721], [-0.1861319, -78.4874426], [-0.1863608, -78.4874787], [-0.186629, -78.487521], [-0.1869432, -78.4875706], [-0.1873648, -78.4876536], [-0.1874169, -78.4876638], [-0.1876452, -78.4877071], [-0.1876566, -78.4877085], [-0.1877592, -78.4877207], [-0.1884461, -78.4878534], [-0.1887448, -78.4879079], [-0.1891167, -78.4879742], [-0.189353, -78.4880163], [-0.1894685, -78.4880369], [-0.1899601, -78.4881457], [-0.1899962, -78.4881537], [-0.1900071, -78.4881561], [-0.1900976, -78.4881708], [-0.1901111, -78.488173], [-0.1912209, -78.488354], [-0.1916695, -78.4884339], [-0.1920756, -78.4885013], [-0.1921641, -78.488516], [-0.1922912, -78.4885203], [-0.1924353, -78.4885201], [-0.1926585, -78.4885199], [-0.1932944, -78.48852], [-0.1941145, -78.4885202], [-0.1946965, -78.4885738], [-0.1952705, -78.4887616], [-0.1965417, -78.4894365], [-0.1967658, -78.4895555], [-0.1971089, -78.4897466], [-0.1971894, -78.4897875], [-0.1972886, -78.4898419], [-0.1973618, -78.4898704], [-0.1976378, -78.4899776], [-0.1977948, -78.4900226], [-0.1985883, -78.4903977], [-0.1988986, -78.4905332], [-0.1992882, -78.4906754], [-0.199323, -78.4906881], [-0.199362, -78.4907024], [-0.1994446, -78.49073], [-0.1995093, -78.4907516], [-0.1999236, -78.49089], [-0.2000828, -78.4909445], [-0.2000872, -78.490946], [-0.200167, -78.4909734], [-0.2001915, -78.4909812], [-0.2002165, -78.4909892], [-0.2002464, -78.4909987], [-0.2003241, -78.4910297], [-0.2003686, -78.4910476], [-0.2009479, -78.4912797], [-0.2009916, -78.4912969], [-0.2010188, -78.4913404], [-0.2011455, -78.4915432], [-0.2011659, -78.4915759], [-0.2011778, -78.4915989], [-0.2014173, -78.4920411], [-0.2014449, -78.4920922], [-0.2014694, -78.4921364], [-0.2016515, -78.4924643], [-0.2016826, -78.4925202], [-0.2017364, -78.4926132], [-0.2019308, -78.4929491], [-0.2019438, -78.4929746], [-0.2019638, -78.4930098], [-0.2019791, -78.4930365], [-0.2025002, -78.4939508], [-0.2025285, -78.4940006], [-0.202579, -78.4940338], [-0.2030913, -78.4943726], [-0.203124, -78.4943922], [-0.2031477, -78.4944075], [-0.2036778, -78.4947214], [-0.2037118, -78.4947411], [-0.2037561, -78.4947689], [-0.2038081, -78.4948015], [-0.2045034, -78.4952154], [-0.2045401, -78.4952371], [-0.2045749, -78.4952573], [-0.2052879, -78.4956645], [-0.2053013, -78.4956722], [-0.2053188, -78.4956822], [-0.2053642, -78.4957097], [-0.2059362, -78.4960397], [-0.206076, -78.4961163], [-0.2061213, -78.4961417], [-0.2061685, -78.4961686], [-0.2068856, -78.4965791], [-0.2069382, -78.4966116], [-0.2070091, -78.4966529], [-0.2073651, -78.4968571], [-0.2076259, -78.4970026], [-0.2076974, -78.4970389], [-0.2077601, -78.497071], [-0.207673, -78.4972272], [-0.2074145, -78.4976908], [-0.2073044, -78.4978855], [-0.2072728, -78.4979415], [-0.2072558, -78.4979839], [-0.2072317, -78.4981238], [-0.2068696, -78.4987488], [-0.2066457, -78.4991223], [-0.2065997, -78.4992379], [-0.2066021, -78.4992798], [-0.2066159, -78.4993353], [-0.2066349, -78.4993759], [-0.2066556, -78.4994199], [-0.2066959, -78.4994582], [-0.2068292, -78.4995088], [-0.2073908, -78.4997011], [-0.2075735, -78.4997889], [-0.2076863, -78.4999021], [-0.2077214, -78.499914], [-0.2079113, -78.4999804], [-0.2078944, -78.5000362], [-0.2076853, -78.500637], [-0.207666, -78.5006924], [-0.2076535, -78.5007286], [-0.2074727, -78.5012557], [-0.2074596, -78.501291], [-0.2074503, -78.5013171], [-0.2073166, -78.5016846], [-0.2071397, -78.5021709], [-0.2071306, -78.5021988], [-0.2071218, -78.5022256], [-0.2068956, -78.5029142], [-0.2068864, -78.5029444], [-0.2068811, -78.5029764], [-0.2066538, -78.5043681], [-0.2066518, -78.5043802], [-0.2066629, -78.5043839], [-0.2070821, -78.5045239], [-0.207102, -78.5045309], [-0.2070953, -78.5045514], [-0.2068667, -78.5052695], [-0.20686, -78.5052907], [-0.2068782, -78.5052963], [-0.2073641, -78.5054546], [-0.2074056, -78.5054701], [-0.2073961, -78.5054997], [-0.2072284, -78.5060227], [-0.2071673, -78.5062134], [-0.2071561, -78.5062457], [-0.2071517, -78.5062711], [-0.2070431, -78.5069886], [-0.2070373, -78.5070319], [-0.2070711, -78.5070423], [-0.2076466, -78.5072273], [-0.2076808, -78.5072368], [-0.2077274, -78.5072509], [-0.2084536, -78.5074922], [-0.2084888, -78.5075039], [-0.2085219, -78.5075149], [-0.2092714, -78.5077639], [-0.2092976, -78.507774], [-0.2093163, -78.5077816], [-0.2099423, -78.5079807], [-0.2099862, -78.5079942], [-0.2100039, -78.5079999], [-0.2106431, -78.5081876], [-0.2106918, -78.5082019], [-0.2109219, -78.5082574], [-0.2110961, -78.5082588], [-0.2112777, -78.508226], [-0.2117848, -78.5080666], [-0.2118332, -78.5080576], [-0.2118709, -78.5080634], [-0.2125391, -78.5081424], [-0.2125696, -78.508146], [-0.2125896, -78.5081461], [-0.2126638, -78.5081452], [-0.2128194, -78.5081506], [-0.2131815, -78.5081989], [-0.2132834, -78.5082123], [-0.2133639, -78.508231], [-0.2134872, -78.5082901], [-0.2136333, -78.5083759], [-0.2136562, -78.5083893], [-0.2136716, -78.5083997], [-0.2138547, -78.5085234], [-0.2142863, -78.5089085], [-0.2143093, -78.5089291], [-0.2143323, -78.5089477], [-0.2149829, -78.509474], [-0.2150019, -78.5094903], [-0.2150211, -78.5095075], [-0.2154702, -78.5099095], [-0.2156389, -78.5100578], [-0.2157639, -78.5101477], [-0.2163481, -78.510628], [-0.2163598, -78.5106376], [-0.2170247, -78.5111883], [-0.2170472, -78.5112059], [-0.2170693, -78.5112224], [-0.2176958, -78.5117581], [-0.2177236, -78.5117818], [-0.2177481, -78.5118033], [-0.2183694, -78.5123308], [-0.218382, -78.5123409], [-0.2184085, -78.5123621], [-0.2184338, -78.5123831], [-0.218467, -78.5124106], [-0.2187567, -78.5126507], [-0.2190389, -78.5128846], [-0.2190584, -78.5129007], [-0.219078, -78.5129181], [-0.2195629, -78.5133483], [-0.2195979, -78.5133793], [-0.2197086, -78.5134948], [-0.2198501, -78.5136311], [-0.2205641, -78.5142929], [-0.2205923, -78.5143188], [-0.2206145, -78.5143381], [-0.2213297, -78.5149609], [-0.2213705, -78.5149964], [-0.2213954, -78.5150178], [-0.2214277, -78.5150455], [-0.2220544, -78.5155846], [-0.2220789, -78.5156046], [-0.2221181, -78.515642], [-0.2223582, -78.5158709], [-0.2229506, -78.5164006], [-0.2229901, -78.5164359], [-0.2231794, -78.5165498], [-0.2232003, -78.5165629], [-0.2232143, -78.5165719], [-0.2233345, -78.5166392], [-0.2234025, -78.5166778], [-0.2234261, -78.5166537], [-0.2238839, -78.5161851], [-0.2239599, -78.5161073], [-0.2239784, -78.5160883], [-0.2239945, -78.5161027], [-0.2246059, -78.5166508], [-0.2246375, -78.5166791], [-0.2246495, -78.5166649], [-0.2251284, -78.5160992], [-0.2251408, -78.5160846], [-0.2251548, -78.5160743], [-0.2256732, -78.5157295], [-0.2263901, -78.5153326], [-0.2264141, -78.5153193], [-0.2264402, -78.5153071], [-0.2272523, -78.5149136], [-0.2273259, -78.514878], [-0.2273446, -78.5148683], [-0.2280239, -78.5145205], [-0.2280477, -78.5145081], [-0.2280572, -78.5145067], [-0.2281994, -78.5144876], [-0.2284165, -78.5144404], [-0.2284447, -78.5144343], [-0.2284889, -78.514445], [-0.229096, -78.514555], [-0.2292018, -78.5145958], [-0.2293034, -78.5146636], [-0.2296058, -78.5149218], [-0.2298427, -78.5151249], [-0.2300225, -78.5152025], [-0.2301823, -78.5152241], [-0.2303151, -78.5152667], [-0.2304056, -78.5153203], [-0.2305149, -78.5153851], [-0.2306343, -78.5155041], [-0.2307014, -78.5155399], [-0.2308416, -78.5156149], [-0.2310701, -78.5157163], [-0.2311421, -78.5157502], [-0.2312387, -78.5157958], [-0.2315448, -78.51594], [-0.2318681, -78.5161612], [-0.2321005, -78.5164027], [-0.2321258, -78.516429], [-0.2322225, -78.5165073], [-0.2325883, -78.5166854], [-0.2329137, -78.5169283], [-0.2330659, -78.517042], [-0.2333909, -78.5172443], [-0.2335992, -78.5174071], [-0.2337612, -78.5175984], [-0.2338701, -78.5177064], [-0.2340749, -78.5178538], [-0.2341871, -78.5179807], [-0.2342451, -78.5181434], [-0.2344211, -78.5189893], [-0.2344504, -78.5191038], [-0.2344981, -78.5191825], [-0.2345853, -78.5192348], [-0.2348388, -78.5193434], [-0.2349555, -78.5194185], [-0.2351459, -78.5195567], [-0.2353806, -78.5197565], [-0.235806, -78.5202344], [-0.235951, -78.5204994], [-0.2360009, -78.5206525], [-0.2361408, -78.5210721], [-0.2361468, -78.5210902], [-0.2362242, -78.5212929], [-0.2362334, -78.5213085], [-0.2362471, -78.5213282], [-0.2364017, -78.5215107], [-0.2364113, -78.5215239], [-0.2364456, -78.5215513], [-0.2368786, -78.5218948], [-0.2370829, -78.5220654], [-0.2371017, -78.5220788], [-0.2371159, -78.5220906], [-0.2375593, -78.5224682], [-0.2378936, -78.5227178], [-0.2380292, -78.5228025], [-0.2383792, -78.5229972], [-0.2383944, -78.5230058], [-0.2384168, -78.5230198], [-0.2389726, -78.5233584], [-0.2389956, -78.523373], [-0.2390706, -78.5234217], [-0.2391014, -78.5234456], [-0.2391645, -78.5234968], [-0.2392735, -78.5235816], [-0.2396111, -78.5238441], [-0.2400873, -78.5242164], [-0.2402335, -78.5243298], [-0.2405519, -78.5245905], [-0.2406405, -78.5247669], [-0.240653, -78.5247919], [-0.2407007, -78.5249023], [-0.2406853, -78.5249626], [-0.2406856, -78.5250267], [-0.2407162, -78.5250914], [-0.2407913, -78.5251752], [-0.2408529, -78.5252114], [-0.2409257, -78.5252175], [-0.2411088, -78.5252581], [-0.241329, -78.5253858], [-0.2416531, -78.5257138], [-0.2422775, -78.526199], [-0.242898, -78.5266713], [-0.2436041, -78.5272569], [-0.2442769, -78.5278215], [-0.2446782, -78.5281553], [-0.245071, -78.5284819], [-0.2454739, -78.5288643], [-0.2455655, -78.5289632], [-0.2457278, -78.5292958], [-0.2457727, -78.5293588], [-0.2458351, -78.5294017], [-0.2461101, -78.5294819], [-0.2460887, -78.530408], [-0.2460902, -78.5307147], [-0.246094, -78.5308168], [-0.2467492, -78.5308482], [-0.2475079, -78.5308745], [-0.2480811, -78.5309062], [-0.2482917, -78.5309197], [-0.2483405, -78.5309253], [-0.2486802, -78.5309647], [-0.2487366, -78.5309896], [-0.2487801, -78.5310219], [-0.2489916, -78.5312556], [-0.2490569, -78.5313903], [-0.2491278, -78.5314739], [-0.2493257, -78.5316327], [-0.2493427, -78.5316387], [-0.2494464, -78.5316686], [-0.2495453, -78.5316809], [-0.2496583, -78.531673], [-0.2497104, -78.5316464], [-0.2497413, -78.5315975], [-0.24977, -78.5315081], [-0.2497838, -78.5313269], [-0.2497926, -78.5310926], [-0.2498497, -78.5310526], [-0.2499124, -78.5310021], [-0.2499368, -78.5309882], [-0.249965, -78.5309815], [-0.2500154, -78.5309789], [-0.2502306, -78.5309913], [-0.250684, -78.5310175], [-0.2507954, -78.5310239], [-0.2509293, -78.5310316], [-0.2511291, -78.5310393], [-0.2518711, -78.531068], [-0.2519236, -78.53107], [-0.251979, -78.531072], [-0.2525707, -78.5310933], [-0.2532228, -78.5311167], [-0.2537558, -78.5311378], [-0.2538984, -78.5311423], [-0.2540485, -78.531138], [-0.2541062, -78.5311643], [-0.2542005, -78.5311798], [-0.2542949, -78.5311652], [-0.25438, -78.5311219], [-0.2544474, -78.5310542], [-0.2544903, -78.5309689], [-0.2545045, -78.5308778], [-0.2545985, -78.5307704], [-0.2546856, -78.5306912], [-0.2547497, -78.5306488], [-0.2550865, -78.5304868], [-0.2554359, -78.5303107], [-0.2558253, -78.5301183], [-0.2558262, -78.5302614], [-0.2567824, -78.5303532], [-0.2570413, -78.5299945], [-0.2571282, -78.5298852], [-0.2571948, -78.5298543], [-0.2572679, -78.5298271], [-0.257396, -78.5297839], [-0.2575258, -78.5297633], [-0.2576433, -78.529743], [-0.2577103, -78.5297426], [-0.2577744, -78.5297621], [-0.2579149, -78.5298484], [-0.2593921, -78.5308882], [-0.2596786, -78.5310987], [-0.2599054, -78.5312624]],
+                {"maxZoom": 14, "padding": [30, 30]}
+            );
+        
+</script>
+</html>
