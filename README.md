@@ -1,291 +1,344 @@
 # LogiAndes-IA
 
-## Proyecto Final – Semillero de Inteligencia Artificial
-
-**Netlife & Universidad de Guayaquil**
-
+**Proyecto final — Semillero de Inteligencia Artificial**  
+**Netlife & Universidad de Guayaquil**  
 **Autor:** Alexander Sagñay
 
-## 1. Descripción del proyecto
+## 1. Descripción
 
-LogiAndes-IA es un sistema inteligente orientado a la planificación de despachos y rutas logísticas sobre la red vial real de Quito, Ecuador.
+LogiAndes-IA es un prototipo académico de asistencia inteligente para la planificación de despachos hacia mercados de Quito, Ecuador. Integra recuperación aumentada por generación (RAG), inteligencia artificial multimodal, herramientas de planificación logística, memoria conversacional y visualización cartográfica.
 
-El sistema combina inteligencia artificial generativa, recuperación aumentada por generación (RAG), bases de datos vectoriales, algoritmos de grafos y técnicas heurísticas de optimización para facilitar la distribución de productos hacia diferentes mercados de la ciudad.
+Gemini interpreta consultas y documentos; los algoritmos de Python calculan rutas, capacidades, tiempos y costos. Las propuestas son provisionales y requieren revisión humana. La normativa del ejercicio es ficticia.
 
-La inteligencia artificial interpreta la información documental y explica los resultados, mientras que los cálculos logísticos son realizados mediante algoritmos programados en Python.
+## 2. Objetivo
 
-## 2. Objetivo general
+Desarrollar un asistente capaz de consultar normativa, identificar mercados, interpretar pedidos fotografiados y planificar despachos considerando capacidad vehicular, prioridades, restricciones de circulación, tiempos y costos, con confirmación humana antes del registro.
 
-Desarrollar un asistente inteligente que permita consultar información normativa, localizar mercados y planificar despachos logísticos considerando capacidades vehiculares, restricciones de circulación, tiempos de entrega y costos operativos.
+## 3. Tecnologías
 
-## 3. Tecnologías utilizadas
+| Tecnología | Versión del entorno de desarrollo | Aplicación |
+|---|---|---|
+| Python | 3.12 | Implementación |
+| Google GenAI | 3.9.0 | Gemini y extracción multimodal |
+| LangChain | 1.6.0 | Agentes y herramientas |
+| LangGraph | 1.3.3 | Orquestación y memoria |
+| LangChain Google GenAI | 4.6.0 | Integración del modelo |
+| ChromaDB | 1.5.9 | Colecciones vectoriales |
+| Pydantic | 2.14.4 | Esquemas y validación |
+| OSMnx | 2.2.0 | Red vial |
+| NetworkX | 3.7 | Grafos y Dijkstra |
+| Folium | 1.0.0 | Mapas interactivos |
+| GeoPandas | 1.2.1 | Procesamiento espacial |
+| Shapely | 2.2.0 | Geometrías |
+| python-dotenv | 1.2.4 | Configuración privada |
+| Git / GitHub | — | Control de versiones |
 
-| Tecnología | Aplicación |
-|---|---|
-| Python 3.12 | Lenguaje de programación |
-| Google Gemini | Inteligencia artificial generativa |
-| LangChain | Componentes de recuperación documental |
-| ChromaDB | Almacenamiento vectorial |
-| OSMnx | Obtención de la red vial |
-| NetworkX | Procesamiento de grafos y rutas |
-| Folium | Visualización cartográfica interactiva |
-| GeoPandas | Procesamiento de información geográfica |
-| Shapely | Análisis de geometrías |
-| Git y GitHub | Control de versiones |
+Las versiones corresponden al archivo `requirements.txt` del proyecto.
 
-## 4. Arquitectura del sistema
+## 4. Arquitectura
 
-El proyecto está organizado mediante componentes especializados que separan la recuperación documental, la inteligencia artificial, el procesamiento geográfico y la planificación logística.
+```mermaid
+flowchart TD
+    U[Usuario] --> A[Aplicación de consola]
+    A --> O[Orquestador inteligente]
+    O <--> M[Memoria por conversación]
+    O --> N[Agente normativo RAG]
+    O --> L[Agente de lugares RAG]
+    N --> CN[(Chroma: normativa)]
+    L --> CL[(Chroma: mercados)]
+    A --> I[Agente multimodal Gemini]
+    I --> H[Validación y confirmación humana]
+    H --> P[Planificador CVRP]
+    O --> P
+    A --> P
+    P --> G[Grafo vial y restricciones]
+    P --> C[Motor de tiempos y costos]
+    P --> J[Plan JSON]
+    J --> F[Mapa Folium]
+    J --> R[Agente de acción]
+    A --> R
+    R --> D[Registro local tras confirmación]
+```
+
+El diagrama representa el flujo funcional, no todas las llamadas internas. La entrada multimodal se gestiona mediante un flujo específico de consola.
 
 ```text
 LogiAndes-IA/
 ├── agentes/
 │   ├── agente_normativa.py
-│   └── agente_lugares.py
-├── base_conocimiento/
-├── base_vectorial/
-├── configuracion/
-├── datos_mapa/
-├── herramientas/
-├── imagenes/
-├── pruebas/
-├── resultados/
+│   ├── agente_lugares.py
+│   ├── agente_multimodal.py
+│   └── agente_accion.py
+├── base_conocimiento/       # Normativa y política ficticias
+├── base_vectorial/          # Índices generados localmente
+├── configuracion/           # Modelo, embeddings, zonas y flota
+├── datos_mapa/              # Grafos, mercados, matriz y geometrías
+├── herramientas/            # RAG, rutas, validación y planificación
+├── imagenes/                # Imagen de prueba
+├── pruebas/                 # Escenario oficial y embeddings
+├── resultados/              # Planes, mapas y comparaciones
 ├── app.py
 ├── orquestador.py
+├── orquestador_inteligente.py
 ├── .env.example
 ├── requirements.txt
 └── README.md
 ```
 
-## 5. Componentes implementados
+## 5. Componentes
 
-### Agente de normativa RAG
+### 5.1 Agente normativo RAG
 
-Permite realizar consultas sobre restricciones de circulación, horarios de descarga, sanciones, capacidades vehiculares, costos y políticas internas de despacho.
+Consulta dos documentos del ejercicio, organizados en nueve fragmentos vectorizados. Recupera contexto mediante similitud coseno en ChromaDB y solicita a Gemini respuestas fundamentadas con fuentes documentales. Cuando no existe respaldo suficiente, debe reconocer la ausencia de información.
 
-Utiliza ChromaDB, embeddings, similitud coseno y Gemini para generar respuestas fundamentadas en documentos.
+### 5.2 Agente de lugares RAG
 
-La base documental contiene nueve fragmentos vectorizados.
+Consulta 51 fichas de mercados mediante identificadores, coincidencias de nombres y búsqueda semántica. Conserva metadatos de ubicación, horarios y fuente. La similitud semántica propone candidatos, pero no garantiza una identificación exacta.
 
-### Agente de lugares
+### 5.3 Orquestación y memoria
 
-Permite consultar información sobre 51 mercados de Quito mediante recuperación híbrida.
+El orquestador inteligente utiliza herramientas de LangChain y memoria de LangGraph (`InMemorySaver`, `thread_id`). Permite consultas sucesivas, recuperación del contexto y planificación con datos estructurados. La memoria es temporal, no persistente entre reinicios. Los comandos `/nueva`, `/historial` y `/salir` permiten gestionar la conversación.
 
-Combina búsquedas por identificador, coincidencias de nombres y similitud semántica.
+### 5.4 Motor geográfico
 
-Las respuestas pueden incluir ubicación, horarios, identificadores y fuentes documentales.
+| Indicador | Resultado |
+|---|---:|
+| Nodos del grafo ampliado | 65.906 |
+| Aristas dirigidas | 160.010 |
+| Mercados | 51 |
+| Mercados con ida y retorno, grafo original | 45/51 |
+| Mercados con ida y retorno, grafo ampliado | 51/51 |
+| Matriz de distancias | 51 × 51 |
+| Entradas de la matriz, incluida diagonal | 2.601 |
 
-### Motor geográfico
+Dijkstra calcula caminos de menor distancia sobre el grafo dirigido. El motor incorpora filtros viales y búsqueda acotada de recorridos alternativos ante conflictos detectados. La clasificación geográfica combina nombres de vías y áreas experimentales; no equivale a una delimitación municipal oficial.
 
-Utiliza una red vial dirigida obtenida mediante OSMnx y procesada con NetworkX.
+### 5.5 Restricciones y CVRP
 
-Características:
+El planificador aplica una heurística de rutas con capacidad vehicular (CVRP), prioridades, fechas límite y viajes sucesivos con retorno a la planta. Evalúa restricciones por placa, horarios de descarga, carga, zonas y atributos viales disponibles. Distingue infracciones detectadas de alertas preventivas.
 
-- 65.906 nodos.
-- 160.010 aristas.
-- 51 mercados georreferenciados.
-- Matriz de distancias de 51 × 51.
-- 2.601 combinaciones de origen y destino.
-- Algoritmo Dijkstra para calcular caminos de menor distancia.
+| Vehículo | Capacidad |
+|---|---:|
+| LA-01 | 200 cajas |
+| LA-02 | 200 cajas |
+| LA-03 | 120 cajas |
 
-### Motor de restricciones
+Según la política ficticia, cada caja pesa 12 kg; el tiempo de descarga es `15 + cajas/10` minutos. El costo por viaje se calcula como:
 
-Evalúa las condiciones de circulación definidas en la normativa ficticia del proyecto.
+`Costo = 0,85 × kilómetros + 6,50 × horas + 12,00 USD`
 
-Considera restricciones por placa, horarios, capacidad vehicular, zonas logísticas y determinadas restricciones viales.
+La cadena de frío se aproxima mediante un máximo de cuatro horas hasta la última entrega; la jornada máxima acumulada es de ocho horas, incluyendo retornos y descargas. No se mide temperatura real.
 
-El sistema diferencia entre infracciones detectadas y alertas preventivas.
+### 5.6 Agente multimodal
 
-### Planificador logístico CVRP
+Gemini interpreta imágenes PNG, JPG, JPEG o WebP de hasta 10 MB y devuelve datos estructurados: mercado, cajas, producto, comerciante, urgencia y fecha límite. Los campos ausentes deben representarse como nulos. Se emplean instrucciones explícitas, un ejemplo few-shot y un esquema Pydantic.
 
-Implementa una estrategia heurística de planificación de rutas con restricciones de capacidad y prioridades de entrega.
+El flujo permite revisar y corregir los campos, resolver el mercado contra el catálogo, normalizar la fecha, seleccionar un vehículo y exigir la palabra `CONFIRMAR` antes de planificar. Una cancelación no debe modificar el plan ni el mapa existentes. La planificación no registra automáticamente el despacho.
 
-Permite:
+### 5.7 Agente de acción
 
-- Asignar pedidos a vehículos.
-- Organizar entregas.
-- Priorizar pedidos urgentes.
-- Calcular recorridos de ida y retorno.
-- Identificar pedidos pendientes.
-- Evaluar costos y tiempos.
-- Comprobar límites temporales de cadena de frío y jornada laboral.
+Valida datos obligatorios, exige confirmación y nombre del conductor antes del registro local. Utiliza una huella SHA-256 del plan para detectar registros duplicados. El registro actual admite planes de un único vehículo, incluso con varios viajes; la asignación de conductores para múltiples vehículos queda pendiente.
 
-### Visualización cartográfica
+### 5.8 Visualización
 
-Genera mapas interactivos mediante Folium.
+Folium genera mapas con planta, mercados, paradas numeradas, líneas continuas de ida, líneas discontinuas de retorno, capas por viaje y resúmenes de distancia, costo y cajas.
 
-Los mapas incluyen:
+## 6. Instalación y configuración
 
-- Ubicación de la planta.
-- Mercados asignados.
-- Recorridos de los vehículos.
-- Rutas de retorno.
-- Capas independientes por viaje.
-- Resumen de costos, distancias y cantidades.
-
-### Integración con inteligencia artificial
-
-Gemini interpreta los resultados calculados por el motor logístico y genera explicaciones en lenguaje natural, sin sustituir los algoritmos responsables de los cálculos.
-
-## 6. Configuración e instalación
-
-### Requisitos previos
-
-- Python 3.12.
-- Git.
-- Conexión a Internet.
-- Clave API de Google Gemini.
-
-### Clonar el repositorio
-
-```bash
-git clone https://github.com/alexandersagnay4-cloud/LogiAndes-IA.git
-cd LogiAndes-IA
-```
-
-### Crear el entorno virtual
-
-```bash
-python -m venv .venv
-```
-
-### Activar el entorno virtual en Windows
+Requisitos: Python 3.12, Git, conexión a Internet y clave API de Google Gemini. Los comandos siguientes están orientados a Windows PowerShell.
 
 ```powershell
+git clone https://github.com/alexandersagnay4-cloud/LogiAndes-IA.git
+cd LogiAndes-IA
+python -m venv .venv
 .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
 ```
 
-### Instalar dependencias
-
-```bash
-pip install -r requirements.txt
-```
-
-### Configurar las variables de entorno
-
-Crear un archivo `.env` a partir de `.env.example` y configurar las credenciales correspondientes.
+Editar `.env` con las credenciales propias:
 
 ```env
 GOOGLE_API_KEY=TU_CLAVE_API
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-La clave API es privada y no debe publicarse en GitHub.
+El modelo indicado es el configurado durante el desarrollo; su disponibilidad depende de la cuenta y del proveedor. Nunca publicar `.env` ni claves privadas.
 
-### Generar las bases vectoriales
+Generar los índices vectoriales:
 
-```bash
+```powershell
 python -m herramientas.vectorizador_normativa
 python -m herramientas.vectorizador_mercados
 ```
 
-### Ejecutar la aplicación
+Ejecutar:
 
-```bash
+```powershell
 python app.py
 ```
 
+Los grafos y la matriz ya están incluidos en el repositorio; no es necesario descargarlos nuevamente para la ejecución habitual. La instalación desde una clonación limpia todavía requiere comprobación independiente.
+
 ## 7. Manual de usuario
 
-La aplicación dispone de un menú principal por consola:
+| Opción | Función |
+|---:|---|
+| 1 | Asistente inteligente conversacional |
+| 2 | Consultar mercados |
+| 3 | Consultar normativa |
+| 4 | Planificar despachos manualmente |
+| 5 | Ejecutar demostración |
+| 6 | Consultar último plan |
+| 7 | Analizar último plan con Gemini |
+| 8 | Abrir mapa del último despacho |
+| 9 | Registrar despacho con confirmación |
+| 10 | Consultar historial de registros |
+| 11 | Planificación multimodal |
+| 12 | Salir |
 
-1. Consultar mercados con inteligencia artificial.
-2. Planificar despachos.
-3. Ejecutar demostración del sistema.
-4. Consultar último plan.
-5. Analizar último plan con Gemini.
-6. Abrir mapa del último despacho.
-7. Salir.
+Para probar el asistente, seleccionar la opción 1 y consultar, por ejemplo, las restricciones de descarga en Zona A. Para probar el flujo multimodal, seleccionar 11, indicar `imagenes/nota_pedido_san_roque.png`, introducir `2026-12-15 05:15`, revisar los campos y elegir LA-02. Confirmar únicamente si los datos son correctos. La opción 8 permite visualizar el resultado.
 
-Para realizar una demostración rápida, seleccionar la opción 3 y posteriormente la opción 5.
+Si el mapa no se abre correctamente:
 
-El agente normativo también puede ejecutarse de manera independiente:
-
-```bash
-python -m agentes.agente_normativa
-```
-
-Si el mapa presenta problemas al abrirse directamente, ejecutar:
-
-```bash
+```powershell
 python -m http.server 8000 --bind 127.0.0.1 --directory resultados
 ```
 
-Abrir en el navegador:
-
-http://127.0.0.1:8000/mapa_despachos.html
+Abrir http://127.0.0.1:8000/mapa_despachos.html. Detener el servidor con Ctrl+C.
 
 ## 8. Resultados experimentales
 
-Se ejecutó un escenario de prueba con fecha 14 de diciembre de 2026, a las 05:30.
+### 8.1 Escenario oficial
 
-| Mercado | Cajas |
-|---|---:|
-| Central | 80 |
-| Guamaní | 90 |
-| Iñaquito | 60 |
-| Total | 230 |
+Salida: 15 de diciembre de 2026, 05:15. Vehículo exclusivo LA-02.
 
-### Resultados obtenidos
+| Mercado | Cajas | Prioridad |
+|---|---:|---|
+| San Roque | 80 | Urgente; descarga finalizada antes de las 08:00 |
+| Central | 120 | Normal |
+| Santa Clara | 60 | Normal |
+| Iñaquito | 90 | Normal |
+| **Total** | **350** | |
+
+| Indicador | Versión inicial | Heurística mejorada |
+|---|---:|---:|
+| Cajas asignadas | 260 | 350 |
+| Cajas pendientes | 90 | 0 |
+| Cobertura | 74,29 % | 100 % |
+| Viajes | 2 | 3 |
+| Distancia | 32,441 km | 59,109 km |
+| Costo | USD 73,42 | USD 122,96 |
+
+La versión mejorada completa los cuatro pedidos bajo las restricciones modeladas. El aumento del costo corresponde a una cobertura diferente, por lo que no constituye una comparación directa de eficiencia.
+
+| Viaje | Mercados | Cajas | Costo |
+|---|---|---:|---:|
+| VIA-001 | San Roque, Central | 200 | USD 36,79 |
+| VIA-002 | Santa Clara | 60 | USD 36,63 |
+| VIA-003 | Iñaquito | 90 | USD 49,54 |
+
+San Roque finaliza su descarga aproximadamente a las 06:04:22, antes de las 08:00. La jornada acumulada estimada es de 338,96 minutos. Estado: `PLAN_COMPLETO_PROVISIONAL`.
+
+Evidencias: [JSON oficial](resultados/escenario_oficial.json) · [Mapa oficial](resultados/mapa_escenario_oficial.html).
+
+Reproducción:
+
+```powershell
+python -m pruebas.escenario_oficial
+```
+
+### 8.2 Heurística frente a fuerza bruta
+
+Se evaluaron 100 candidatos compatibles con capacidad de un espacio teórico de 192 combinaciones; 14 fueron factibles y 86 rechazados por las restricciones modeladas.
+
+| Indicador | Heurística | Fuerza bruta acotada |
+|---|---:|---:|
+| Cajas asignadas | 350 | 350 |
+| Viajes | 3 | 3 |
+| Distancia | 59,109 km | 50,512 km |
+| Costo | USD 122,96 | USD 112,17 |
+| Jornada | 338,96 min | 306,82 min |
+| Tiempo de cálculo | 139,53 s | 5.932,13 s |
+
+La mejor solución enumerada reduce el costo en USD 10,79 (8,78 %) y la distancia en 14,54 %. La heurística fue aproximadamente 42,51 veces más rápida en esta ejecución. Se mantiene como método operativo por su menor tiempo de cálculo. La enumeración está limitada a las combinaciones y rutas consideradas; no demuestra optimalidad global.
+
+[Evidencia de comparación](resultados/comparacion_cvrp.json).
+
+```powershell
+python -m herramientas.comparador_cvrp
+```
+
+Advertencia: la ejecución experimental tardó aproximadamente 1 hora y 39 minutos en el equipo de desarrollo.
+
+### 8.3 Multimodalidad
 
 | Indicador | Resultado |
 |---|---:|
-| Viajes planificados | 2 |
-| Cajas solicitadas | 230 |
-| Cajas asignadas | 230 |
-| Cajas pendientes | 0 |
-| Distancia total | 54,893 km |
-| Costo total | USD 100,76 |
+| Mercado | San Roque (MER-046) |
+| Cajas asignadas | 80/80 |
+| Vehículo | LA-02 |
+| Viajes | 1 |
+| Ocupación | 40 % |
+| Distancia | 11,266 km |
+| Costo | USD 29,26 |
+| Llegada estimada | 05:41:22 |
+| Retorno estimado | 06:25:57 |
 
-### Distribución de vehículos
+Se comprobó la modificación manual de 80 a 85 cajas y la cancelación posterior. Los hashes SHA-256 del plan y mapa coincidieron antes y después de la prueba. Esta última reutilizó una extracción almacenada con `unittest.mock`, sin realizar otra llamada al modelo.
 
-| Vehículo | Cajas | Ocupación | Costo |
+Evidencias: [Plan multimodal](resultados/plan_multimodal_san_roque.json) · [Mapa multimodal](resultados/mapa_multimodal_san_roque.html) · [Extracción de prueba](resultados/evidencia_extraccion_san_roque.json).
+
+La extracción conservada corresponde a una llamada diferente de la que generó el plan exitoso; no deben interpretarse como un registro único de auditoría.
+
+## 9. Ingeniería de prompts y evaluación
+
+Los prompts separan instrucciones, contexto documental y consulta. Se solicita citar fuentes, reconocer datos ausentes y evitar inventar identificadores o resultados logísticos. La extracción multimodal utiliza un ejemplo few-shot y salida JSON estructurada. Los cálculos se delegan a herramientas deterministas.
+
+En una prueba de recuperación de mercados con siete consultas válidas, los valores top-k 3 y 5 recuperaron el resultado esperado en primera posición (7/7). Es una muestra pequeña y no demuestra precisión general; las consultas inexistentes pueden producir candidatos semánticos incorrectos.
+
+Consumo observado en cuatro llamadas multimodales:
+
+| Llamada | Entrada | Salida | Total |
 |---|---:|---:|---:|
-| LA-01 | 170 | 85 % | USD 54,07 |
-| LA-03 | 60 | 50 % | USD 46,69 |
+| 1 | 1.562 | 121 | 1.683 |
+| 2 | 1.562 | 127 | 1.689 |
+| 3 | 1.562 | 121 | 1.683 |
+| 4 | 1.562 | 127 | 1.689 |
+| Total | 6.248 | 496 | 6.744 |
+| Promedio | 1.562 | 124 | 1.686 |
 
-Ambos viajes cumplen los límites temporales de cadena de frío y jornada laboral establecidos para el escenario evaluado.
+El modelo Flash Lite se eligió buscando un equilibrio entre latencia, costo y capacidad de extracción estructurada. No se realizó una comparación controlada entre modelos. El costo monetario de estas llamadas depende de las tarifas y condiciones de la cuenta; no se dispone de facturación verificada. Si las tarifas por millón de tokens son `P_entrada` y `P_salida`, el costo estimado de las cuatro llamadas es `(6248 × P_entrada + 496 × P_salida) / 1000000` USD, sin incluir otros cargos.
 
-### Pruebas del agente normativo
+## 10. Archivos generados y seguridad
 
-- Identificación de la multa de USD 60 por detenerse en doble fila en la Zona B.
-- Identificación de restricciones de ingreso al Centro Histórico.
-- Rechazo de preguntas sin respaldo documental.
-- Identificación de restricciones por pico y placa.
-- Recuperación de tarifas de operación logística.
+- `resultados/plan_despachos.json`: último plan, reemplazable.
+- `resultados/mapa_despachos.html`: último mapa, reemplazable.
+- `resultados/extraccion_multimodal.json`: extracción sin confirmar, reemplazable.
+- `registro_despachos.txt`: historial local de registros confirmados.
+- Los archivos con nombres específicos de escenario conservan evidencias experimentales.
 
-## 9. Archivos generados
+No publicar claves, registros reales ni fotografías con información personal sin autorización. Los ejemplos publicados deben contener datos ficticios o autorizados. Las validaciones y confirmaciones reducen errores operativos, pero no constituyen una auditoría de seguridad integral.
 
-El sistema genera los siguientes archivos:
+## 11. Limitaciones y trabajo futuro
 
-- `resultados/plan_despachos.json`: información estructurada del plan.
-- `resultados/mapa_despachos.html`: visualización interactiva de los recorridos.
+- La normativa es ficticia y las zonas geográficas son experimentales.
+- No se dispone de tráfico en tiempo real, pendientes completamente verificadas ni información vial exhaustiva.
+- Los horarios comerciales requieren comprobación adicional; la planta se aproxima mediante un punto del catálogo.
+- La cadena de frío se estima por tiempo, no por sensores.
+- La heurística y la búsqueda de alternativas no garantizan optimalidad global ni cumplimiento vial integral.
+- La memoria conversacional no persiste entre reinicios.
+- La extracción multimodal puede variar entre llamadas; falta una evaluación sistemática contra imágenes anotadas.
+- El JSON de extracción conserva el estado previo a la confirmación; falta un registro de auditoría integral del flujo.
+- Queda pendiente ampliar pruebas de seguridad, validar una instalación limpia y verificar la privacidad de las evidencias.
 
-## 10. Limitaciones y trabajo futuro
+## 12. Video demostrativo
 
-El proyecto constituye un prototipo académico funcional.
+**Enlace:** pendiente de incorporar.
 
-- La normativa utilizada es ficticia y no representa la legislación municipal vigente.
-- Las zonas geográficas son aproximaciones experimentales.
-- No se dispone de información de tráfico en tiempo real.
-- Las pendientes viales no están completamente verificadas.
-- La cadena de frío se evalúa mediante límites temporales, no mediante sensores de temperatura.
-- La heurística no garantiza una solución globalmente óptima.
-- Los horarios comerciales requieren validación adicional.
-- La integración del agente de acción, la memoria conversacional y la comparación exhaustiva de algoritmos quedan pendientes de completar y validar.
+## 13. Conclusión
 
-Los resultados deben interpretarse como propuestas de planificación provisional.
-
-## 11. Video demostrativo
-
-Enlace al video: pendiente de incorporar.
-
-## 12. Conclusión
-
-LogiAndes-IA demuestra la integración de inteligencia artificial generativa, recuperación documental, procesamiento geográfico y algoritmos de planificación logística dentro de una aplicación funcional.
-
-El proyecto permite transformar información documental y geográfica en propuestas de despacho estructuradas, explicables y visualizables, estableciendo una base para futuras mejoras en la automatización de procesos logísticos.
+LogiAndes-IA integra inteligencia artificial, recuperación documental, grafos y optimización logística en un prototipo funcional. Los experimentos muestran la capacidad de planificar 350 cajas con un único vehículo mediante viajes sucesivos y de transformar un pedido fotografiado en una propuesta logística revisable. Los resultados son estimaciones académicas, no autorizaciones reales de circulación o despacho.
 
 ---
-
-Proyecto académico desarrollado para el Semillero de Inteligencia Artificial – Netlife & Universidad de Guayaquil.  
+Proyecto académico — Semillero de Inteligencia Artificial, Netlife & Universidad de Guayaquil.
