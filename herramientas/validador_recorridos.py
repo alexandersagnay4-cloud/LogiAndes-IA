@@ -453,6 +453,52 @@ def validar_aristas_recorrido(
 # ==========================================
 
 
+def buscar_recorrido_alternativo(
+    id_origen, id_destino, camion_id, momento_salida, cajas,
+    es_feriado=False, usar_modelo_hibrido=True, max_intentos=8
+):
+    """Busca rutas sin conflictos detectados; no garantiza exhaustividad."""
+    from herramientas.filtrador_grafo import filtrar_grafo
+    from herramientas.calculador_rutas_restringidas import calcular_ruta_restringida
+    from herramientas.estimador_tiempos import estimar_tiempo_ruta
+
+    if type(max_intentos) is not int or max_intentos < 1:
+        raise ValueError("max_intentos debe ser positivo.")
+    grafo, informe = filtrar_grafo(camion_id, momento_salida)
+    excluidas = set()
+    historial = []
+    ultima = None
+    for intento in range(1, max_intentos + 1):
+        vista = nx.subgraph_view(grafo, filter_edge=lambda u, v, k: (u, v, k) not in excluidas)
+        try:
+            ruta = calcular_ruta_restringida(
+                id_origen, id_destino, camion_id, momento_salida, vista, informe
+            )
+        except ValueError as error:
+            if not str(error).startswith("No existe una ruta entre los mercados"):
+                raise
+            break
+        estimacion = estimar_tiempo_ruta(ruta, momento_salida, usar_modelo_hibrido)
+        validacion = validar_aristas_recorrido(estimacion, camion_id, cajas, es_feriado)
+        conflictos = {(a["origen"], a["destino"], a["clave"])
+                      for a in validacion["infracciones"] + validacion["alertas_preventivas"]}
+        historial.append({"intento": intento, "distancia_km": estimacion["distancia_km"],
+                          "aristas_conflictivas": len(conflictos)})
+        ultima = estimacion
+        if not conflictos:
+            break
+        nuevas = conflictos - excluidas
+        if not nuevas:
+            break
+        excluidas.update(nuevas)
+    if ultima is None:
+        raise ValueError("No existe una ruta entre los mercados con las restricciones aplicadas.")
+    ultima["busqueda_alternativa"] = {"intentos": historial,
+        "aristas_excluidas": len(excluidas), "limite_intentos": max_intentos,
+        "busqueda_exhaustiva": False}
+    return ultima
+
+
 def validar_recorrido(
     id_origen,
     id_destino,
@@ -460,7 +506,9 @@ def validar_recorrido(
     momento_salida,
     cajas,
     es_feriado=False,
-    usar_modelo_hibrido=False
+    usar_modelo_hibrido=False,
+    carga_circulacion=None,
+    buscar_alternativas=False
 ):
     if not isinstance(momento_salida, datetime):
         raise TypeError(
@@ -480,6 +528,12 @@ def validar_recorrido(
     zona_destino = clasificar_mercado(id_destino)
 
     capacidad = validar_capacidad(camion_id, cajas)
+    carga = cajas if carga_circulacion is None else carga_circulacion
+    if type(carga) is not int or carga < cajas:
+        raise ValueError("Carga de circulacion invalida.")
+    capacidad_carga = validar_capacidad(camion_id, carga)
+    if not capacidad_carga["permitido"]:
+        capacidad = capacidad_carga
 
     resultado = {
         "id_origen": id_origen,
@@ -537,7 +591,7 @@ def validar_recorrido(
         camion_id,
         zona_origen,
         momento_salida,
-        cajas,
+        carga,
         es_feriado=es_feriado
     )
 
@@ -546,13 +600,16 @@ def validar_recorrido(
     # CALCULAR RUTA Y TIEMPOS
     try:
 
-        estimacion = estimar_tiempo_mercados(
+        estimacion = (buscar_recorrido_alternativo(
+            id_origen, id_destino, camion_id, momento_salida, carga,
+            es_feriado, usar_modelo_hibrido
+        ) if buscar_alternativas else estimar_tiempo_mercados(
             id_origen,
             id_destino,
             camion_id,
             momento_salida,
             usar_modelo_hibrido=usar_modelo_hibrido
-        )
+        ))
 
     except nx.NetworkXNoPath:
 
@@ -589,7 +646,7 @@ def validar_recorrido(
     validacion_aristas = validar_aristas_recorrido(
         estimacion,
         camion_id,
-        cajas,
+        carga,
         es_feriado
     )
 
@@ -612,7 +669,7 @@ def validar_recorrido(
         camion_id,
         zona_destino,
         llegada,
-        cajas,
+        carga,
         es_feriado=es_feriado
     )
 
@@ -972,3 +1029,4 @@ if __name__ == "__main__":
 
     main()
      
+

@@ -16,6 +16,7 @@ from herramientas.estimador_tiempos import (
 )
 
 from herramientas.validador_recorridos import (
+    buscar_recorrido_alternativo,
     validar_recorrido,
     validar_aristas_recorrido
 )
@@ -140,13 +141,14 @@ def calcular_retorno(
     es_feriado=False
 ):
 
-    estimacion = estimar_tiempo_mercados(
-        origen,
-        PLANTA,
-        camion,
-        momento,
-        usar_modelo_hibrido=True
-    )
+    try:
+        estimacion = buscar_recorrido_alternativo(
+            origen, PLANTA, camion, momento, 0, es_feriado
+        )
+    except ValueError as error:
+        if not str(error).startswith("No existe una ruta entre los mercados"):
+            raise
+        return {"permitido": False, "motivos": [str(error)]}
 
     validacion = validar_aristas_recorrido(
         estimacion,
@@ -269,7 +271,9 @@ def construir_viaje(
                 momento,
                 pedido["cajas"],
                 es_feriado=es_feriado,
-                usar_modelo_hibrido=True
+                usar_modelo_hibrido=True,
+                carga_circulacion=carga_restante,
+                buscar_alternativas=True
             )
 
             if recorrido["estado"] != "FACTIBLE_PROVISIONAL":
@@ -621,3 +625,4 @@ if __name__ == "__main__":
         )
 
     print("\nPlan guardado en plan_despachos.json")
+
