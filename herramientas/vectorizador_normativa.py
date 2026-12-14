@@ -15,7 +15,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 CARPETA_VECTORIAL = BASE_DIR / "base_vectorial" / "normativa"
 
 # Nombre de la coleccion
-NOMBRE_COLECCION = "normativa_logiandes"
+NOMBRE_COLECCION = "normativa_logiandes_cosine"  
 
 
 def obtener_coleccion_normativa():
